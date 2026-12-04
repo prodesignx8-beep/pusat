@@ -166,6 +166,39 @@
       box-shadow: 0 18px 42px rgba(91, 63, 217, 0.25);
     }
 
+    .hero-period-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.16);
+      margin-bottom: 16px;
+    }
+
+    .hero-period-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .hero-period-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    .hero-period-btn.active {
+      background: #ffffff;
+      color: #5335d1;
+    }
+
     .hero-sub { font-size: 12px; opacity: 0.88; }
     .hero-total { font-size: 42px; font-weight: 700; line-height: 1.1; margin-top: 6px; font-variant-numeric: tabular-nums; }
 
@@ -441,6 +474,12 @@
     <section id="view-monitor" class="view-section active">
       <div class="hero-grid">
         <div class="hero-card">
+          <div id="heroTimeFilterGroup" class="hero-period-bar">
+            <button type="button" class="hero-period-btn active" data-time="all">Semua</button>
+            <button type="button" class="hero-period-btn" data-time="today">Hari Ini</button>
+            <button type="button" class="hero-period-btn" data-time="7d">7 Hari</button>
+            <button type="button" class="hero-period-btn" data-time="30d">30 Hari</button>
+          </div>
           <div id="heroFilterSummary" class="hero-sub">Ringkasan 4 Toko Etsy - Semua Toko / Semua Data</div>
           <div id="heroTotalCount" class="hero-total">0</div>
           <div class="hero-mini-stats">
@@ -661,6 +700,7 @@
       var elChartPesanBar = document.getElementById("chartPesanBar");
       var elChartWeEditBar = document.getElementById("chartWeEditBar");
       var elStoreRingsGrid = document.getElementById("storeRingsGrid");
+      var elHeroTimeFilterGroup = document.getElementById("heroTimeFilterGroup");
       var elTimeFilterGroup = document.getElementById("timeFilterGroup");
       var elStoreFilterGroup = document.getElementById("storeFilterGroup");
       var elReportList = document.getElementById("reportList");
@@ -1070,13 +1110,17 @@
       function fetchReports(allowSound) {
         var url = elUrlInput.value.trim();
         if (!url) {
-          showError("URL Web App belum diisi. Buka menu Setup untuk memasukkan URL Web App Anda.");
+          showError("URL Web App belum diisi. Buka menu Setup untuk memasukkan URL Web App (https://script.google.com/macros/s/.../exec).");
+          return;
+        }
+        if (url.indexOf("docs.google.com/spreadsheets") !== -1) {
+          showError("Link yang ditempel adalah URL Google Sheets (docs.google.com), bukan URL Web App. Ambil URL dari Apps Script -> Terapkan (Deploy) yang berawalan https://script.google.com/macros/s/... dan berakhiran /exec.");
           return;
         }
         localStorage.setItem(LS_URL_KEY, url);
         showError("");
         var sep = url.indexOf("?") === -1 ? "?" : "&";
-        fetch(url + sep + "_t=" + Date.now(), { method: "GET", cache: "no-store" })
+        fetch(url + sep + "_t=" + Date.now(), { method: "GET", redirect: "follow" })
           .then(function (res) {
             if (!res.ok) throw new Error("HTTP " + res.status);
             return res.json();
@@ -1155,14 +1199,29 @@
         fetchReports(false);
       });
 
+      function applyTimeFilterValue(val) {
+        state.timeFilter = val;
+        var allTimeBtns = document.querySelectorAll("button[data-time]");
+        for (var i = 0; i < allTimeBtns.length; i++) {
+          if (allTimeBtns[i].getAttribute("data-time") === val) {
+            allTimeBtns[i].classList.add("active");
+          } else {
+            allTimeBtns[i].classList.remove("active");
+          }
+        }
+        renderAll();
+      }
+
+      elHeroTimeFilterGroup.addEventListener("click", function (evt) {
+        var btn = evt.target.closest("button[data-time]");
+        if (!btn) return;
+        applyTimeFilterValue(btn.getAttribute("data-time"));
+      });
+
       elTimeFilterGroup.addEventListener("click", function (evt) {
         var btn = evt.target.closest("button[data-time]");
         if (!btn) return;
-        state.timeFilter = btn.getAttribute("data-time");
-        var btns = elTimeFilterGroup.querySelectorAll("button[data-time]");
-        for (var i = 0; i < btns.length; i++) btns[i].classList.remove("active");
-        btn.classList.add("active");
-        renderAll();
+        applyTimeFilterValue(btn.getAttribute("data-time"));
       });
 
       elStoreFilterGroup.addEventListener("click", function (evt) {
