@@ -166,6 +166,16 @@
       box-shadow: 0 18px 42px rgba(91, 63, 217, 0.25);
     }
 
+    .hero-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-left { min-width: 0; flex: 1 1 240px; }
+
     .hero-period-bar {
       display: inline-flex;
       flex-wrap: wrap;
@@ -173,7 +183,7 @@
       padding: 4px;
       border-radius: 14px;
       background: rgba(255, 255, 255, 0.16);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .hero-period-btn {
@@ -198,6 +208,52 @@
       background: #ffffff;
       color: #5335d1;
     }
+
+    .hero-revenue-box {
+      flex: 0 0 auto;
+      min-width: 195px;
+      padding: 12px 15px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      text-align: right;
+    }
+
+    .hero-revenue-head {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .hero-revenue-label { font-size: 11px; font-weight: 600; opacity: 0.9; }
+
+    .eye-toggle-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      border: none;
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .eye-toggle-btn:hover { background: rgba(255, 255, 255, 0.32); }
+
+    .hero-revenue-val {
+      margin-top: 6px;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.2;
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-revenue-sub { margin-top: 3px; font-size: 11px; opacity: 0.82; font-variant-numeric: tabular-nums; }
 
     .hero-sub { font-size: 12px; opacity: 0.88; }
     .hero-total { font-size: 42px; font-weight: 700; line-height: 1.1; margin-top: 6px; font-variant-numeric: tabular-nums; }
@@ -318,6 +374,8 @@
     .meta-order { color: var(--order-text); }
     .meta-pesan { color: var(--pesan-text); }
     .meta-weedit { color: var(--weedit-text); }
+    .meta-rp { color: #059669; font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 700; }
+    [data-theme="dark"] .meta-rp { color: #34d399; }
     .report-subject { margin: 0 0 4px; font-size: 14px; font-weight: 700; word-break: break-word; }
     .report-summary { margin: 0 0 6px; font-size: 13px; color: var(--text-muted); word-break: break-word; }
     .report-id { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; color: var(--text-muted); }
@@ -474,14 +532,26 @@
     <section id="view-monitor" class="view-section active">
       <div class="hero-grid">
         <div class="hero-card">
-          <div id="heroTimeFilterGroup" class="hero-period-bar">
-            <button type="button" class="hero-period-btn active" data-time="all">Semua</button>
-            <button type="button" class="hero-period-btn" data-time="today">Hari Ini</button>
-            <button type="button" class="hero-period-btn" data-time="7d">7 Hari</button>
-            <button type="button" class="hero-period-btn" data-time="30d">30 Hari</button>
+          <div class="hero-top-row">
+            <div class="hero-left">
+              <div id="heroTimeFilterGroup" class="hero-period-bar">
+                <button type="button" class="hero-period-btn active" data-time="all">Semua</button>
+                <button type="button" class="hero-period-btn" data-time="today">Hari Ini</button>
+                <button type="button" class="hero-period-btn" data-time="7d">7 Hari</button>
+                <button type="button" class="hero-period-btn" data-time="30d">30 Hari</button>
+              </div>
+              <div id="heroFilterSummary" class="hero-sub">Ringkasan 4 Toko Etsy - Semua Toko / Semua Data</div>
+              <div id="heroTotalCount" class="hero-total">0</div>
+            </div>
+            <div class="hero-revenue-box">
+              <div class="hero-revenue-head">
+                <span id="heroRevenueLabel" class="hero-revenue-label">Total Order - Semua</span>
+                <button id="toggleRevenueBtn" type="button" class="eye-toggle-btn" title="Lihat / Sembunyikan nominal Rp" aria-label="Lihat atau sembunyikan total Rp"></button>
+              </div>
+              <div id="heroRevenueVal" class="hero-revenue-val">Rp 0</div>
+              <div id="heroRevenueSub" class="hero-revenue-sub">0 order</div>
+            </div>
           </div>
-          <div id="heroFilterSummary" class="hero-sub">Ringkasan 4 Toko Etsy - Semua Toko / Semua Data</div>
-          <div id="heroTotalCount" class="hero-total">0</div>
           <div class="hero-mini-stats">
             <div><div class="mini-label">Order</div><div id="statOrder" class="mini-val">0</div></div>
             <div><div class="mini-label">Pesan</div><div id="statPesan" class="mini-val">0</div></div>
@@ -599,6 +669,10 @@
           <button type="button" class="tab-btn" data-store="MINTVITE">MINTVITE</button>
           <button type="button" class="tab-btn" data-store="PAPERFOXPNG">PAPERFOXPNG</button>
         </div>
+        <div style="font-size:12px; color:var(--text-muted); margin-top:6px;">Kurs USD ke Rupiah (opsional jika order dalam $):</div>
+        <div style="max-width:240px; margin-top:6px;">
+          <input id="usdRateInput" type="number" min="1000" step="100" class="input-text" value="16000" />
+        </div>
       </div>
 
       <div class="card">
@@ -650,16 +724,22 @@
 
       var LS_THEME_KEY = "etsy_monitor_theme";
       var LS_URL_KEY = "etsy_monitor_webapp_url";
+      var LS_SHOW_REV_KEY = "etsy_monitor_show_revenue";
+      var LS_USD_RATE_KEY = "etsy_monitor_usd_rate";
       var DB_NAME = "EtsyMonitorAudioDB";
       var DB_STORE = "ringtones";
       var POLL_INTERVAL_MS = 10000;
       var STORE_LIST = ["LICUART", "RIFATH", "MINTVITE", "PAPERFOXPNG"];
       var STORE_COLORS = { LICUART: "#6d4aff", RIFATH: "#14b8a6", MINTVITE: "#ec4899", PAPERFOXPNG: "#f59e0b" };
+      var EYE_OPEN_SVG = "<svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle></svg>";
+      var EYE_OFF_SVG = "<svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9.88 9.88a3 3 0 1 0 4.24 4.24\"></path><path d=\"M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68\"></path><path d=\"M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61\"></path><line x1=\"2\" x2=\"22\" y1=\"2\" y2=\"22\"></line></svg>";
 
       var state = {
         reports: [],
         timeFilter: "all",
         storeFilter: "SEMUA",
+        showRevenue: localStorage.getItem(LS_SHOW_REV_KEY) !== "false",
+        usdRate: Number(localStorage.getItem(LS_USD_RATE_KEY)) || 16000,
         isMonitoring: false,
         timerId: null,
         knownIds: {},
@@ -670,6 +750,7 @@
 
       var elThemeToggle = document.getElementById("themeToggleBtn");
       var elUrlInput = document.getElementById("webAppUrlInput");
+      var elUsdRateInput = document.getElementById("usdRateInput");
       var elSaveUrlBtn = document.getElementById("saveUrlBtn");
       var elManualRefreshBtn = document.getElementById("manualRefreshBtn");
       var elActivateBtn = document.getElementById("activateBtn");
@@ -678,6 +759,10 @@
       var elErrorBanner = document.getElementById("errorBanner");
       var elHeroTotal = document.getElementById("heroTotalCount");
       var elHeroSummary = document.getElementById("heroFilterSummary");
+      var elHeroRevenueLabel = document.getElementById("heroRevenueLabel");
+      var elHeroRevenueVal = document.getElementById("heroRevenueVal");
+      var elHeroRevenueSub = document.getElementById("heroRevenueSub");
+      var elToggleRevenueBtn = document.getElementById("toggleRevenueBtn");
       var elStatOrder = document.getElementById("statOrder");
       var elStatPesan = document.getElementById("statPesan");
       var elStatWeEdit = document.getElementById("statWeEdit");
@@ -953,11 +1038,103 @@
         elCopyEmailBtn.textContent = "Tersalin!";
       });
 
+      function parseCurrencyNumber(raw) {
+        var cleaned = String(raw || "").trim();
+        if (!cleaned) return 0;
+        var hasDot = cleaned.indexOf(".") !== -1;
+        var hasComma = cleaned.indexOf(",") !== -1;
+        var normalized = cleaned;
+        if (hasDot && hasComma) {
+          if (cleaned.lastIndexOf(".") > cleaned.lastIndexOf(",")) {
+            normalized = cleaned.replace(/,/g, "");
+          } else {
+            normalized = cleaned.replace(/\./g, "").replace(",", ".");
+          }
+        } else if (hasComma) {
+          var cp = cleaned.split(",");
+          if (cp.length === 2 && cp[1].length > 0 && cp[1].length <= 2) {
+            normalized = cp[0] + "." + cp[1];
+          } else {
+            normalized = cleaned.replace(/,/g, "");
+          }
+        } else if (hasDot) {
+          var dp = cleaned.split(".");
+          if (dp.length === 2 && dp[1].length > 0 && dp[1].length <= 2) {
+            normalized = cleaned;
+          } else {
+            normalized = cleaned.replace(/\./g, "");
+          }
+        }
+        var num = parseFloat(normalized);
+        return isFinite(num) && num > 0 ? num : 0;
+      }
+
+      function matchCurrencyValue(text, re) {
+        var m = String(text || "").match(re);
+        return m && m[1] ? parseCurrencyNumber(m[1]) : 0;
+      }
+
+      function extractOrderRp(item) {
+        if (String(item.jenis || "").toUpperCase() !== "ORDER") return 0;
+        var rate = state.usdRate > 0 ? state.usdRate : 16000;
+        var reLblIdr1 = /(?:order\s*total|grand\s*total|total\s*pesanan|total\s*pembayaran|total)\s*[:=\-]?\s*(?:rp\.?|idr)\s*([0-9][0-9.,]*)/i;
+        var reLblIdr2 = /(?:order\s*total|grand\s*total|total\s*pesanan|total\s*pembayaran|total)\s*[:=\-]?\s*([0-9][0-9.,]*)\s*(?:idr|rp)\b/i;
+        var reAnyIdr1 = /(?:\brp\.?|\bidr)\s*([0-9][0-9.,]*)/i;
+        var reAnyIdr2 = /\b([0-9][0-9.,]*)\s*idr\b/i;
+        var reLblUsd1 = /(?:order\s*total|grand\s*total|total)\s*[:=\-]?\s*(?:us\$|usd|\$)\s*([0-9][0-9.,]*)/i;
+        var reLblUsd2 = /(?:order\s*total|grand\s*total|total)\s*[:=\-]?\s*([0-9][0-9.,]*)\s*usd\b/i;
+        var reAnyUsd1 = /(?:us\$|\busd|\$)\s*([0-9][0-9.,]*)/i;
+        var reAnyUsd2 = /\b([0-9][0-9.,]*)\s*usd\b/i;
+
+        if (typeof item.nominal === "number" && isFinite(item.nominal) && item.nominal > 0) {
+          return Math.round(item.nominal);
+        }
+        if (typeof item.nominal === "string" && item.nominal.trim().length > 0) {
+          var nomStr = item.nominal.trim();
+          var nIdr = matchCurrencyValue(nomStr, reAnyIdr1) || matchCurrencyValue(nomStr, reAnyIdr2);
+          if (nIdr > 0) return Math.round(nIdr);
+          var nUsd = matchCurrencyValue(nomStr, reAnyUsd1) || matchCurrencyValue(nomStr, reAnyUsd2);
+          if (nUsd > 0) return Math.round(nUsd * rate);
+          var nPlain = parseCurrencyNumber(nomStr);
+          if (nPlain > 0) return Math.round(nPlain);
+        }
+
+        var full = String(item.isi_lengkap || "");
+        var subj = String(item.subject || "");
+        var summ = String(item.ringkasan || "");
+
+        var v = matchCurrencyValue(full, reLblIdr1) || matchCurrencyValue(full, reLblIdr2) ||
+                matchCurrencyValue(subj, reLblIdr1) || matchCurrencyValue(subj, reLblIdr2) ||
+                matchCurrencyValue(summ, reLblIdr1) || matchCurrencyValue(summ, reLblIdr2);
+        if (v > 0) return Math.round(v);
+
+        v = matchCurrencyValue(subj, reAnyIdr1) || matchCurrencyValue(subj, reAnyIdr2) ||
+            matchCurrencyValue(summ, reAnyIdr1) || matchCurrencyValue(summ, reAnyIdr2) ||
+            matchCurrencyValue(full, reAnyIdr1) || matchCurrencyValue(full, reAnyIdr2);
+        if (v > 0) return Math.round(v);
+
+        v = matchCurrencyValue(full, reLblUsd1) || matchCurrencyValue(full, reLblUsd2) ||
+            matchCurrencyValue(subj, reLblUsd1) || matchCurrencyValue(subj, reLblUsd2) ||
+            matchCurrencyValue(summ, reLblUsd1) || matchCurrencyValue(summ, reLblUsd2);
+        if (v > 0) return Math.round(v * rate);
+
+        v = matchCurrencyValue(subj, reAnyUsd1) || matchCurrencyValue(subj, reAnyUsd2) ||
+            matchCurrencyValue(summ, reAnyUsd1) || matchCurrencyValue(summ, reAnyUsd2) ||
+            matchCurrencyValue(full, reAnyUsd1) || matchCurrencyValue(full, reAnyUsd2);
+        return v > 0 ? Math.round(v * rate) : 0;
+      }
+
+      function formatRupiah(amount) {
+        var safe = isFinite(amount) ? Math.round(amount) : 0;
+        return "Rp " + safe.toLocaleString("id-ID");
+      }
+
       function renderAll() {
         var filtered = [];
         var totalOrder = 0;
         var totalPesan = 0;
         var totalWeEdit = 0;
+        var totalOrderRp = 0;
         var perStore = {};
         for (var s = 0; s < STORE_LIST.length; s++) {
           perStore[STORE_LIST[s]] = { order: 0, pesan: 0, total: 0 };
@@ -972,6 +1149,7 @@
           var jUp = String(item.jenis || "").toUpperCase();
           if (jUp === "ORDER") {
             totalOrder++;
+            totalOrderRp += extractOrderRp(item);
             if (item.isi_lengkap && String(item.isi_lengkap).trim().length > 0) totalWeEdit++;
           } else if (jUp === "PESAN") {
             totalPesan++;
@@ -989,9 +1167,15 @@
         var weEditPct = totalOrder > 0 ? Math.round((totalWeEdit / totalOrder) * 100) : 0;
 
         var timeLabel = state.timeFilter === "all" ? "Semua Data" : (state.timeFilter === "today" ? "Hari Ini" : (state.timeFilter === "7d" ? "7 Hari Terakhir" : "30 Hari Terakhir"));
+        var timeShort = state.timeFilter === "all" ? "Semua" : (state.timeFilter === "today" ? "Hari Ini" : (state.timeFilter === "7d" ? "7 Hari" : "30 Hari"));
         var storeLabel = state.storeFilter === "SEMUA" ? "Semua Toko" : state.storeFilter;
         elHeroSummary.textContent = "Ringkasan 4 Toko Etsy - " + storeLabel + " / " + timeLabel;
         elHeroTotal.textContent = String(totalAll);
+        elHeroRevenueLabel.textContent = "Total Order - " + timeShort;
+        elHeroRevenueVal.textContent = state.showRevenue ? formatRupiah(totalOrderRp) : "Rp \u2022\u2022\u2022\u2022\u2022\u2022\u2022";
+        elHeroRevenueSub.textContent = totalOrder + " order (" + timeShort + ")";
+        elToggleRevenueBtn.innerHTML = state.showRevenue ? EYE_OPEN_SVG : EYE_OFF_SVG;
+        elToggleRevenueBtn.title = state.showRevenue ? "Sembunyikan nominal Rp" : "Lihat nominal Rp";
         elStatOrder.textContent = String(totalOrder);
         elStatPesan.textContent = String(totalPesan);
         elStatWeEdit.textContent = String(totalWeEdit);
@@ -1057,6 +1241,8 @@
             var jenisUp = String(rep.jenis || "").toUpperCase();
             var isOrder = jenisUp === "ORDER";
             var hasFull = isOrder && rep.isi_lengkap && String(rep.isi_lengkap).trim().length > 0;
+            var orderRp = isOrder ? extractOrderRp(rep) : 0;
+            var rpBadge = orderRp > 0 ? (" &middot; <span class=\"meta-rp\">" + (state.showRevenue ? formatRupiah(orderRp) : "Rp \u2022\u2022\u2022\u2022") + "</span>") : "";
 
             var row = document.createElement("article");
             row.className = "report-row";
@@ -1066,7 +1252,7 @@
 
             var meta = document.createElement("div");
             meta.className = "report-meta";
-            meta.innerHTML = "<span>" + (rep.toko || "-") + "</span> &middot; <span class=\"" + (isOrder ? "meta-order" : "meta-pesan") + "\">" + (jenisUp || "-") + "</span>" + (hasFull ? " &middot; <span class=\"meta-weedit\">WE EDIT</span>" : "");
+            meta.innerHTML = "<span>" + (rep.toko || "-") + "</span> &middot; <span class=\"" + (isOrder ? "meta-order" : "meta-pesan") + "\">" + (jenisUp || "-") + "</span>" + rpBadge + (hasFull ? " &middot; <span class=\"meta-weedit\">WE EDIT</span>" : "");
             main.appendChild(meta);
 
             var subj = document.createElement("h3");
@@ -1234,8 +1420,23 @@
         renderAll();
       });
 
+      elToggleRevenueBtn.addEventListener("click", function () {
+        state.showRevenue = !state.showRevenue;
+        localStorage.setItem(LS_SHOW_REV_KEY, state.showRevenue ? "true" : "false");
+        renderAll();
+      });
+
+      elUsdRateInput.addEventListener("change", function () {
+        var val = Number(elUsdRateInput.value);
+        state.usdRate = isFinite(val) && val > 0 ? Math.round(val) : 16000;
+        elUsdRateInput.value = String(state.usdRate);
+        localStorage.setItem(LS_USD_RATE_KEY, String(state.usdRate));
+        renderAll();
+      });
+
       applyTheme(localStorage.getItem(LS_THEME_KEY) || "light");
       elUrlInput.value = localStorage.getItem(LS_URL_KEY) || "";
+      elUsdRateInput.value = String(state.usdRate);
       refreshAudioLabels();
       renderAll();
     })();
