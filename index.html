@@ -209,6 +209,45 @@
       color: #5335d1;
     }
 
+    .hero-custom-dates {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.14);
+      font-size: 11px;
+    }
+
+    .hero-custom-dates.open { display: inline-flex; }
+
+    .hero-date-input {
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 5px 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .setup-custom-dates {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .setup-custom-dates.open { display: flex; }
+
     .hero-revenue-box {
       flex: 0 0 auto;
       min-width: 195px;
@@ -535,17 +574,25 @@
           <div class="hero-top-row">
             <div class="hero-left">
               <div id="heroTimeFilterGroup" class="hero-period-bar">
-                <button type="button" class="hero-period-btn active" data-time="all">Semua</button>
-                <button type="button" class="hero-period-btn" data-time="today">Hari Ini</button>
+                <button type="button" class="hero-period-btn active" data-time="today">Hari Ini</button>
+                <button type="button" class="hero-period-btn" data-time="yesterday">Kemarin</button>
                 <button type="button" class="hero-period-btn" data-time="7d">7 Hari</button>
                 <button type="button" class="hero-period-btn" data-time="30d">30 Hari</button>
+                <button type="button" class="hero-period-btn" data-time="all">Semua</button>
+                <button type="button" class="hero-period-btn" data-time="custom">Custom</button>
               </div>
-              <div id="heroFilterSummary" class="hero-sub">Ringkasan 4 Toko Etsy - Semua Toko / Semua Data</div>
+              <div id="heroCustomDateRow" class="hero-custom-dates">
+                <span>Dari</span>
+                <input id="heroCustomStart" type="date" class="hero-date-input" />
+                <span>s/d</span>
+                <input id="heroCustomEnd" type="date" class="hero-date-input" />
+              </div>
+              <div id="heroFilterSummary" class="hero-sub">Ringkasan 4 Toko Etsy - Semua Toko / Hari Ini</div>
               <div id="heroTotalCount" class="hero-total">0</div>
             </div>
             <div class="hero-revenue-box">
               <div class="hero-revenue-head">
-                <span id="heroRevenueLabel" class="hero-revenue-label">Total Order - Semua</span>
+                <span id="heroRevenueLabel" class="hero-revenue-label">Total Order - Hari Ini</span>
                 <button id="toggleRevenueBtn" type="button" class="eye-toggle-btn" title="Lihat / Sembunyikan nominal Rp" aria-label="Lihat atau sembunyikan total Rp"></button>
               </div>
               <div id="heroRevenueVal" class="hero-revenue-val">Rp 0</div>
@@ -656,10 +703,16 @@
         <h2 class="feed-title">Filter Periode Waktu &amp; Toko Etsy</h2>
         <div style="font-size:12px; color:var(--text-muted); margin-top:10px;">Periode Waktu:</div>
         <div id="timeFilterGroup" class="filter-group">
-          <button type="button" class="tab-btn active" data-time="all">Semua Data</button>
-          <button type="button" class="tab-btn" data-time="today">Hari Ini</button>
+          <button type="button" class="tab-btn active" data-time="today">Hari Ini</button>
+          <button type="button" class="tab-btn" data-time="yesterday">Kemarin</button>
           <button type="button" class="tab-btn" data-time="7d">7 Hari Terakhir</button>
           <button type="button" class="tab-btn" data-time="30d">30 Hari Terakhir</button>
+          <button type="button" class="tab-btn" data-time="all">Semua Data</button>
+          <button type="button" class="tab-btn" data-time="custom">Custom Tanggal</button>
+        </div>
+        <div id="setupCustomDateRow" class="setup-custom-dates">
+          <label>Dari: <input id="setupCustomStart" type="date" class="input-text" style="width:auto; padding:6px 10px;" /></label>
+          <label>Sampai: <input id="setupCustomEnd" type="date" class="input-text" style="width:auto; padding:6px 10px;" /></label>
         </div>
         <div style="font-size:12px; color:var(--text-muted);">Toko Etsy:</div>
         <div id="storeFilterGroup" class="filter-group">
@@ -734,9 +787,22 @@
       var EYE_OPEN_SVG = "<svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle></svg>";
       var EYE_OFF_SVG = "<svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9.88 9.88a3 3 0 1 0 4.24 4.24\"></path><path d=\"M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68\"></path><path d=\"M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61\"></path><line x1=\"2\" x2=\"22\" y1=\"2\" y2=\"22\"></line></svg>";
 
+      function toLocalDateInput(d) {
+        var y = d.getFullYear();
+        var m = String(d.getMonth() + 1);
+        var day = String(d.getDate());
+        if (m.length < 2) m = "0" + m;
+        if (day.length < 2) day = "0" + day;
+        return y + "-" + m + "-" + day;
+      }
+
+      var todayStr = toLocalDateInput(new Date());
+
       var state = {
         reports: [],
-        timeFilter: "all",
+        timeFilter: "today",
+        customStart: todayStr,
+        customEnd: todayStr,
         storeFilter: "SEMUA",
         showRevenue: localStorage.getItem(LS_SHOW_REV_KEY) !== "false",
         usdRate: Number(localStorage.getItem(LS_USD_RATE_KEY)) || 16000,
@@ -763,6 +829,12 @@
       var elHeroRevenueVal = document.getElementById("heroRevenueVal");
       var elHeroRevenueSub = document.getElementById("heroRevenueSub");
       var elToggleRevenueBtn = document.getElementById("toggleRevenueBtn");
+      var elHeroCustomDateRow = document.getElementById("heroCustomDateRow");
+      var elHeroCustomStart = document.getElementById("heroCustomStart");
+      var elHeroCustomEnd = document.getElementById("heroCustomEnd");
+      var elSetupCustomDateRow = document.getElementById("setupCustomDateRow");
+      var elSetupCustomStart = document.getElementById("setupCustomStart");
+      var elSetupCustomEnd = document.getElementById("setupCustomEnd");
       var elStatOrder = document.getElementById("statOrder");
       var elStatPesan = document.getElementById("statPesan");
       var elStatWeEdit = document.getElementById("statWeEdit");
@@ -1002,13 +1074,58 @@
         return new Date(m).toLocaleString("id-ID", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
       }
 
+      function parseLocalDateBoundary(dateStr, endOfDay) {
+        if (!dateStr) return null;
+        var p = String(dateStr).split("-");
+        if (p.length !== 3) return null;
+        var y = Number(p[0]);
+        var mo = Number(p[1]) - 1;
+        var dy = Number(p[2]);
+        if (!isFinite(y) || !isFinite(mo) || !isFinite(dy)) return null;
+        return endOfDay ? new Date(y, mo, dy, 23, 59, 59, 999).getTime() : new Date(y, mo, dy, 0, 0, 0, 0).getTime();
+      }
+
+      function formatShortDateId(dateStr) {
+        var ms = parseLocalDateBoundary(dateStr, false);
+        if (ms === null) return dateStr || "";
+        return new Date(ms).toLocaleDateString("id-ID", { day: "2-digit", month: "short" });
+      }
+
+      function getCustomRangeLabel() {
+        if (state.customStart && state.customEnd) {
+          if (state.customStart === state.customEnd) return formatShortDateId(state.customStart);
+          return formatShortDateId(state.customStart) + " - " + formatShortDateId(state.customEnd);
+        }
+        if (state.customStart) return "Mulai " + formatShortDateId(state.customStart);
+        if (state.customEnd) return "s/d " + formatShortDateId(state.customEnd);
+        return "Custom Tanggal";
+      }
+
       function matchesTime(ts) {
         if (state.timeFilter === "all") return true;
         var m = parseMs(ts);
         if (!m) return false;
         var now = new Date();
+        var startToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
         if (state.timeFilter === "today") {
-          return m >= new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+          return m >= startToday;
+        }
+        if (state.timeFilter === "yesterday") {
+          var startYesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1).getTime();
+          return m >= startYesterday && m < startToday;
+        }
+        if (state.timeFilter === "custom") {
+          var sMs = parseLocalDateBoundary(state.customStart, false);
+          var eMs = parseLocalDateBoundary(state.customEnd, true);
+          if (sMs === null && eMs === null) return true;
+          if (sMs !== null && eMs !== null) {
+            if (sMs <= eMs) return m >= sMs && m <= eMs;
+            var swS = parseLocalDateBoundary(state.customEnd, false);
+            var swE = parseLocalDateBoundary(state.customStart, true);
+            return swS !== null && swE !== null && m >= swS && m <= swE;
+          }
+          if (sMs !== null) return m >= sMs;
+          return eMs !== null ? m <= eMs : true;
         }
         var days = state.timeFilter === "7d" ? 7 : 30;
         return m >= (now.getTime() - days * 86400000);
@@ -1166,8 +1283,9 @@
         var pesanPct = totalAll > 0 ? (100 - orderPct) : 0;
         var weEditPct = totalOrder > 0 ? Math.round((totalWeEdit / totalOrder) * 100) : 0;
 
-        var timeLabel = state.timeFilter === "all" ? "Semua Data" : (state.timeFilter === "today" ? "Hari Ini" : (state.timeFilter === "7d" ? "7 Hari Terakhir" : "30 Hari Terakhir"));
-        var timeShort = state.timeFilter === "all" ? "Semua" : (state.timeFilter === "today" ? "Hari Ini" : (state.timeFilter === "7d" ? "7 Hari" : "30 Hari"));
+        var customLbl = getCustomRangeLabel();
+        var timeLabel = state.timeFilter === "all" ? "Semua Data" : (state.timeFilter === "today" ? "Hari Ini" : (state.timeFilter === "yesterday" ? "Kemarin" : (state.timeFilter === "7d" ? "7 Hari Terakhir" : (state.timeFilter === "30d" ? "30 Hari Terakhir" : ("Custom (" + customLbl + ")")))));
+        var timeShort = state.timeFilter === "all" ? "Semua" : (state.timeFilter === "today" ? "Hari Ini" : (state.timeFilter === "yesterday" ? "Kemarin" : (state.timeFilter === "7d" ? "7 Hari" : (state.timeFilter === "30d" ? "30 Hari" : customLbl))));
         var storeLabel = state.storeFilter === "SEMUA" ? "Semua Toko" : state.storeFilter;
         elHeroSummary.textContent = "Ringkasan 4 Toko Etsy - " + storeLabel + " / " + timeLabel;
         elHeroTotal.textContent = String(totalAll);
@@ -1385,6 +1503,16 @@
         fetchReports(false);
       });
 
+      function syncCustomDateVisibility() {
+        if (state.timeFilter === "custom") {
+          elHeroCustomDateRow.classList.add("open");
+          elSetupCustomDateRow.classList.add("open");
+        } else {
+          elHeroCustomDateRow.classList.remove("open");
+          elSetupCustomDateRow.classList.remove("open");
+        }
+      }
+
       function applyTimeFilterValue(val) {
         state.timeFilter = val;
         var allTimeBtns = document.querySelectorAll("button[data-time]");
@@ -1395,8 +1523,24 @@
             allTimeBtns[i].classList.remove("active");
           }
         }
+        syncCustomDateVisibility();
         renderAll();
       }
+
+      function syncCustomDates(startVal, endVal) {
+        state.customStart = startVal;
+        state.customEnd = endVal;
+        elHeroCustomStart.value = startVal;
+        elHeroCustomEnd.value = endVal;
+        elSetupCustomStart.value = startVal;
+        elSetupCustomEnd.value = endVal;
+        renderAll();
+      }
+
+      elHeroCustomStart.addEventListener("change", function () { syncCustomDates(elHeroCustomStart.value, state.customEnd); });
+      elHeroCustomEnd.addEventListener("change", function () { syncCustomDates(state.customStart, elHeroCustomEnd.value); });
+      elSetupCustomStart.addEventListener("change", function () { syncCustomDates(elSetupCustomStart.value, state.customEnd); });
+      elSetupCustomEnd.addEventListener("change", function () { syncCustomDates(state.customStart, elSetupCustomEnd.value); });
 
       elHeroTimeFilterGroup.addEventListener("click", function (evt) {
         var btn = evt.target.closest("button[data-time]");
@@ -1437,8 +1581,9 @@
       applyTheme(localStorage.getItem(LS_THEME_KEY) || "light");
       elUrlInput.value = localStorage.getItem(LS_URL_KEY) || "";
       elUsdRateInput.value = String(state.usdRate);
+      syncCustomDates(state.customStart, state.customEnd);
+      applyTimeFilterValue("today");
       refreshAudioLabels();
-      renderAll();
     })();
   </script>
 </body>
