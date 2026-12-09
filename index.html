@@ -1,105 +1,1583 @@
-import React, {useState} from 'react';
-import {Download, Share, Smartphone, X} from 'lucide-react';
-import {usePWAInstall} from '../hooks/usePWAInstall';
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pusat Monitor 4 Toko Etsy Real-Time</title>
+  <meta name="description" content="Pusat monitor real-time 4 toko Etsy (LICUART, RIFATH, MINTVITE, PAPERFOXPNG) sebagai PWA dengan dukungan 100% offline, grafik, nada dering kustom, dan notifikasi pop-up." />
+  <meta name="theme-color" content="#5b3fd9" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Monitor Etsy" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <style>
+    :root {
+      --bg: #f3f1ff;
+      --surface: #ffffff;
+      --surface-alt: #f7f5ff;
+      --text: #14122b;
+      --text-muted: #6b678a;
+      --border: #e7e3ff;
+      --accent: #5b3fd9;
+      --accent-2: #7c5cfa;
+      --coral: #f45d7a;
+      --cyan: #22c1dc;
+      --amber: #d97706;
+      --order-bg: #f1edff;
+      --order-text: #5b3fd9;
+      --pesan-bg: #fff0f3;
+      --pesan-text: #e11d48;
+      --weedit-bg: #fffbeb;
+      --weedit-text: #b45309;
+      --danger-bg: #fff1f2;
+      --danger-text: #be123c;
+      --danger-border: #fecdd3;
+      --shadow: 0 14px 36px rgba(91, 63, 217, 0.07);
+      --modal-backdrop: rgba(13, 12, 26, 0.65);
+    }
 
-export const PWAInstallButton: React.FC = () => {
-  const {isInstallable, isInstalled, isIOS, install} = usePWAInstall();
-  const [showGuide, setShowGuide] = useState(false);
+    [data-theme="dark"] {
+      --bg: #0d0c1a;
+      --surface: #17162a;
+      --surface-alt: #100f1f;
+      --text: #f5f4ff;
+      --text-muted: #9f9bc2;
+      --border: rgba(139, 92, 246, 0.18);
+      --accent: #7c5cfa;
+      --accent-2: #9b7bff;
+      --order-bg: rgba(124, 92, 250, 0.18);
+      --order-text: #c4b5fd;
+      --pesan-bg: rgba(244, 93, 122, 0.16);
+      --pesan-text: #fda4af;
+      --weedit-bg: rgba(245, 158, 11, 0.18);
+      --weedit-text: #fcd34d;
+      --danger-bg: rgba(225, 29, 72, 0.15);
+      --danger-text: #fda4af;
+      --danger-border: rgba(225, 29, 72, 0.35);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --modal-backdrop: rgba(5, 4, 14, 0.8);
+    }
 
-  if (isInstalled) {
-    return null;
-  }
+    * { box-sizing: border-box; }
 
-  if (isInstallable) {
-    return (
-      <button
-        type="button"
-        onClick={install}
-        className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-[14px] bg-gradient-to-br from-[#5b3fd9] to-[#7c5cfa] px-3.5 py-2 text-xs font-semibold text-white whitespace-nowrap shadow-sm transition hover:opacity-95"
-      >
-        <Download className="h-3.5 w-3.5" />
-        Instal Aplikasi
-      </button>
-    );
-  }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
 
-  return (
-    <>
-      <button
-        type="button"
-        onClick={() => setShowGuide(true)}
-        className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-[14px] bg-gradient-to-br from-[#5b3fd9] to-[#7c5cfa] px-3.5 py-2 text-xs font-semibold text-white whitespace-nowrap shadow-sm transition hover:opacity-95"
-      >
-        {isIOS ? <Share className="h-3.5 w-3.5" /> : <Smartphone className="h-3.5 w-3.5" />}
-        {isIOS ? 'Instal di iOS' : 'Instal PWA'}
-      </button>
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
 
-      {showGuide && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--modal-backdrop)] p-4"
-          role="dialog"
-          aria-modal="true"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setShowGuide(false);
-          }}
-        >
-          <div className="w-full max-w-md rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 text-[var(--text)] shadow-xl">
-            <div className="flex items-center justify-between gap-2">
-              <h3 className="m-0 text-base font-bold">
-                {isIOS ? 'Instal di iPhone / iPad' : 'Instal ke Layar Utama (HP & Laptop)'}
-              </h3>
-              <button
-                type="button"
-                onClick={() => setShowGuide(false)}
-                aria-label="Tutup panduan instalasi"
-                className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] text-[var(--text-muted)]"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
 
-            {isIOS ? (
-              <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm text-[var(--text-muted)]">
-                <li>
-                  Ketuk tombol <strong className="text-[var(--text)]">Bagikan (Share)</strong> di bilah Safari.
-                </li>
-                <li>
-                  Gulir ke bawah lalu pilih <strong className="text-[var(--text)]">Tambahkan ke Layar Utama</strong>.
-                </li>
-                <li>
-                  Ketuk <strong className="text-[var(--text)]">Tambah</strong> agar aplikasi tampil di layar utama &amp; siap digunakan offline.
-                </li>
-              </ol>
-            ) : (
-              <div className="mt-3 space-y-3 text-sm text-[var(--text-muted)]">
-                <p className="m-0">
-                  Aplikasi ini sudah dilengkapi <strong className="text-[var(--text)]">manifest.json</strong>,{' '}
-                  <strong className="text-[var(--text)]">Service Worker (sw.js)</strong>, dan cache offline penuh.
-                </p>
-                <ol className="list-decimal space-y-2 pl-5">
-                  <li>
-                    Buka alamat aplikasi langsung di tab browser Chrome / Edge (bukan di dalam jendela preview).
-                  </li>
-                  <li>
-                    Klik tombol <strong className="text-[var(--text)]">Instal Aplikasi</strong> di header atau ikon instal di ujung kanan address bar (di HP Android: menu titik tiga &rarr; <strong className="text-[var(--text)]">Tambahkan ke layar utama / Instal aplikasi</strong>).
-                  </li>
-                  <li>
-                    Setelah terinstal, aplikasi dapat dibuka langsung dari layar utama dan tetap berjalan 100% offline.
-                  </li>
-                </ol>
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+      white-space: nowrap;
+    }
+
+    .nav-links { display: flex; align-items: center; gap: 20px; }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      padding: 6px 2px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 14px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 9px 14px;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-gradient { background: linear-gradient(135deg, #5b3fd9, #7c5cfa); color: #ffffff; border: none; }
+    .btn-coral { background: linear-gradient(135deg, #f59e0b, #f45d7a); color: #ffffff; border: none; }
+
+    .container { max-width: 1080px; margin: 0 auto; padding: 24px 16px 56px; }
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+
+    .hero-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 18px; margin-bottom: 20px; }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      padding: 24px;
+      color: #ffffff;
+      background: linear-gradient(135deg, #5b3fd9 0%, #6b4cf0 55%, #8765ff 100%);
+      box-shadow: 0 18px 42px rgba(91, 63, 217, 0.25);
+    }
+
+    .hero-top-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .hero-left { min-width: 0; flex: 1 1 240px; }
+
+    .hero-period-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.16);
+      margin-bottom: 12px;
+    }
+
+    .hero-period-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .hero-period-btn:hover { background: rgba(255, 255, 255, 0.12); color: #ffffff; }
+    .hero-period-btn.active { background: #ffffff; color: #5335d1; }
+
+    .custom-date-bar {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .custom-date-bar.open { display: flex; }
+    .custom-date-label { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; }
+    .custom-date-input {
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.96);
+      color: #14122b;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 8px;
+      outline: none;
+    }
+
+    .hero-revenue-box {
+      flex: 0 0 auto;
+      min-width: 195px;
+      padding: 12px 15px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      text-align: right;
+    }
+
+    .hero-revenue-head { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+    .hero-revenue-label { font-size: 11px; font-weight: 600; opacity: 0.9; }
+
+    .eye-toggle-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      border: none;
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .eye-toggle-btn:hover { background: rgba(255, 255, 255, 0.32); }
+    .hero-revenue-val { margin-top: 6px; font-size: 22px; font-weight: 700; line-height: 1.2; font-family: ui-monospace, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .hero-revenue-sub { margin-top: 3px; font-size: 11px; opacity: 0.82; font-variant-numeric: tabular-nums; }
+    .hero-sub { font-size: 12px; opacity: 0.88; }
+    .hero-total { font-size: 42px; font-weight: 700; line-height: 1.1; margin-top: 6px; font-variant-numeric: tabular-nums; }
+
+    .hero-mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .mini-label { font-size: 11px; opacity: 0.85; }
+    .mini-val { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+    .btn-activate {
+      width: 100%;
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: none;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      background-color: #ffffff;
+      color: #5335d1;
+    }
+
+    .btn-activate.active { background-color: #f45d7a; color: #ffffff; }
+
+    .hero-foot { margin-top: 12px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 11px; opacity: 0.9; }
+    .link-inline { background: none; border: none; padding: 0; color: #ffffff; font-size: 11px; font-weight: 700; text-decoration: underline; cursor: pointer; }
+
+    .card { background-color: var(--surface); border: 1px solid var(--border); border-radius: 26px; padding: 20px; box-shadow: var(--shadow); margin-bottom: 18px; }
+    .summary-gradient { border-radius: 20px; padding: 18px; color: #ffffff; background: linear-gradient(135deg, #f45d7a 0%, #a855d8 52%, #6384ff 100%); margin-bottom: 16px; }
+    .ratio-track { height: 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.25); overflow: hidden; margin: 12px 0 8px; }
+    .ratio-fill { height: 100%; border-radius: 999px; background: #ffffff; width: 0%; transition: width 0.35s ease; }
+
+    .bar-row { margin-bottom: 12px; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; margin-bottom: 5px; }
+    .bar-track { height: 12px; border-radius: 999px; background: var(--surface-alt); overflow: hidden; }
+    .bar-fill-order { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #22c1dc, #7b61ff); width: 0%; transition: width 0.35s ease; }
+    .bar-fill-pesan { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #7b61ff, #f45d7a); width: 0%; transition: width 0.35s ease; }
+
+    .feed-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; }
+    .feed-title { margin: 0; font-size: 15px; font-weight: 700; }
+
+    .report-row { padding: 14px 0; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; }
+    .report-main { flex: 1 1 300px; min-width: 0; }
+    .report-meta { font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
+    .meta-order { color: var(--order-text); }
+    .meta-pesan { color: var(--pesan-text); }
+    .meta-weedit { color: var(--weedit-text); }
+    .meta-rp { color: #059669; font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 700; }
+    [data-theme="dark"] .meta-rp { color: #34d399; }
+    .report-subject { margin: 0 0 4px; font-size: 14px; font-weight: 700; word-break: break-word; }
+    .report-summary { margin: 0 0 6px; font-size: 13px; color: var(--text-muted); word-break: break-word; }
+    .report-id { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; color: var(--text-muted); }
+    .report-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+    .report-time { font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+    .charts-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 18px; margin-bottom: 18px; }
+    .donut-wrap { position: relative; width: 196px; height: 196px; margin: 18px auto; display: flex; align-items: center; justify-content: center; }
+    .donut-center { position: absolute; text-align: center; }
+    .stores-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .store-ring-card { background-color: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 18px 14px; text-align: center; box-shadow: var(--shadow); }
+
+    .input-text { width: 100%; padding: 11px 14px; border-radius: 14px; border: 1px solid var(--border); background-color: var(--surface-alt); color: var(--text); font-size: 13px; }
+    .url-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .url-row .input-text { flex: 1 1 260px; }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; margin-bottom: 14px; }
+
+    .tab-btn { padding: 8px 14px; border-radius: 14px; border: 1px solid var(--border); background-color: var(--surface-alt); color: var(--text-muted); font-size: 12px; font-weight: 600; cursor: pointer; }
+    .tab-btn.active { background: linear-gradient(135deg, #5b3fd9, #7c5cfa); color: #ffffff; border-color: transparent; }
+
+    .audio-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .audio-box { border: 1px solid var(--border); border-radius: 18px; padding: 14px; background-color: var(--surface-alt); }
+    .file-input { display: none; }
+
+    .error-banner { display: none; background-color: var(--danger-bg); color: var(--danger-text); border: 1px solid var(--danger-border); border-radius: 14px; padding: 10px 14px; font-size: 12px; margin-bottom: 14px; }
+    .empty-box { padding: 34px 16px; text-align: center; color: var(--text-muted); font-size: 13px; }
+
+    .offline-toast {
+      display: none;
+      position: fixed;
+      left: 16px;
+      bottom: 16px;
+      z-index: 45;
+      background-color: #d97706;
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 14px;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    .offline-toast.show { display: inline-flex; align-items: center; gap: 8px; }
+
+    .modal-overlay { display: none; position: fixed; inset: 0; z-index: 50; background-color: var(--modal-backdrop); padding: 16px; align-items: center; justify-content: center; }
+    .modal-overlay.open { display: flex; }
+    .modal-box { width: 100%; max-width: 720px; max-height: 88vh; background-color: var(--surface); border: 1px solid var(--border); border-radius: 24px; display: flex; flex-direction: column; overflow: hidden; }
+    .modal-header, .modal-footer { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .modal-footer { border-bottom: none; border-top: 1px solid var(--border); justify-content: flex-end; }
+    .modal-meta { padding: 10px 18px; background: var(--surface-alt); font-size: 12px; color: var(--text-muted); border-bottom: 1px solid var(--border); }
+    .modal-body { padding: 18px; overflow-y: auto; white-space: pre-wrap; word-break: break-word; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; flex: 1; }
+
+    @media (max-width: 820px) {
+      .hero-grid, .charts-grid, .audio-grid { grid-template-columns: 1fr; }
+      .stores-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <h1 class="brand-title">Pusat Monitor Etsy</h1>
+      <nav class="nav-links">
+        <button type="button" class="nav-btn active" data-view="monitor">Monitor</button>
+        <button type="button" class="nav-btn" data-view="grafik">Grafik</button>
+        <button type="button" class="nav-btn" data-view="setup">Setup</button>
+      </nav>
+      <div class="header-actions">
+        <button id="pwaInstallBtn" type="button" class="btn btn-gradient">Instal PWA</button>
+        <button id="themeToggleBtn" type="button" class="btn">Mode Gelap</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="errorBanner" class="error-banner"></div>
+
+    <section id="view-monitor" class="view-section active">
+      <div class="hero-grid">
+        <div class="hero-card">
+          <div class="hero-top-row">
+            <div class="hero-left">
+              <div id="heroTimeFilterGroup" class="hero-period-bar">
+                <button type="button" class="hero-period-btn active" data-time="today">Hari Ini</button>
+                <button type="button" class="hero-period-btn" data-time="7d">7 Hari</button>
+                <button type="button" class="hero-period-btn" data-time="30d">30 Hari</button>
+                <button type="button" class="hero-period-btn" data-time="all">Semua</button>
+                <button type="button" class="hero-period-btn" data-time="custom">Custom</button>
               </div>
-            )}
-
-            <button
-              type="button"
-              onClick={() => setShowGuide(false)}
-              className="mt-5 w-full cursor-pointer rounded-[14px] border-none bg-gradient-to-br from-[#5b3fd9] to-[#7c5cfa] py-2.5 text-xs font-semibold text-white"
-            >
-              Mengerti
-            </button>
+              <div id="customDateBar" class="custom-date-bar">
+                <label class="custom-date-label"><span>Dari</span><input id="customDateFrom" type="date" class="custom-date-input" /></label>
+                <label class="custom-date-label"><span>Sampai</span><input id="customDateTo" type="date" class="custom-date-input" /></label>
+              </div>
+              <div id="heroFilterSummary" class="hero-sub">Ringkasan 4 Toko Etsy - Semua Toko / Hari Ini</div>
+              <div id="heroTotalCount" class="hero-total">0</div>
+            </div>
+            <div class="hero-revenue-box">
+              <div class="hero-revenue-head">
+                <span id="heroRevenueLabel" class="hero-revenue-label">Total Order - Hari Ini</span>
+                <button id="toggleRevenueBtn" type="button" class="eye-toggle-btn" title="Lihat / Sembunyikan nominal Rp" aria-label="Lihat atau sembunyikan total Rp"></button>
+              </div>
+              <div id="heroRevenueVal" class="hero-revenue-val">Rp 0</div>
+              <div id="heroRevenueSub" class="hero-revenue-sub">0 order</div>
+            </div>
+          </div>
+          <div class="hero-mini-stats">
+            <div><div class="mini-label">Order</div><div id="statOrder" class="mini-val">0</div></div>
+            <div><div class="mini-label">Pesan</div><div id="statPesan" class="mini-val">0</div></div>
+            <div><div class="mini-label">We Edit</div><div id="statWeEdit" class="mini-val">0</div></div>
+          </div>
+          <button id="activateBtn" type="button" class="btn-activate">AKTIFKAN MONITOR REAL-TIME &amp; SUARA</button>
+          <div class="hero-foot">
+            <span id="lastSyncText">Pembaruan terakhir: -</span>
+            <button id="jumpSetupBtn" type="button" class="link-inline">Atur URL, Filter &amp; Suara di Setup</button>
           </div>
         </div>
-      )}
-    </>
-  );
-};
+
+        <div class="card" style="margin-bottom:0; display:flex; flex-direction:column; justify-content:space-between;">
+          <div class="summary-gradient">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:12px; opacity:0.9;">Rasio Pembelian vs Pesan</span>
+              <button id="jumpGrafikBtn" type="button" class="link-inline">Lihat Grafik</button>
+            </div>
+            <div id="heroOrderPctTitle" style="font-size:26px; font-weight:700; margin-top:4px;">0% Order</div>
+            <div class="ratio-track"><div id="heroRatioFill" class="ratio-fill"></div></div>
+            <div style="display:flex; justify-content:space-between; font-size:11px; opacity:0.95;">
+              <span id="heroOrderPctLabel">Pembelian: 0%</span>
+              <span id="heroPesanPctLabel">Pesan: 0%</span>
+            </div>
+          </div>
+          <div>
+            <div class="bar-row">
+              <div class="bar-head"><span>Pembelian (ORDER)</span><span id="miniBarOrderTxt">0 (0%)</span></div>
+              <div class="bar-track"><div id="miniBarOrder" class="bar-fill-order"></div></div>
+            </div>
+            <div class="bar-row" style="margin-bottom:0;">
+              <div class="bar-head"><span>Pesan Masuk (PESAN)</span><span id="miniBarPesanTxt">0 (0%)</span></div>
+              <div class="bar-track"><div id="miniBarPesan" class="bar-fill-pesan"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="feed-header">
+          <h2 class="feed-title">Laporan Masuk Terbaru</h2>
+          <span id="visibleCountText" style="font-size:12px; color:var(--text-muted);">0 laporan</span>
+        </div>
+        <div id="reportList">
+          <div class="empty-box">Belum ada data. Buka menu Setup untuk memasukkan URL Web App Google Sheets Anda.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-grafik" class="view-section">
+      <div class="charts-grid">
+        <div class="card" style="margin-bottom:0; text-align:center;">
+          <h2 class="feed-title" style="text-align:left;">Diagram Persentase Order vs Pesan</h2>
+          <div class="donut-wrap">
+            <svg viewBox="0 0 184 184" width="196" height="196" style="transform: rotate(-90deg);">
+              <circle cx="92" cy="92" r="72" fill="none" stroke="var(--border)" stroke-width="18"></circle>
+              <circle id="donutPesan" cx="92" cy="92" r="72" fill="none" stroke="#f45d7a" stroke-width="18" stroke-linecap="round" stroke-dasharray="0 452.4"></circle>
+              <circle id="donutOrder" cx="92" cy="92" r="72" fill="none" stroke="#6342f5" stroke-width="18" stroke-linecap="round" stroke-dasharray="0 452.4"></circle>
+            </svg>
+            <div class="donut-center">
+              <div style="font-size:11px; color:var(--text-muted);">Total</div>
+              <div id="donutTotalVal" style="font-size:28px; font-weight:700;">0</div>
+              <div id="donutPctSub" style="font-size:11px; color:var(--text-muted);">0% Order</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:0;">
+          <h2 class="feed-title" style="margin-bottom:16px;">Persentase Pembelian &amp; Pesan Masuk</h2>
+          <div class="bar-row">
+            <div class="bar-head"><span>Pembelian (ORDER)</span><span id="chartOrderTxt">0 (0%)</span></div>
+            <div class="bar-track" style="height:18px;"><div id="chartOrderBar" class="bar-fill-order"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-head"><span>Pesan Pembeli (PESAN)</span><span id="chartPesanTxt">0 (0%)</span></div>
+            <div class="bar-track" style="height:18px;"><div id="chartPesanBar" class="bar-fill-pesan"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-head"><span>Pesanan WE EDIT (dari Total Order)</span><span id="chartWeEditTxt">0 (0%)</span></div>
+            <div class="bar-track" style="height:18px;"><div id="chartWeEditBar" class="bar-fill-pesan" style="background:linear-gradient(90deg,#f59e0b,#f45d7a);"></div></div>
+          </div>
+        </div>
+      </div>
+      <div id="storeRingsGrid" class="stores-grid"></div>
+    </section>
+
+    <section id="view-setup" class="view-section">
+      <div class="card">
+        <h2 class="feed-title">URL Web App Server Pusat (Google Sheets)</h2>
+        <div class="url-row">
+          <input id="webAppUrlInput" type="url" class="input-text" placeholder="Tempel URL Web App (https://script.google.com/macros/s/.../exec)" />
+          <button id="saveUrlBtn" type="button" class="btn btn-gradient">Simpan URL</button>
+          <button id="manualRefreshBtn" type="button" class="btn">Muat Data</button>
+        </div>
+        <div id="statusText" style="margin-top:8px; font-size:12px; color:var(--text-muted);">URL disimpan otomatis di localStorage browser.</div>
+      </div>
+
+      <div class="card">
+        <h2 class="feed-title">Filter Periode Waktu &amp; Toko Etsy</h2>
+        <div style="font-size:12px; color:var(--text-muted); margin-top:10px;">Periode Waktu:</div>
+        <div id="timeFilterGroup" class="filter-group">
+          <button type="button" class="tab-btn active" data-time="today">Hari Ini</button>
+          <button type="button" class="tab-btn" data-time="7d">7 Hari Terakhir</button>
+          <button type="button" class="tab-btn" data-time="30d">30 Hari Terakhir</button>
+          <button type="button" class="tab-btn" data-time="all">Semua Data</button>
+        </div>
+        <div style="font-size:12px; color:var(--text-muted);">Toko Etsy:</div>
+        <div id="storeFilterGroup" class="filter-group">
+          <button type="button" class="tab-btn active" data-store="SEMUA">Semua Toko</button>
+          <button type="button" class="tab-btn" data-store="LICUART">LICUART</button>
+          <button type="button" class="tab-btn" data-store="RIFATH">RIFATH</button>
+          <button type="button" class="tab-btn" data-store="MINTVITE">MINTVITE</button>
+          <button type="button" class="tab-btn" data-store="PAPERFOXPNG">PAPERFOXPNG</button>
+        </div>
+        <div style="font-size:12px; color:var(--text-muted); margin-top:6px;">Kurs USD ke Rupiah (opsional jika order dalam $):</div>
+        <div style="max-width:240px; margin-top:6px;">
+          <input id="usdRateInput" type="number" min="1000" step="100" class="input-text" value="16000" />
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="feed-title" style="margin-bottom:12px;">Pengaturan Nada Dering Kustom (IndexedDB)</h2>
+        <div class="audio-grid">
+          <div class="audio-box">
+            <div style="font-size:13px; font-weight:700;">Nada Dering ORDER</div>
+            <div id="orderAudioName" style="font-size:12px; color:var(--text-muted); margin:6px 0 10px;">Suara bawaan (Sintetis Web Audio)</div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <label class="btn btn-gradient" for="orderAudioInput">Pilih Audio</label>
+              <input id="orderAudioInput" class="file-input" type="file" accept="audio/*" />
+              <button id="testOrderAudioBtn" type="button" class="btn">Tes Suara</button>
+              <button id="resetOrderAudioBtn" type="button" class="btn">Reset</button>
+            </div>
+          </div>
+          <div class="audio-box">
+            <div style="font-size:13px; font-weight:700;">Nada Dering PESAN</div>
+            <div id="pesanAudioName" style="font-size:12px; color:var(--text-muted); margin:6px 0 10px;">Suara bawaan (Sintetis Web Audio)</div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <label class="btn btn-coral" for="pesanAudioInput">Pilih Audio</label>
+              <input id="pesanAudioInput" class="file-input" type="file" accept="audio/*" />
+              <button id="testPesanAudioBtn" type="button" class="btn">Tes Suara</button>
+              <button id="resetPesanAudioBtn" type="button" class="btn">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="feed-title">Notifikasi Pop-up Layar (Saat Minimize / Tertutup Jendela Lain)</h2>
+        <p id="notifPermDesc" style="margin:8px 0 12px; font-size:12px; color:var(--text-muted);">Aktifkan izin notifikasi browser agar order dan pesan baru tetap muncul sebagai pop-up di atas aplikasi lain saat jendela diminimize.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button id="requestNotifBtn" type="button" class="btn btn-gradient">Izinkan Notifikasi Pop-up</button>
+          <button id="testNotifNowBtn" type="button" class="btn">Tes Pop-up Sekarang</button>
+          <button id="testNotifDelayedBtn" type="button" class="btn">Tes Saat Minimize (4 Detik)</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="offlineToast" class="offline-toast">Mode Offline - Menggunakan data tersimpan.</div>
+
+  <div id="emailModal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modalTitle" style="margin:0; font-size:15px;">Detail Lengkap Email WE EDIT</h3>
+        <button id="closeModalBtn" type="button" class="btn">Tutup</button>
+      </div>
+      <div id="modalMeta" class="modal-meta"></div>
+      <div id="modalBody" class="modal-body"></div>
+      <div class="modal-footer">
+        <button id="copyEmailBtn" type="button" class="btn btn-gradient">Salin Teks Email</button>
+        <button id="closeModalFooterBtn" type="button" class="btn">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="installGuideModal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width:440px;">
+      <div class="modal-header">
+        <h3 id="installGuideTitle" style="margin:0; font-size:15px;">Instal ke Layar Utama (HP &amp; Laptop)</h3>
+        <button id="closeInstallGuideBtn" type="button" class="btn">Tutup</button>
+      </div>
+      <div id="installGuideBody" style="padding:18px; font-size:13px; color:var(--text-muted);"></div>
+      <div class="modal-footer">
+        <button id="okInstallGuideBtn" type="button" class="btn btn-gradient">Mengerti</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("./sw.js").catch(function () {});
+        });
+      }
+
+      var DEFAULT_DOC_TITLE = "Pusat Monitor 4 Toko Etsy Real-Time";
+      var LS_THEME_KEY = "etsy_monitor_theme";
+      var LS_URL_KEY = "etsy_monitor_webapp_url";
+      var LS_SHOW_REV_KEY = "etsy_monitor_show_revenue";
+      var LS_USD_RATE_KEY = "etsy_monitor_usd_rate";
+      var LS_CACHED_REPORTS_KEY = "etsy_monitor_cached_reports";
+      var LS_LAST_SYNC_KEY = "etsy_monitor_last_sync";
+      var DB_NAME = "EtsyMonitorAudioDB";
+      var DB_STORE = "ringtones";
+      var POLL_INTERVAL_MS = 10000;
+      var STORE_LIST = ["LICUART", "RIFATH", "MINTVITE", "PAPERFOXPNG"];
+      var STORE_COLORS = { LICUART: "#6d4aff", RIFATH: "#14b8a6", MINTVITE: "#ec4899", PAPERFOXPNG: "#f59e0b" };
+      var EYE_OPEN_SVG = "<svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle></svg>";
+      var EYE_OFF_SVG = "<svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9.88 9.88a3 3 0 1 0 4.24 4.24\"></path><path d=\"M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68\"></path><path d=\"M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61\"></path><line x1=\"2\" x2=\"22\" y1=\"2\" y2=\"22\"></line></svg>";
+
+      function getTodayDateStr() {
+        var now = new Date();
+        var y = now.getFullYear();
+        var m = String(now.getMonth() + 1);
+        var d = String(now.getDate());
+        if (m.length < 2) m = "0" + m;
+        if (d.length < 2) d = "0" + d;
+        return y + "-" + m + "-" + d;
+      }
+
+      function loadCachedReports() {
+        try {
+          var raw = localStorage.getItem(LS_CACHED_REPORTS_KEY);
+          if (!raw) return [];
+          var parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) { return []; }
+      }
+
+      var initialReports = loadCachedReports();
+      var initialKnown = {};
+      for (var ii = 0; ii < initialReports.length; ii++) {
+        if (initialReports[ii] && initialReports[ii].id_unik) {
+          initialKnown[String(initialReports[ii].id_unik)] = true;
+        }
+      }
+
+      var todayStr = getTodayDateStr();
+      var state = {
+        reports: initialReports,
+        timeFilter: "today",
+        customDateFrom: todayStr,
+        customDateTo: todayStr,
+        storeFilter: "SEMUA",
+        showRevenue: localStorage.getItem(LS_SHOW_REV_KEY) !== "false",
+        usdRate: Number(localStorage.getItem(LS_USD_RATE_KEY)) || 16000,
+        isMonitoring: false,
+        bgTimer: null,
+        delayedTestTimer: null,
+        knownIds: initialKnown,
+        hasInitializedIds: initialReports.length > 0,
+        audioCtx: null,
+        currentModalText: "",
+        unreadBgCount: 0,
+        lastFetchAt: 0,
+        wakeLock: null,
+        deferredInstallPrompt: null
+      };
+
+      var elThemeToggle = document.getElementById("themeToggleBtn");
+      var elPwaInstallBtn = document.getElementById("pwaInstallBtn");
+      var elUrlInput = document.getElementById("webAppUrlInput");
+      var elUsdRateInput = document.getElementById("usdRateInput");
+      var elSaveUrlBtn = document.getElementById("saveUrlBtn");
+      var elManualRefreshBtn = document.getElementById("manualRefreshBtn");
+      var elActivateBtn = document.getElementById("activateBtn");
+      var elStatusText = document.getElementById("statusText");
+      var elLastSyncText = document.getElementById("lastSyncText");
+      var elErrorBanner = document.getElementById("errorBanner");
+      var elOfflineToast = document.getElementById("offlineToast");
+      var elHeroTotal = document.getElementById("heroTotalCount");
+      var elHeroSummary = document.getElementById("heroFilterSummary");
+      var elHeroRevenueLabel = document.getElementById("heroRevenueLabel");
+      var elHeroRevenueVal = document.getElementById("heroRevenueVal");
+      var elHeroRevenueSub = document.getElementById("heroRevenueSub");
+      var elToggleRevenueBtn = document.getElementById("toggleRevenueBtn");
+      var elStatOrder = document.getElementById("statOrder");
+      var elStatPesan = document.getElementById("statPesan");
+      var elStatWeEdit = document.getElementById("statWeEdit");
+      var elHeroOrderPctTitle = document.getElementById("heroOrderPctTitle");
+      var elHeroRatioFill = document.getElementById("heroRatioFill");
+      var elHeroOrderPctLabel = document.getElementById("heroOrderPctLabel");
+      var elHeroPesanPctLabel = document.getElementById("heroPesanPctLabel");
+      var elMiniBarOrder = document.getElementById("miniBarOrder");
+      var elMiniBarPesan = document.getElementById("miniBarPesan");
+      var elMiniBarOrderTxt = document.getElementById("miniBarOrderTxt");
+      var elMiniBarPesanTxt = document.getElementById("miniBarPesanTxt");
+      var elDonutOrder = document.getElementById("donutOrder");
+      var elDonutPesan = document.getElementById("donutPesan");
+      var elDonutTotalVal = document.getElementById("donutTotalVal");
+      var elDonutPctSub = document.getElementById("donutPctSub");
+      var elChartOrderTxt = document.getElementById("chartOrderTxt");
+      var elChartPesanTxt = document.getElementById("chartPesanTxt");
+      var elChartWeEditTxt = document.getElementById("chartWeEditTxt");
+      var elChartOrderBar = document.getElementById("chartOrderBar");
+      var elChartPesanBar = document.getElementById("chartPesanBar");
+      var elChartWeEditBar = document.getElementById("chartWeEditBar");
+      var elStoreRingsGrid = document.getElementById("storeRingsGrid");
+      var elHeroTimeFilterGroup = document.getElementById("heroTimeFilterGroup");
+      var elCustomDateBar = document.getElementById("customDateBar");
+      var elCustomDateFrom = document.getElementById("customDateFrom");
+      var elCustomDateTo = document.getElementById("customDateTo");
+      var elTimeFilterGroup = document.getElementById("timeFilterGroup");
+      var elStoreFilterGroup = document.getElementById("storeFilterGroup");
+      var elReportList = document.getElementById("reportList");
+      var elVisibleCount = document.getElementById("visibleCountText");
+      var elOrderAudioInput = document.getElementById("orderAudioInput");
+      var elPesanAudioInput = document.getElementById("pesanAudioInput");
+      var elOrderAudioName = document.getElementById("orderAudioName");
+      var elPesanAudioName = document.getElementById("pesanAudioName");
+      var elTestOrderBtn = document.getElementById("testOrderAudioBtn");
+      var elTestPesanBtn = document.getElementById("testPesanAudioBtn");
+      var elResetOrderBtn = document.getElementById("resetOrderAudioBtn");
+      var elResetPesanBtn = document.getElementById("resetPesanAudioBtn");
+      var elNotifPermDesc = document.getElementById("notifPermDesc");
+      var elRequestNotifBtn = document.getElementById("requestNotifBtn");
+      var elTestNotifNowBtn = document.getElementById("testNotifNowBtn");
+      var elTestNotifDelayedBtn = document.getElementById("testNotifDelayedBtn");
+      var elModal = document.getElementById("emailModal");
+      var elModalTitle = document.getElementById("modalTitle");
+      var elModalMeta = document.getElementById("modalMeta");
+      var elModalBody = document.getElementById("modalBody");
+      var elCloseModalBtn = document.getElementById("closeModalBtn");
+      var elCloseModalFooterBtn = document.getElementById("closeModalFooterBtn");
+      var elCopyEmailBtn = document.getElementById("copyEmailBtn");
+      var elInstallGuideModal = document.getElementById("installGuideModal");
+      var elInstallGuideTitle = document.getElementById("installGuideTitle");
+      var elInstallGuideBody = document.getElementById("installGuideBody");
+      var elCloseInstallGuideBtn = document.getElementById("closeInstallGuideBtn");
+      var elOkInstallGuideBtn = document.getElementById("okInstallGuideBtn");
+
+      function updateOnlineIndicator() {
+        if (navigator.onLine) { elOfflineToast.classList.remove("show"); }
+        else { elOfflineToast.classList.add("show"); }
+      }
+      window.addEventListener("online", updateOnlineIndicator);
+      window.addEventListener("offline", updateOnlineIndicator);
+      updateOnlineIndicator();
+
+      var isStandalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+      var isIOS = /iphone|ipad|ipod/i.test(window.navigator.userAgent || "");
+      if (isStandalone) {
+        elPwaInstallBtn.style.display = "none";
+      } else if (isIOS) {
+        elPwaInstallBtn.textContent = "Instal di iOS";
+      }
+
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        state.deferredInstallPrompt = e;
+        elPwaInstallBtn.textContent = "Instal Aplikasi";
+        elPwaInstallBtn.style.display = "inline-flex";
+      });
+
+      window.addEventListener("appinstalled", function () {
+        state.deferredInstallPrompt = null;
+        elPwaInstallBtn.style.display = "none";
+      });
+
+      function openInstallGuide() {
+        if (isIOS) {
+          elInstallGuideTitle.textContent = "Instal di iPhone / iPad";
+          elInstallGuideBody.innerHTML = "<ol style=\"margin:0;padding-left:18px;\"><li>Ketuk tombol <strong>Bagikan (Share)</strong> di Safari.</li><li>Pilih <strong>Tambahkan ke Layar Utama</strong>.</li><li>Ketuk <strong>Tambah</strong> agar berjalan offline dari layar utama.</li></ol>";
+        } else {
+          elInstallGuideTitle.textContent = "Instal ke Layar Utama (HP & Laptop)";
+          elInstallGuideBody.innerHTML = "<p style=\"margin-top:0;\">Pastikan file <strong>index.html</strong>, <strong>manifest.json</strong>, <strong>sw.js</strong>, dan ikon PNG dijalankan melalui HTTPS atau localhost.</p><ol style=\"margin:0;padding-left:18px;\"><li>Di Chrome/Edge Laptop: klik ikon <strong>Instal</strong> di ujung kanan address bar.</li><li>Di HP Android: ketuk menu titik tiga &rarr; <strong>Tambahkan ke layar utama / Instal aplikasi</strong>.</li></ol>";
+        }
+        elInstallGuideModal.classList.add("open");
+      }
+
+      elPwaInstallBtn.addEventListener("click", function () {
+        if (state.deferredInstallPrompt) {
+          state.deferredInstallPrompt.prompt();
+          state.deferredInstallPrompt.userChoice.then(function (res) {
+            if (res && res.outcome === "accepted") {
+              state.deferredInstallPrompt = null;
+              elPwaInstallBtn.style.display = "none";
+            }
+          });
+        } else {
+          openInstallGuide();
+        }
+      });
+      elCloseInstallGuideBtn.addEventListener("click", function () { elInstallGuideModal.classList.remove("open"); });
+      elOkInstallGuideBtn.addEventListener("click", function () { elInstallGuideModal.classList.remove("open"); });
+      elInstallGuideModal.addEventListener("click", function (e) { if (e.target === elInstallGuideModal) elInstallGuideModal.classList.remove("open"); });
+
+      function createBackgroundInterval(onTick, intervalMs) {
+        if (typeof Worker !== "undefined" && typeof Blob !== "undefined") {
+          try {
+            var code = "var tid=null;self.onmessage=function(e){if(e.data&&e.data.cmd===\"start\"){if(tid!==null)clearInterval(tid);tid=setInterval(function(){self.postMessage(\"tick\");},e.data.interval);}else if(e.data&&e.data.cmd===\"stop\"){if(tid!==null)clearInterval(tid);tid=null;}};";
+            var blob = new Blob([code], { type: "application/javascript" });
+            var wUrl = URL.createObjectURL(blob);
+            var w = new Worker(wUrl);
+            w.onmessage = function () { onTick(); };
+            w.postMessage({ cmd: "start", interval: intervalMs });
+            return {
+              stop: function () {
+                try { w.postMessage({ cmd: "stop" }); w.terminate(); } catch (e) {}
+                URL.revokeObjectURL(wUrl);
+              }
+            };
+          } catch (e) {}
+        }
+        var id = window.setInterval(onTick, intervalMs);
+        return { stop: function () { window.clearInterval(id); } };
+      }
+
+      function updateNotifUI() {
+        if (typeof window === "undefined" || !("Notification" in window)) {
+          elNotifPermDesc.textContent = "Browser ini belum mendukung Notification API sistem. Suara notifikasi tetap berjalan selama monitor aktif.";
+          elRequestNotifBtn.style.display = "none";
+          elTestNotifNowBtn.disabled = true;
+          elTestNotifDelayedBtn.disabled = true;
+          return;
+        }
+        var perm = Notification.permission;
+        if (perm === "granted") {
+          elNotifPermDesc.textContent = "Izin notifikasi sistem aktif. Pop-up akan tetap muncul di atas aplikasi lain meskipun jendela diminimize atau tertutup aplikasi lain.";
+          elRequestNotifBtn.style.display = "none";
+        } else if (perm === "denied") {
+          elNotifPermDesc.textContent = "Izin notifikasi diblokir browser. Klik ikon gembok di address bar lalu ubah Notifikasi menjadi Izinkan (Allow).";
+          elRequestNotifBtn.style.display = "inline-flex";
+        } else {
+          elNotifPermDesc.textContent = "Aktifkan izin notifikasi browser agar order dan pesan baru tetap muncul sebagai pop-up di atas layar saat aplikasi diminimize.";
+          elRequestNotifBtn.style.display = "inline-flex";
+        }
+      }
+
+      function requestNotifPerm(cb) {
+        if (!("Notification" in window)) { if (cb) cb("unsupported"); return; }
+        if (Notification.permission === "granted" || Notification.permission === "denied") {
+          updateNotifUI();
+          if (cb) cb(Notification.permission);
+          return;
+        }
+        Notification.requestPermission().then(function (p) {
+          updateNotifUI();
+          if (cb) cb(p);
+        }).catch(function () {
+          updateNotifUI();
+          if (cb) cb(Notification.permission);
+        });
+      }
+
+      function showSystemNotif(title, body, tag) {
+        if (!("Notification" in window) || Notification.permission !== "granted") return;
+        var opts = {
+          body: body,
+          icon: "./pwa-192x192.png",
+          badge: "./pwa-192x192.png",
+          tag: tag,
+          requireInteraction: true,
+          renotify: true,
+          vibrate: [200, 100, 200],
+          data: { url: "./index.html" }
+        };
+        if ("serviceWorker" in navigator) {
+          navigator.serviceWorker.ready.then(function (reg) {
+            if (reg && typeof reg.showNotification === "function") {
+              reg.showNotification(title, opts);
+            } else {
+              var n1 = new Notification(title, opts);
+              n1.onclick = function () { window.focus(); n1.close(); };
+            }
+          }).catch(function () {
+            try {
+              var n2 = new Notification(title, opts);
+              n2.onclick = function () { window.focus(); n2.close(); };
+            } catch (e) {}
+          });
+        } else {
+          try {
+            var n3 = new Notification(title, opts);
+            n3.onclick = function () { window.focus(); n3.close(); };
+          } catch (e) {}
+        }
+      }
+
+      function setBadge(count) {
+        try {
+          if (count > 0 && navigator.setAppBadge) navigator.setAppBadge(count);
+          else if (navigator.clearAppBadge) navigator.clearAppBadge();
+        } catch (e) {}
+      }
+
+      function acquireWakeLock() {
+        if (navigator.wakeLock && navigator.wakeLock.request) {
+          navigator.wakeLock.request("screen").then(function (s) { state.wakeLock = s; }).catch(function () {});
+        }
+      }
+
+      function releaseWakeLock() {
+        if (state.wakeLock) {
+          state.wakeLock.release().catch(function () {});
+          state.wakeLock = null;
+        }
+      }
+
+      function switchView(viewName) {
+        var navBtns = document.querySelectorAll(".nav-btn");
+        for (var i = 0; i < navBtns.length; i++) {
+          if (navBtns[i].getAttribute("data-view") === viewName) navBtns[i].classList.add("active");
+          else navBtns[i].classList.remove("active");
+        }
+        var sections = document.querySelectorAll(".view-section");
+        for (var j = 0; j < sections.length; j++) {
+          if (sections[j].id === "view-" + viewName) sections[j].classList.add("active");
+          else sections[j].classList.remove("active");
+        }
+      }
+
+      var allNavBtns = document.querySelectorAll(".nav-btn");
+      for (var n = 0; n < allNavBtns.length; n++) {
+        (function (btn) {
+          btn.addEventListener("click", function () { switchView(btn.getAttribute("data-view")); });
+        })(allNavBtns[n]);
+      }
+
+      document.getElementById("jumpSetupBtn").addEventListener("click", function () { switchView("setup"); });
+      document.getElementById("jumpGrafikBtn").addEventListener("click", function () { switchView("grafik"); });
+
+      function applyTheme(theme) {
+        var metaColor = document.querySelector("meta[name=\"theme-color\"]");
+        if (theme === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+          elThemeToggle.textContent = "Mode Terang";
+          if (metaColor) metaColor.setAttribute("content", "#0d0c1a");
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+          elThemeToggle.textContent = "Mode Gelap";
+          if (metaColor) metaColor.setAttribute("content", "#5b3fd9");
+        }
+        localStorage.setItem(LS_THEME_KEY, theme);
+      }
+
+      elThemeToggle.addEventListener("click", function () {
+        var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        applyTheme(isDark ? "light" : "dark");
+      });
+
+      function showError(msg) {
+        if (!msg) {
+          elErrorBanner.style.display = "none";
+          elErrorBanner.textContent = "";
+        } else {
+          elErrorBanner.style.display = "block";
+          elErrorBanner.textContent = msg;
+        }
+      }
+
+      function getAudioContext() {
+        var Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        if (!state.audioCtx) state.audioCtx = new Ctx();
+        return state.audioCtx;
+      }
+
+      function unlockAudio() {
+        var ctx = getAudioContext();
+        if (!ctx) return;
+        if (ctx.state === "suspended") ctx.resume();
+        try {
+          var b = ctx.createBuffer(1, 1, 22050);
+          var s = ctx.createBufferSource();
+          s.buffer = b;
+          s.connect(ctx.destination);
+          s.start(0);
+        } catch (e) {}
+      }
+
+      function openAudioDb(cb) {
+        var req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = function (evt) {
+          var db = evt.target.result;
+          if (!db.objectStoreNames.contains(DB_STORE)) db.createObjectStore(DB_STORE, { keyPath: "key" });
+        };
+        req.onsuccess = function () { cb(null, req.result); };
+        req.onerror = function () { cb(req.error, null); };
+      }
+
+      function saveCustomAudio(key, file, cb) {
+        var reader = new FileReader();
+        reader.onload = function () {
+          openAudioDb(function (err, db) {
+            if (err) { cb(err); return; }
+            var tx = db.transaction(DB_STORE, "readwrite");
+            tx.objectStore(DB_STORE).put({ key: key, name: file.name, type: file.type || "audio/mpeg", data: reader.result });
+            tx.oncomplete = function () { cb(null); };
+            tx.onerror = function () { cb(tx.error); };
+          });
+        };
+        reader.readAsArrayBuffer(file);
+      }
+
+      function loadCustomAudio(key, cb) {
+        openAudioDb(function (err, db) {
+          if (err) { cb(null); return; }
+          var tx = db.transaction(DB_STORE, "readonly");
+          var req = tx.objectStore(DB_STORE).get(key);
+          req.onsuccess = function () { cb(req.result || null); };
+          req.onerror = function () { cb(null); };
+        });
+      }
+
+      function deleteCustomAudio(key, cb) {
+        openAudioDb(function (err, db) {
+          if (err) { cb(); return; }
+          var tx = db.transaction(DB_STORE, "readwrite");
+          tx.objectStore(DB_STORE).delete(key);
+          tx.oncomplete = function () { cb(); };
+          tx.onerror = function () { cb(); };
+        });
+      }
+
+      function refreshAudioLabels() {
+        loadCustomAudio("order", function (rec) {
+          elOrderAudioName.textContent = rec && rec.name ? "File kustom: " + rec.name : "Suara bawaan (Sintetis Web Audio)";
+        });
+        loadCustomAudio("pesan", function (rec) {
+          elPesanAudioName.textContent = rec && rec.name ? "File kustom: " + rec.name : "Suara bawaan (Sintetis Web Audio)";
+        });
+      }
+
+      function playSynthSound(kind) {
+        var ctx = getAudioContext();
+        if (!ctx) return;
+        if (ctx.state === "suspended") ctx.resume();
+        var now = ctx.currentTime;
+        var notes = kind === "order" ? [523.25, 659.25, 783.99, 1046.5] : [659.25, 880.0];
+        var step = kind === "order" ? 0.11 : 0.16;
+        for (var i = 0; i < notes.length; i++) {
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          osc.type = kind === "order" ? "triangle" : "sine";
+          osc.frequency.setValueAtTime(notes[i], now + i * step);
+          gain.gain.setValueAtTime(0.001, now + i * step);
+          gain.gain.exponentialRampToValueAtTime(0.25, now + i * step + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * step + 0.34);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * step);
+          osc.stop(now + i * step + 0.36);
+        }
+      }
+
+      function playAlert(kind) {
+        loadCustomAudio(kind, function (rec) {
+          if (rec && rec.data) {
+            try {
+              var blob = new Blob([rec.data], { type: rec.type || "audio/mpeg" });
+              var blobUrl = URL.createObjectURL(blob);
+              var audio = new Audio(blobUrl);
+              audio.onended = function () { URL.revokeObjectURL(blobUrl); };
+              audio.onerror = function () { URL.revokeObjectURL(blobUrl); playSynthSound(kind); };
+              var p = audio.play();
+              if (p && typeof p.catch === "function") p.catch(function () { playSynthSound(kind); });
+              return;
+            } catch (e) {}
+          }
+          playSynthSound(kind);
+        });
+      }
+
+      elOrderAudioInput.addEventListener("change", function (e) { var f = e.target.files && e.target.files[0]; if (f) saveCustomAudio("order", f, refreshAudioLabels); });
+      elPesanAudioInput.addEventListener("change", function (e) { var f = e.target.files && e.target.files[0]; if (f) saveCustomAudio("pesan", f, refreshAudioLabels); });
+      elTestOrderBtn.addEventListener("click", function () { unlockAudio(); playAlert("order"); });
+      elTestPesanBtn.addEventListener("click", function () { unlockAudio(); playAlert("pesan"); });
+      elResetOrderBtn.addEventListener("click", function () { deleteCustomAudio("order", function () { elOrderAudioInput.value = ""; refreshAudioLabels(); }); });
+      elResetPesanBtn.addEventListener("click", function () { deleteCustomAudio("pesan", function () { elPesanAudioInput.value = ""; refreshAudioLabels(); }); });
+
+      elRequestNotifBtn.addEventListener("click", function () {
+        requestNotifPerm(function (p) {
+          if (p === "denied") showError("Izin notifikasi ditolak browser. Aktifkan di ikon gembok address bar -> Notifikasi -> Izinkan.");
+          else showError("");
+        });
+      });
+
+      function runTestNotification(delayed) {
+        unlockAudio();
+        requestNotifPerm(function (p) {
+          if (p !== "granted") {
+            showError("Izinkan notifikasi pop-up terlebih dahulu agar muncul saat minimize.");
+            return;
+          }
+          showError("");
+          var fire = function () {
+            playAlert("order");
+            showSystemNotif("ORDER BARU - LICUART (Tes Notifikasi)", "Notifikasi pop-up tampil di atas layar meskipun aplikasi diminimize atau tertutup jendela lain.", "etsy-test-" + Date.now());
+          };
+          if (!delayed) { fire(); return; }
+          if (state.delayedTestTimer) state.delayedTestTimer.stop();
+          var rem = 4;
+          elTestNotifDelayedBtn.disabled = true;
+          elTestNotifDelayedBtn.textContent = "Minimize sekarang (" + rem + " dtk)...";
+          state.delayedTestTimer = createBackgroundInterval(function () {
+            rem -= 1;
+            if (rem <= 0) {
+              if (state.delayedTestTimer) { state.delayedTestTimer.stop(); state.delayedTestTimer = null; }
+              elTestNotifDelayedBtn.disabled = false;
+              elTestNotifDelayedBtn.textContent = "Tes Saat Minimize (4 Detik)";
+              fire();
+            } else {
+              elTestNotifDelayedBtn.textContent = "Minimize sekarang (" + rem + " dtk)...";
+            }
+          }, 1000);
+        });
+      }
+
+      elTestNotifNowBtn.addEventListener("click", function () { runTestNotification(false); });
+      elTestNotifDelayedBtn.addEventListener("click", function () { runTestNotification(true); });
+
+      function parseMs(ts) { var m = Date.parse(ts || ""); return isNaN(m) ? 0 : m; }
+
+      function formatWaktu(ts) {
+        var m = parseMs(ts);
+        if (!m) return ts || "-";
+        return new Date(m).toLocaleString("id-ID", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+      }
+
+      function formatShortDate(dateStr) {
+        if (!dateStr) return "-";
+        var parts = dateStr.split("-");
+        if (parts.length !== 3) return dateStr;
+        var dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        return dt.toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
+      }
+
+      function parseDateBoundary(dateStr, endOfDay) {
+        if (!dateStr) return null;
+        var parts = dateStr.split("-");
+        if (parts.length !== 3) return null;
+        var y = Number(parts[0]), mo = Number(parts[1]) - 1, d = Number(parts[2]);
+        if (isNaN(y) || isNaN(mo) || isNaN(d)) return null;
+        return (endOfDay ? new Date(y, mo, d, 23, 59, 59, 999) : new Date(y, mo, d, 0, 0, 0, 0)).getTime();
+      }
+
+      function matchesTime(ts) {
+        if (state.timeFilter === "all") return true;
+        var m = parseMs(ts);
+        if (!m) return false;
+        var now = new Date();
+        if (state.timeFilter === "today") {
+          return m >= new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+        }
+        if (state.timeFilter === "custom") {
+          var sMs = parseDateBoundary(state.customDateFrom, false);
+          var eMs = parseDateBoundary(state.customDateTo, true);
+          if (sMs !== null && eMs !== null && sMs > eMs) {
+            sMs = parseDateBoundary(state.customDateTo, false);
+            eMs = parseDateBoundary(state.customDateFrom, true);
+          }
+          if (sMs !== null && m < sMs) return false;
+          if (eMs !== null && m > eMs) return false;
+          return true;
+        }
+        var days = state.timeFilter === "7d" ? 7 : 30;
+        return m >= (now.getTime() - days * 86400000);
+      }
+
+      function openEmailModal(item) {
+        state.currentModalText = item.isi_lengkap || "";
+        elModalTitle.textContent = "Isi Lengkap Email WE EDIT - " + item.toko;
+        elModalMeta.textContent = "Subject: " + (item.subject || "-") + " | Waktu: " + formatWaktu(item.timestamp);
+        elModalBody.textContent = state.currentModalText;
+        elCopyEmailBtn.textContent = "Salin Teks Email";
+        elModal.classList.add("open");
+      }
+
+      function closeEmailModal() { elModal.classList.remove("open"); }
+      elCloseModalBtn.addEventListener("click", closeEmailModal);
+      elCloseModalFooterBtn.addEventListener("click", closeEmailModal);
+      elModal.addEventListener("click", function (e) { if (e.target === elModal) closeEmailModal(); });
+      elCopyEmailBtn.addEventListener("click", function () {
+        if (!state.currentModalText) return;
+        var ta = document.createElement("textarea");
+        ta.value = state.currentModalText;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        elCopyEmailBtn.textContent = "Tersalin!";
+      });
+
+      function parseCurrencyNumber(raw) {
+        var cleaned = String(raw || "").trim();
+        if (!cleaned) return 0;
+        var hasDot = cleaned.indexOf(".") !== -1;
+        var hasComma = cleaned.indexOf(",") !== -1;
+        var normalized = cleaned;
+        if (hasDot && hasComma) {
+          if (cleaned.lastIndexOf(".") > cleaned.lastIndexOf(",")) normalized = cleaned.replace(/,/g, "");
+          else normalized = cleaned.replace(/\./g, "").replace(",", ".");
+        } else if (hasComma) {
+          var cp = cleaned.split(",");
+          if (cp.length === 2 && cp[1].length > 0 && cp[1].length <= 2) normalized = cp[0] + "." + cp[1];
+          else normalized = cleaned.replace(/,/g, "");
+        } else if (hasDot) {
+          var dp = cleaned.split(".");
+          if (dp.length === 2 && dp[1].length > 0 && dp[1].length <= 2) normalized = cleaned;
+          else normalized = cleaned.replace(/\./g, "");
+        }
+        var num = parseFloat(normalized);
+        return isFinite(num) && num > 0 ? num : 0;
+      }
+
+      function matchCurrencyValue(text, re) {
+        var m = String(text || "").match(re);
+        return m && m[1] ? parseCurrencyNumber(m[1]) : 0;
+      }
+
+      function extractOrderRp(item) {
+        if (String(item.jenis || "").toUpperCase() !== "ORDER") return 0;
+        var rate = state.usdRate > 0 ? state.usdRate : 16000;
+        var reLblIdr1 = /(?:order\s*total|grand\s*total|total\s*pesanan|total\s*pembayaran|total)\s*[:=\-]?\s*(?:rp\.?|idr)\s*([0-9][0-9.,]*)/i;
+        var reLblIdr2 = /(?:order\s*total|grand\s*total|total\s*pesanan|total\s*pembayaran|total)\s*[:=\-]?\s*([0-9][0-9.,]*)\s*(?:idr|rp)\b/i;
+        var reAnyIdr1 = /(?:\brp\.?|\bidr)\s*([0-9][0-9.,]*)/i;
+        var reAnyIdr2 = /\b([0-9][0-9.,]*)\s*idr\b/i;
+        var reLblUsd1 = /(?:order\s*total|grand\s*total|total)\s*[:=\-]?\s*(?:us\$|usd|\$)\s*([0-9][0-9.,]*)/i;
+        var reLblUsd2 = /(?:order\s*total|grand\s*total|total)\s*[:=\-]?\s*([0-9][0-9.,]*)\s*usd\b/i;
+        var reAnyUsd1 = /(?:us\$|\busd|\$)\s*([0-9][0-9.,]*)/i;
+        var reAnyUsd2 = /\b([0-9][0-9.,]*)\s*usd\b/i;
+
+        if (typeof item.nominal === "number" && isFinite(item.nominal) && item.nominal > 0) return Math.round(item.nominal);
+        if (typeof item.nominal === "string" && item.nominal.trim().length > 0) {
+          var nomStr = item.nominal.trim();
+          var nIdr = matchCurrencyValue(nomStr, reAnyIdr1) || matchCurrencyValue(nomStr, reAnyIdr2);
+          if (nIdr > 0) return Math.round(nIdr);
+          var nUsd = matchCurrencyValue(nomStr, reAnyUsd1) || matchCurrencyValue(nomStr, reAnyUsd2);
+          if (nUsd > 0) return Math.round(nUsd * rate);
+          var nPlain = parseCurrencyNumber(nomStr);
+          if (nPlain > 0) return Math.round(nPlain);
+        }
+
+        var full = String(item.isi_lengkap || "");
+        var subj = String(item.subject || "");
+        var summ = String(item.ringkasan || "");
+
+        var v = matchCurrencyValue(full, reLblIdr1) || matchCurrencyValue(full, reLblIdr2) || matchCurrencyValue(subj, reLblIdr1) || matchCurrencyValue(subj, reLblIdr2) || matchCurrencyValue(summ, reLblIdr1) || matchCurrencyValue(summ, reLblIdr2);
+        if (v > 0) return Math.round(v);
+        v = matchCurrencyValue(subj, reAnyIdr1) || matchCurrencyValue(subj, reAnyIdr2) || matchCurrencyValue(summ, reAnyIdr1) || matchCurrencyValue(summ, reAnyIdr2) || matchCurrencyValue(full, reAnyIdr1) || matchCurrencyValue(full, reAnyIdr2);
+        if (v > 0) return Math.round(v);
+        v = matchCurrencyValue(full, reLblUsd1) || matchCurrencyValue(full, reLblUsd2) || matchCurrencyValue(subj, reLblUsd1) || matchCurrencyValue(subj, reLblUsd2) || matchCurrencyValue(summ, reLblUsd1) || matchCurrencyValue(summ, reLblUsd2);
+        if (v > 0) return Math.round(v * rate);
+        v = matchCurrencyValue(subj, reAnyUsd1) || matchCurrencyValue(subj, reAnyUsd2) || matchCurrencyValue(summ, reAnyUsd1) || matchCurrencyValue(summ, reAnyUsd2) || matchCurrencyValue(full, reAnyUsd1) || matchCurrencyValue(full, reAnyUsd2);
+        return v > 0 ? Math.round(v * rate) : 0;
+      }
+
+      function formatRupiah(amount) {
+        var safe = isFinite(amount) ? Math.round(amount) : 0;
+        return "Rp " + safe.toLocaleString("id-ID");
+      }
+
+      function renderAll() {
+        var filtered = [];
+        var totalOrder = 0, totalPesan = 0, totalWeEdit = 0, totalOrderRp = 0;
+        var perStore = {};
+        for (var s = 0; s < STORE_LIST.length; s++) perStore[STORE_LIST[s]] = { order: 0, pesan: 0, total: 0 };
+
+        for (var i = 0; i < state.reports.length; i++) {
+          var item = state.reports[i];
+          if (!matchesTime(item.timestamp)) continue;
+          var tokoUp = String(item.toko || "").toUpperCase();
+          if (state.storeFilter !== "SEMUA" && tokoUp !== state.storeFilter) continue;
+          filtered.push(item);
+          var jUp = String(item.jenis || "").toUpperCase();
+          if (jUp === "ORDER") {
+            totalOrder++;
+            totalOrderRp += extractOrderRp(item);
+            if (item.isi_lengkap && String(item.isi_lengkap).trim().length > 0) totalWeEdit++;
+          } else if (jUp === "PESAN") { totalPesan++; }
+          if (perStore[tokoUp]) {
+            if (jUp === "ORDER") perStore[tokoUp].order++;
+            if (jUp === "PESAN") perStore[tokoUp].pesan++;
+            perStore[tokoUp].total++;
+          }
+        }
+
+        var totalAll = totalOrder + totalPesan;
+        var orderPct = totalAll > 0 ? Math.round((totalOrder / totalAll) * 100) : 0;
+        var pesanPct = totalAll > 0 ? (100 - orderPct) : 0;
+        var weEditPct = totalOrder > 0 ? Math.round((totalWeEdit / totalOrder) * 100) : 0;
+
+        var customLabel = (state.customDateFrom && state.customDateTo) ? (formatShortDate(state.customDateFrom) + " - " + formatShortDate(state.customDateTo)) : (state.customDateFrom ? ("Mulai " + formatShortDate(state.customDateFrom)) : (state.customDateTo ? ("Sampai " + formatShortDate(state.customDateTo)) : "Custom Tanggal"));
+        var timeLabel = state.timeFilter === "all" ? "Semua Data" : (state.timeFilter === "today" ? "Hari Ini" : (state.timeFilter === "7d" ? "7 Hari Terakhir" : (state.timeFilter === "30d" ? "30 Hari Terakhir" : customLabel)));
+        var timeShort = state.timeFilter === "all" ? "Semua" : (state.timeFilter === "today" ? "Hari Ini" : (state.timeFilter === "7d" ? "7 Hari" : (state.timeFilter === "30d" ? "30 Hari" : "Custom")));
+        var storeLabel = state.storeFilter === "SEMUA" ? "Semua Toko" : state.storeFilter;
+
+        if (state.timeFilter === "custom") elCustomDateBar.classList.add("open");
+        else elCustomDateBar.classList.remove("open");
+
+        elHeroSummary.textContent = "Ringkasan 4 Toko Etsy - " + storeLabel + " / " + timeLabel;
+        elHeroTotal.textContent = String(totalAll);
+        elHeroRevenueLabel.textContent = "Total Order - " + timeShort;
+        elHeroRevenueVal.textContent = state.showRevenue ? formatRupiah(totalOrderRp) : "Rp \u2022\u2022\u2022\u2022\u2022\u2022\u2022";
+        elHeroRevenueSub.textContent = totalOrder + " order (" + timeShort + ")";
+        elToggleRevenueBtn.innerHTML = state.showRevenue ? EYE_OPEN_SVG : EYE_OFF_SVG;
+        elStatOrder.textContent = String(totalOrder);
+        elStatPesan.textContent = String(totalPesan);
+        elStatWeEdit.textContent = String(totalWeEdit);
+        elHeroOrderPctTitle.textContent = orderPct + "% Order";
+        elHeroRatioFill.style.width = orderPct + "%";
+        elHeroOrderPctLabel.textContent = "Pembelian: " + orderPct + "%";
+        elHeroPesanPctLabel.textContent = "Pesan: " + pesanPct + "%";
+        elMiniBarOrderTxt.textContent = totalOrder + " (" + orderPct + "%)";
+        elMiniBarPesanTxt.textContent = totalPesan + " (" + pesanPct + "%)";
+        elMiniBarOrder.style.width = orderPct + "%";
+        elMiniBarPesan.style.width = pesanPct + "%";
+
+        var circ = 2 * Math.PI * 72;
+        var oArc = (orderPct / 100) * circ;
+        var pArc = (pesanPct / 100) * circ;
+        elDonutOrder.setAttribute("stroke-dasharray", oArc + " " + circ);
+        elDonutPesan.setAttribute("stroke-dasharray", pArc + " " + circ);
+        elDonutPesan.setAttribute("stroke-dashoffset", String(-oArc));
+        elDonutTotalVal.textContent = String(totalAll);
+        elDonutPctSub.textContent = orderPct + "% Order / " + pesanPct + "% Pesan";
+        elChartOrderTxt.textContent = totalOrder + " (" + orderPct + "%)";
+        elChartPesanTxt.textContent = totalPesan + " (" + pesanPct + "%)";
+        elChartWeEditTxt.textContent = totalWeEdit + " dari " + totalOrder + " (" + weEditPct + "%)";
+        elChartOrderBar.style.width = orderPct + "%";
+        elChartPesanBar.style.width = pesanPct + "%";
+        elChartWeEditBar.style.width = weEditPct + "%";
+
+        elStoreRingsGrid.innerHTML = "";
+        for (var k = 0; k < STORE_LIST.length; k++) {
+          var sName = STORE_LIST[k];
+          var st = perStore[sName];
+          var sPct = totalAll > 0 ? Math.round((st.total / totalAll) * 100) : 0;
+          var sc = 2 * Math.PI * 30;
+          var sDash = (sPct / 100) * sc;
+          var box = document.createElement("div");
+          box.className = "store-ring-card";
+          box.innerHTML = "<div style=\"position:relative;width:82px;height:82px;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;\"><svg viewBox=\"0 0 76 76\" width=\"82\" height=\"82\" style=\"transform:rotate(-90deg);\"><circle cx=\"38\" cy=\"38\" r=\"30\" fill=\"none\" stroke=\"var(--border)\" stroke-width=\"7\"></circle><circle cx=\"38\" cy=\"38\" r=\"30\" fill=\"none\" stroke=\"" + STORE_COLORS[sName] + "\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-dasharray=\"" + sDash + " " + sc + "\"></circle></svg><span style=\"position:absolute;font-size:14px;font-weight:700;\">" + sPct + "%</span></div><div style=\"font-size:13px;font-weight:700;\">" + sName + "</div><div style=\"font-size:11px;color:var(--text-muted);margin-top:4px;\">" + st.order + " Order / " + st.pesan + " Pesan</div>";
+          elStoreRingsGrid.appendChild(box);
+        }
+
+        elVisibleCount.textContent = filtered.length + " laporan";
+        elReportList.innerHTML = "";
+        if (filtered.length === 0) {
+          var emp = document.createElement("div");
+          emp.className = "empty-box";
+          emp.textContent = state.reports.length === 0 ? "Belum ada data. Buka menu Setup untuk memasukkan URL Web App Google Sheets Anda." : "Tidak ada laporan yang cocok dengan filter saat ini.";
+          elReportList.appendChild(emp);
+          return;
+        }
+
+        for (var j = 0; j < filtered.length; j++) {
+          (function (rep) {
+            var jenisUp = String(rep.jenis || "").toUpperCase();
+            var isOrder = jenisUp === "ORDER";
+            var hasFull = isOrder && rep.isi_lengkap && String(rep.isi_lengkap).trim().length > 0;
+            var orderRp = isOrder ? extractOrderRp(rep) : 0;
+            var rpBadge = orderRp > 0 ? (" &middot; <span class=\"meta-rp\">" + (state.showRevenue ? formatRupiah(orderRp) : "Rp \u2022\u2022\u2022\u2022") + "</span>") : "";
+
+            var row = document.createElement("article");
+            row.className = "report-row";
+            var main = document.createElement("div");
+            main.className = "report-main";
+            var meta = document.createElement("div");
+            meta.className = "report-meta";
+            meta.innerHTML = "<span>" + (rep.toko || "-") + "</span> &middot; <span class=\"" + (isOrder ? "meta-order" : "meta-pesan") + "\">" + (jenisUp || "-") + "</span>" + rpBadge + (hasFull ? " &middot; <span class=\"meta-weedit\">WE EDIT</span>" : "");
+            main.appendChild(meta);
+            var subj = document.createElement("h3");
+            subj.className = "report-subject";
+            subj.textContent = rep.subject || "(Tanpa Subject)";
+            main.appendChild(subj);
+            var summ = document.createElement("p");
+            summ.className = "report-summary";
+            summ.textContent = rep.ringkasan || "-";
+            main.appendChild(summ);
+            var idEl = document.createElement("div");
+            idEl.className = "report-id";
+            idEl.textContent = "ID: " + (rep.id_unik || "-");
+            main.appendChild(idEl);
+
+            var right = document.createElement("div");
+            right.className = "report-right";
+            var tm = document.createElement("span");
+            tm.className = "report-time";
+            tm.textContent = formatWaktu(rep.timestamp);
+            right.appendChild(tm);
+            if (hasFull) {
+              var btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "btn btn-coral";
+              btn.textContent = "Lihat Semua Isi Email";
+              btn.addEventListener("click", function () { openEmailModal(rep); });
+              right.appendChild(btn);
+            }
+            row.appendChild(main);
+            row.appendChild(right);
+            elReportList.appendChild(row);
+          })(filtered[j]);
+        }
+      }
+
+      function fetchReports(allowSound) {
+        var url = elUrlInput.value.trim();
+        if (!url) {
+          showError("URL Web App belum diisi. Buka menu Setup untuk memasukkan URL Web App (https://script.google.com/macros/s/.../exec).");
+          return;
+        }
+        if (url.indexOf("docs.google.com/spreadsheets") !== -1) {
+          showError("Link yang ditempel adalah URL Google Sheets (docs.google.com), bukan URL Web App. Ambil URL dari Apps Script -> Terapkan (Deploy) yang berakhiran /exec.");
+          return;
+        }
+        localStorage.setItem(LS_URL_KEY, url);
+        if (!navigator.onLine) {
+          showError("Perangkat sedang offline. Menampilkan data terakhir yang tersimpan secara lokal.");
+          return;
+        }
+        showError("");
+        var sep = url.indexOf("?") === -1 ? "?" : "&";
+        fetch(url + sep + "_t=" + Date.now(), { method: "GET", redirect: "follow" })
+          .then(function (res) { if (!res.ok) throw new Error("HTTP " + res.status); return res.json(); })
+          .then(function (json) {
+            var list = Array.isArray(json) ? json : (json && Array.isArray(json.data) ? json.data : []);
+            var newOrderItems = [], newPesanItems = [];
+            if (!state.hasInitializedIds) {
+              for (var i = 0; i < list.length; i++) {
+                if (list[i] && list[i].id_unik) state.knownIds[String(list[i].id_unik)] = true;
+              }
+              state.hasInitializedIds = true;
+            } else {
+              for (var j = 0; j < list.length; j++) {
+                var uid = list[j] && list[j].id_unik ? String(list[j].id_unik) : "";
+                if (uid && !state.knownIds[uid]) {
+                  state.knownIds[uid] = true;
+                  var jUp = String(list[j].jenis || "").toUpperCase();
+                  if (jUp === "ORDER") newOrderItems.push(list[j]);
+                  if (jUp === "PESAN") newPesanItems.push(list[j]);
+                }
+              }
+            }
+            state.lastFetchAt = Date.now();
+            state.reports = list;
+            try { localStorage.setItem(LS_CACHED_REPORTS_KEY, JSON.stringify(list)); } catch (e) {}
+            var syncTime = new Date().toLocaleTimeString("id-ID");
+            try { localStorage.setItem(LS_LAST_SYNC_KEY, syncTime); } catch (e) {}
+            elLastSyncText.textContent = "Pembaruan terakhir: " + syncTime;
+            renderAll();
+
+            var newOrder = newOrderItems.length > 0;
+            var newPesan = newPesanItems.length > 0;
+            if (allowSound && (newOrder || newPesan)) {
+              if (newOrder) {
+                playAlert("order");
+                if (newPesan) setTimeout(function () { playAlert("pesan"); }, 1800);
+              } else if (newPesan) {
+                playAlert("pesan");
+              }
+              var combined = newOrderItems.concat(newPesanItems);
+              var maxPop = Math.min(combined.length, 3);
+              for (var p = 0; p < maxPop; p++) {
+                var it = combined[p];
+                var isOrd = String(it.jenis || "").toUpperCase() === "ORDER";
+                var rp = isOrd ? extractOrderRp(it) : 0;
+                var rpTxt = isOrd && rp > 0 ? (" (" + (state.showRevenue ? formatRupiah(rp) : "Rp \u2022\u2022\u2022\u2022") + ")") : "";
+                var nTitle = (isOrd ? "ORDER BARU - " : "PESAN BARU - ") + (it.toko || "Etsy") + rpTxt;
+                var nBody = (it.subject || "(Tanpa Subject)") + (it.ringkasan ? " - " + it.ringkasan : "");
+                showSystemNotif(nTitle, nBody, "etsy-" + (isOrd ? "order" : "pesan") + "-" + (it.id_unik || Date.now()));
+              }
+              if (combined.length > 3) {
+                showSystemNotif("+" + (combined.length - 3) + " Notifikasi Baru Lainnya", newOrderItems.length + " Order, " + newPesanItems.length + " Pesan masuk.", "etsy-batch-" + Date.now());
+              }
+              if (document.hidden || !document.hasFocus()) {
+                state.unreadBgCount += combined.length;
+                document.title = "(" + state.unreadBgCount + ") " + (newOrder ? "ORDER BARU!" : "PESAN BARU!") + " - Pusat Monitor Etsy";
+                setBadge(state.unreadBgCount);
+              }
+            }
+          })
+          .catch(function (err) {
+            showError("Gagal mengambil data (" + (err && err.message ? err.message : "Error") + "). Periksa URL di menu Setup.");
+          });
+      }
+
+      function startMonitoring() {
+        if (!elUrlInput.value.trim()) {
+          showError("Tempel URL Web App Google Sheets di menu Setup terlebih dahulu.");
+          switchView("setup");
+          return;
+        }
+        unlockAudio();
+        requestNotifPerm();
+        acquireWakeLock();
+        state.isMonitoring = true;
+        elActivateBtn.textContent = "HENTIKAN MONITOR (AKTIF - TIAP 10 DETIK)";
+        elActivateBtn.classList.add("active");
+        fetchReports(true);
+        if (state.bgTimer) state.bgTimer.stop();
+        state.bgTimer = createBackgroundInterval(function () { fetchReports(true); }, POLL_INTERVAL_MS);
+      }
+
+      function stopMonitoring() {
+        state.isMonitoring = false;
+        if (state.bgTimer) { state.bgTimer.stop(); state.bgTimer = null; }
+        releaseWakeLock();
+        elActivateBtn.textContent = "AKTIFKAN MONITOR REAL-TIME & SUARA";
+        elActivateBtn.classList.remove("active");
+      }
+
+      function clearUnreadBg() {
+        if (state.unreadBgCount > 0) {
+          state.unreadBgCount = 0;
+          document.title = DEFAULT_DOC_TITLE;
+          setBadge(0);
+        }
+      }
+
+      window.addEventListener("focus", clearUnreadBg);
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) {
+          clearUnreadBg();
+          if (state.isMonitoring) {
+            acquireWakeLock();
+            if (Date.now() - state.lastFetchAt >= POLL_INTERVAL_MS - 2000) fetchReports(true);
+          }
+        }
+      });
+
+      elActivateBtn.addEventListener("click", function () { if (state.isMonitoring) stopMonitoring(); else startMonitoring(); });
+      elSaveUrlBtn.addEventListener("click", function () { localStorage.setItem(LS_URL_KEY, elUrlInput.value.trim()); showError(""); elStatusText.textContent = "URL Web App tersimpan di browser."; });
+      elManualRefreshBtn.addEventListener("click", function () { unlockAudio(); fetchReports(false); });
+
+      function applyTimeFilterValue(val) {
+        state.timeFilter = val;
+        var allTimeBtns = document.querySelectorAll("button[data-time]");
+        for (var i = 0; i < allTimeBtns.length; i++) {
+          if (allTimeBtns[i].getAttribute("data-time") === val) allTimeBtns[i].classList.add("active");
+          else allTimeBtns[i].classList.remove("active");
+        }
+        renderAll();
+      }
+
+      elHeroTimeFilterGroup.addEventListener("click", function (evt) { var btn = evt.target.closest("button[data-time]"); if (btn) applyTimeFilterValue(btn.getAttribute("data-time")); });
+      elTimeFilterGroup.addEventListener("click", function (evt) { var btn = evt.target.closest("button[data-time]"); if (btn) applyTimeFilterValue(btn.getAttribute("data-time")); });
+      elCustomDateFrom.addEventListener("change", function () { state.customDateFrom = elCustomDateFrom.value; renderAll(); });
+      elCustomDateTo.addEventListener("change", function () { state.customDateTo = elCustomDateTo.value; renderAll(); });
+
+      elStoreFilterGroup.addEventListener("click", function (evt) {
+        var btn = evt.target.closest("button[data-store]");
+        if (!btn) return;
+        state.storeFilter = btn.getAttribute("data-store");
+        var btns = elStoreFilterGroup.querySelectorAll("button[data-store]");
+        for (var i = 0; i < btns.length; i++) btns[i].classList.remove("active");
+        btn.classList.add("active");
+        renderAll();
+      });
+
+      elToggleRevenueBtn.addEventListener("click", function () {
+        state.showRevenue = !state.showRevenue;
+        localStorage.setItem(LS_SHOW_REV_KEY, state.showRevenue ? "true" : "false");
+        renderAll();
+      });
+
+      elUsdRateInput.addEventListener("change", function () {
+        var val = Number(elUsdRateInput.value);
+        state.usdRate = isFinite(val) && val > 0 ? Math.round(val) : 16000;
+        elUsdRateInput.value = String(state.usdRate);
+        localStorage.setItem(LS_USD_RATE_KEY, String(state.usdRate));
+        renderAll();
+      });
+
+      applyTheme(localStorage.getItem(LS_THEME_KEY) || "light");
+      elUrlInput.value = localStorage.getItem(LS_URL_KEY) || "";
+      elUsdRateInput.value = String(state.usdRate);
+      elCustomDateFrom.value = state.customDateFrom;
+      elCustomDateTo.value = state.customDateTo;
+      elLastSyncText.textContent = "Pembaruan terakhir: " + (localStorage.getItem(LS_LAST_SYNC_KEY) || "-");
+      refreshAudioLabels();
+      updateNotifUI();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
