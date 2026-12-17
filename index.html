@@ -1964,22 +1964,42 @@
         } catch (e) {}
       }
 
+      var elSetupInstallCard = document.getElementById("setupInstallCard");
+
       function isStandaloneMode() {
         try {
-          return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+          if (window.navigator.standalone === true) return true;
+          if (document.referrer && document.referrer.indexOf("android-app://") === 0) return true;
+          if (window.matchMedia) {
+            var modes = ["(display-mode: standalone)", "(display-mode: minimal-ui)", "(display-mode: fullscreen)", "(display-mode: window-controls-overlay)"];
+            for (var i = 0; i < modes.length; i++) {
+              if (window.matchMedia(modes[i]).matches) return true;
+            }
+          }
+          return false;
         } catch (e) {
           return false;
         }
       }
 
       function updateInstallUiState(installedNow) {
-        var standalone = installedNow || isStandaloneMode();
+        var standalone = Boolean(installedNow) || isStandaloneMode();
         if (standalone) {
+          if (elInstallAppBtn) {
+            elInstallAppBtn.classList.add("hidden");
+            elInstallAppBtn.classList.remove("inline-flex");
+          }
+          if (elSetupInstallCard) elSetupInstallCard.classList.add("hidden");
           if (elInstallStatusText) elInstallStatusText.textContent = "Aplikasi sudah terpasang dan berjalan dalam mode aplikasi mandiri.";
           if (elInstallModalStatus) elInstallModalStatus.textContent = "Aplikasi sudah terpasang di perangkat ini dan berjalan dalam mode standalone.";
           if (elModalDirectInstallBtn) elModalDirectInstallBtn.classList.add("hidden");
           return;
         }
+        if (elInstallAppBtn) {
+          elInstallAppBtn.classList.remove("hidden");
+          elInstallAppBtn.classList.add("inline-flex");
+        }
+        if (elSetupInstallCard) elSetupInstallCard.classList.remove("hidden");
         if (deferredInstallPrompt) {
           if (elInstallStatusText) elInstallStatusText.textContent = "Browser mendukung instalasi langsung. Klik \"Install Sekarang\" untuk memasang di PC atau HP Anda.";
           if (elInstallModalStatus) elInstallModalStatus.textContent = "Perangkat Anda siap untuk instalasi langsung. Klik tombol Install Sekarang di samping.";
@@ -1988,6 +2008,15 @@
           if (elModalDirectInstallBtn) elModalDirectInstallBtn.classList.add("hidden");
         }
       }
+
+      try {
+        if (window.matchMedia) {
+          var mqStandalone = window.matchMedia("(display-mode: standalone)");
+          if (mqStandalone && typeof mqStandalone.addEventListener === "function") {
+            mqStandalone.addEventListener("change", function () { updateInstallUiState(false); });
+          }
+        }
+      } catch (e) {}
 
       function openInstallModal() {
         updateInstallUiState(false);
