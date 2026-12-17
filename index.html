@@ -1,1032 +1,651 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pusat Monitor 4 Toko Etsy Real-Time</title>
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pusat Monitor 4 Toko Etsy Real-Time — Glass Reference</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'accent': '#2563EB',
+            'on-accent': '#FFFFFF',
+            'success': '#059669',
+            'on-success': '#FFFFFF',
+            'warning': '#D97706',
+            'on-warning': '#FFFFFF',
+            'danger': '#E11D48',
+            'on-danger': '#FFFFFF',
+            'light-primary': '#1D4ED8',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#DBEAFE',
+            'light-on-primary-container': '#1E3A8A',
+            'light-tertiary-container': '#FEF3C7',
+            'light-on-tertiary-container': '#92400E',
+            'light-error': '#BE123C',
+            'light-on-error': '#FFFFFF',
+            'light-error-container': '#FFE4E6',
+            'light-on-error-container': '#9F1239',
+            'light-on-surface': '#0F172A',
+            'light-on-surface-variant': '#334155',
+            'light-outline': '#64748B',
+            'light-outline-variant': '#CBD5E1',
+            'dark-primary': '#38BDF8',
+            'dark-on-primary': '#0F172A',
+            'dark-primary-container': '#1E1B4B',
+            'dark-on-primary-container': '#E0F2FE',
+            'dark-tertiary-container': '#78350F',
+            'dark-on-tertiary-container': '#FEF3C7',
+            'dark-error': '#FDA4AF',
+            'dark-on-error': '#4C0519',
+            'dark-error-container': '#881337',
+            'dark-on-error-container': '#FFE4E6',
+            'dark-on-surface': '#F8FAFC',
+            'dark-on-surface-variant': '#CBD5E1',
+            'dark-outline': '#94A3B8',
+            'dark-outline-variant': '#475569',
+          },
+          borderRadius: {
+            'sm': '8px',
+            'DEFAULT': '12px',
+            'md': '14px',
+            'lg': '18px',
+            'xl': '22px',
+            '2xl': '24px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '40px',
+          },
+          fontFamily: {
+            'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'body': ['"Geist"', 'sans-serif'],
+            'label': ['"Geist"', 'sans-serif'],
+            'mono': ['"Geist Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.03em', fontWeight: '800' }],
+            'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.025em', fontWeight: '800' }],
+            'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '700' }],
+            'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.015em', fontWeight: '700' }],
+            'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '700' }],
+            'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+            'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '600' }],
+            'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+            'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
-    :root {
-      --bg: #f3f1ff;
-      --surface: #ffffff;
-      --surface-alt: #f7f5ff;
-      --text: #14122b;
-      --text-muted: #6b678a;
-      --border: #e7e3ff;
-      --accent: #5b3fd9;
-      --accent-2: #7c5cfa;
-      --coral: #f45d7a;
-      --cyan: #22c1dc;
-      --amber: #d97706;
-      --order-bg: #f1edff;
-      --order-text: #5b3fd9;
-      --pesan-bg: #fff0f3;
-      --pesan-text: #e11d48;
-      --weedit-bg: #fffbeb;
-      --weedit-text: #b45309;
-      --danger-bg: #fff1f2;
-      --danger-text: #be123c;
-      --danger-border: #fecdd3;
-      --shadow: 0 14px 36px rgba(91, 63, 217, 0.07);
-      --modal-backdrop: rgba(13, 12, 26, 0.65);
-    }
-
-    [data-theme="dark"] {
-      --bg: #0d0c1a;
-      --surface: #17162a;
-      --surface-alt: #100f1f;
-      --text: #f5f4ff;
-      --text-muted: #9f9bc2;
-      --border: rgba(139, 92, 246, 0.18);
-      --accent: #7c5cfa;
-      --accent-2: #9b7bff;
-      --order-bg: rgba(124, 92, 250, 0.18);
-      --order-text: #c4b5fd;
-      --pesan-bg: rgba(244, 93, 122, 0.16);
-      --pesan-text: #fda4af;
-      --weedit-bg: rgba(245, 158, 11, 0.18);
-      --weedit-text: #fcd34d;
-      --danger-bg: rgba(225, 29, 72, 0.15);
-      --danger-text: #fda4af;
-      --danger-border: rgba(225, 29, 72, 0.35);
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-      --modal-backdrop: rgba(5, 4, 14, 0.8);
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    .header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background-color: var(--surface);
-      border-bottom: 1px solid var(--border);
-      box-shadow: 0 6px 22px rgba(91, 63, 217, 0.05);
-      padding: 10px 16px;
-    }
-
-    .header-inner {
-      max-width: 1080px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .brand-title {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin: 0;
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
       white-space: nowrap;
-      cursor: pointer;
+      direction: ltr;
+      vertical-align: middle;
     }
-
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #5b3fd9, #f45d7a);
-      flex-shrink: 0;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 22px;
-    }
-
-    .nav-btn {
-      background: none;
-      border: none;
-      padding: 6px 2px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text-muted);
-      cursor: pointer;
-      white-space: nowrap;
-      border-bottom: 2px solid transparent;
-    }
-
-    .nav-btn.active {
-      color: var(--accent);
-      border-bottom-color: var(--accent);
-    }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 10px;
-    }
-
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 12px;
-      font-size: 11px;
-      font-weight: 700;
-      background: rgba(16, 185, 129, 0.14);
-      color: #047857;
-      white-space: nowrap;
-    }
-
-    [data-theme="dark"] .status-badge { color: #6ee7b7; }
-
-    .status-badge.offline {
-      background: rgba(244, 63, 94, 0.14);
-      color: #be123c;
-    }
-
-    [data-theme="dark"] .status-badge.offline { color: #fda4af; }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: #10b981;
-    }
-
-    .status-badge.offline .status-dot { background: #f43f5e; }
-
-    .live-clock-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      line-height: 1.2;
-      white-space: nowrap;
-    }
-
-    .live-clock-time {
-      font-family: ui-monospace, Menlo, Consolas, monospace;
-      font-size: 12px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .live-clock-date {
-      font-size: 10px;
-      color: var(--text-muted);
-    }
-
-    .theme-icon-btn {
-      width: 32px;
-      height: 32px;
-      padding: 0;
-      border-radius: 12px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      border-radius: 14px;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 9px 14px;
-      cursor: pointer;
-      border: 1px solid var(--border);
-      background-color: var(--surface);
-      color: var(--text);
-      white-space: nowrap;
-    }
-
-    .btn-gradient {
-      background: linear-gradient(135deg, #5b3fd9, #7c5cfa);
-      color: #ffffff;
-      border: none;
-    }
-
-    .btn-coral {
-      background: linear-gradient(135deg, #f59e0b, #f45d7a);
-      color: #ffffff;
-      border: none;
-    }
-
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 24px 16px 56px;
-    }
-
+    [hidden] { display: none !important; }
     .view-section { display: none; }
     .view-section.active { display: block; }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 7fr 5fr;
-      gap: 18px;
-      margin-bottom: 20px;
-    }
-
-    .hero-card {
-      position: relative;
-      overflow: hidden;
-      border-radius: 28px;
-      padding: 24px;
-      color: #ffffff;
-      background: linear-gradient(135deg, #5b3fd9 0%, #6b4cf0 55%, #8765ff 100%);
-      box-shadow: 0 18px 42px rgba(91, 63, 217, 0.25);
-    }
-
-    .hero-top-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .hero-left { min-width: 0; flex: 1 1 240px; }
-
-    .hero-period-bar {
-      display: inline-flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      padding: 4px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.16);
-      margin-bottom: 14px;
-    }
-
-    .hero-period-btn {
-      border: none;
-      background: transparent;
-      color: rgba(255, 255, 255, 0.88);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 10px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .hero-period-btn:hover {
-      background: rgba(255, 255, 255, 0.12);
-      color: #ffffff;
-    }
-
-    .hero-period-btn.active {
-      background: #ffffff;
-      color: #5335d1;
-    }
-
-    .hero-custom-dates {
-      display: none;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-      padding: 8px 10px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.14);
-      font-size: 11px;
-    }
-
-    .hero-custom-dates.open { display: inline-flex; }
-
-    .hero-date-input {
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      background: rgba(255, 255, 255, 0.16);
-      color: #ffffff;
-      border-radius: 10px;
-      padding: 5px 8px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    .setup-custom-dates {
-      display: none;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-      padding: 10px 12px;
-      border-radius: 14px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      font-size: 12px;
-    }
-
+    .hero-custom-dates { display: none; }
+    .hero-custom-dates.open { display: flex; }
+    .setup-custom-dates { display: none; }
     .setup-custom-dates.open { display: flex; }
-
-    .hero-revenue-box {
-      flex: 0 0 auto;
-      min-width: 195px;
-      padding: 12px 15px;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.15);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      text-align: right;
-    }
-
-    .hero-revenue-head {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 8px;
-    }
-
-    .hero-revenue-label { font-size: 11px; font-weight: 600; opacity: 0.9; }
-
-    .eye-toggle-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 10px;
-      border: none;
-      background: rgba(255, 255, 255, 0.2);
-      color: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      padding: 0;
-    }
-
-    .eye-toggle-btn:hover { background: rgba(255, 255, 255, 0.32); }
-
-    .hero-revenue-val {
-      margin-top: 6px;
-      font-size: 22px;
-      font-weight: 700;
-      line-height: 1.2;
-      font-family: ui-monospace, Menlo, Consolas, monospace;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .hero-revenue-sub { margin-top: 3px; font-size: 11px; opacity: 0.82; font-variant-numeric: tabular-nums; }
-
-    .hero-sub { font-size: 12px; opacity: 0.88; }
-    .hero-total { font-size: 42px; font-weight: 700; line-height: 1.1; margin-top: 6px; font-variant-numeric: tabular-nums; }
-
-    .hero-mini-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 18px;
-      padding: 12px 14px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.15);
-    }
-
-    .mini-label { font-size: 11px; opacity: 0.85; }
-    .mini-val { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
-
-    .btn-activate {
-      width: 100%;
-      margin-top: 18px;
-      padding: 14px 16px;
-      border-radius: 16px;
-      border: none;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      background-color: #ffffff;
-      color: #5335d1;
-    }
-
-    .btn-activate.active {
-      background-color: #f45d7a;
-      color: #ffffff;
-    }
-
-    .hero-foot {
-      margin-top: 12px;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 11px;
-      opacity: 0.9;
-    }
-
-    .link-inline {
-      background: none;
-      border: none;
-      padding: 0;
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 700;
-      text-decoration: underline;
-      cursor: pointer;
-    }
-
-    .card {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 26px;
-      padding: 20px;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
-    }
-
-    .summary-gradient {
-      border-radius: 20px;
-      padding: 18px;
-      color: #ffffff;
-      background: linear-gradient(135deg, #f45d7a 0%, #a855d8 52%, #6384ff 100%);
-      margin-bottom: 16px;
-    }
-
-    .ratio-track {
-      height: 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.25);
-      overflow: hidden;
-      margin: 12px 0 8px;
-    }
-
-    .ratio-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: #ffffff;
-      width: 0%;
-      transition: width 0.35s ease;
-    }
-
-    .bar-row { margin-bottom: 12px; }
-    .bar-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; margin-bottom: 5px; }
-    .bar-track { height: 12px; border-radius: 999px; background: var(--surface-alt); overflow: hidden; }
-    .bar-fill-order { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #22c1dc, #7b61ff); width: 0%; transition: width 0.35s ease; }
-    .bar-fill-pesan { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #7b61ff, #f45d7a); width: 0%; transition: width 0.35s ease; }
-
-    .feed-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .feed-title { margin: 0; font-size: 15px; font-weight: 700; }
-
-    .report-row {
-      padding: 14px 0;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .report-main { flex: 1 1 300px; min-width: 0; }
-    .report-meta { font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
-    .meta-order { color: var(--order-text); }
-    .meta-pesan { color: var(--pesan-text); }
-    .meta-weedit { color: var(--weedit-text); }
-    .meta-rp { color: #059669; font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 700; }
-    [data-theme="dark"] .meta-rp { color: #34d399; }
-    .report-subject { margin: 0 0 4px; font-size: 14px; font-weight: 700; word-break: break-word; }
-    .report-summary { margin: 0 0 6px; font-size: 13px; color: var(--text-muted); word-break: break-word; }
-    .report-order-title { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--text); word-break: break-word; }
-    .report-weedit-box { margin: 6px 0 8px; padding: 10px 12px; border-radius: 14px; background: var(--weedit-bg); border: 1px solid rgba(217, 119, 6, 0.25); font-size: 12.5px; line-height: 1.55; color: var(--text); white-space: pre-line; word-break: break-word; }
-    .report-id { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; color: var(--text-muted); }
-    .report-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
-    .report-time { font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
-
-    .charts-grid {
-      display: grid;
-      grid-template-columns: 5fr 7fr;
-      gap: 18px;
-      margin-bottom: 18px;
-    }
-
-    .donut-wrap {
-      position: relative;
-      width: 196px;
-      height: 196px;
-      margin: 18px auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .donut-center {
-      position: absolute;
-      text-align: center;
-    }
-
-    .stores-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .store-ring-card {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 18px 14px;
-      text-align: center;
-      box-shadow: var(--shadow);
-    }
-
-    .input-text {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background-color: var(--surface-alt);
-      color: var(--text);
-      font-size: 13px;
-    }
-
-    .url-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .url-row .input-text { flex: 1 1 260px; }
-
-    .filter-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; margin-bottom: 14px; }
-
-    .tab-btn {
-      padding: 8px 14px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background-color: var(--surface-alt);
-      color: var(--text-muted);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .tab-btn.active {
-      background: linear-gradient(135deg, #5b3fd9, #7c5cfa);
-      color: #ffffff;
-      border-color: transparent;
-    }
-
-    .audio-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    .audio-box { border: 1px solid var(--border); border-radius: 18px; padding: 14px; background-color: var(--surface-alt); }
-    .file-input { display: none; }
-
-    .error-banner {
-      display: none;
-      background-color: var(--danger-bg);
-      color: var(--danger-text);
-      border: 1px solid var(--danger-border);
-      border-radius: 14px;
-      padding: 10px 14px;
-      font-size: 12px;
-      margin-bottom: 14px;
-    }
-
-    .empty-box { padding: 34px 16px; text-align: center; color: var(--text-muted); font-size: 13px; }
-
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background-color: var(--modal-backdrop);
-      padding: 16px;
-      align-items: center;
-      justify-content: center;
-    }
-
+    .modal-overlay { display: none; }
     .modal-overlay.open { display: flex; }
-
-    .modal-box {
-      width: 100%;
-      max-width: 720px;
-      max-height: 88vh;
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    .modal-header, .modal-footer {
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .modal-footer { border-bottom: none; border-top: 1px solid var(--border); justify-content: flex-end; }
-    .modal-meta { padding: 10px 18px; background: var(--surface-alt); font-size: 12px; color: var(--text-muted); border-bottom: 1px solid var(--border); }
-    .modal-body { padding: 18px; overflow-y: auto; white-space: pre-wrap; word-break: break-word; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; flex: 1; }
-
-    body.is-minimized .header, body.is-minimized .container { display: none; }
-
-    .mini-shell {
-      display: none;
-      min-height: 100vh;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
-    }
-
+    .mini-shell { display: none; }
     .mini-shell.open { display: flex; }
+    body.is-minimized .app-header,
+    body.is-minimized .app-main,
+    body.is-minimized .mobile-bottom-nav { display: none !important; }
+    .mini-card-4x5 { width: 4cm; height: 5cm; }
 
-    .mini-card {
-      width: 4cm;
-      height: 5cm;
-      border-radius: 18px;
-      padding: 10px;
-      color: #ffffff;
-      background: linear-gradient(145deg, #5335d1 0%, #6d4aff 55%, #8b68ff 100%);
-      box-shadow: 0 18px 34px -14px rgba(83, 53, 209, 0.55);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
+    /* Reference-inspired Luminous Glass Surfaces */
+    .glass-canvas-light {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.35), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(129, 140, 248, 0.25), transparent 40%),
+        radial-gradient(circle at 75% 88%, rgba(34, 211, 238, 0.30), transparent 45%),
+        linear-gradient(155deg, #EFF6FF 0%, #DBEAFE 45%, #CFFAFE 100%);
+      background-attachment: fixed;
+    }
+    html.dark .glass-canvas-light {
+      background:
+        radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.25), transparent 38%),
+        radial-gradient(circle at 85% 22%, rgba(168, 85, 247, 0.32), transparent 42%),
+        radial-gradient(circle at 25% 85%, rgba(99, 102, 241, 0.28), transparent 45%),
+        linear-gradient(155deg, #0B1120 0%, #1E1B4B 48%, #31105F 100%);
+      background-attachment: fixed;
     }
 
-    .mini-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px;
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.66);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 12px 36px -8px rgba(30, 58, 138, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+    html.dark .glass-panel {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.2);
     }
 
-    .mini-top-left {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      min-width: 0;
+    .glass-tile-cyan {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(34, 211, 238, 0.18));
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 8px 20px -6px rgba(14, 165, 233, 0.2);
+    }
+    html.dark .glass-tile-cyan {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(99, 102, 241, 0.24));
+      border: 1px solid rgba(125, 211, 252, 0.28);
     }
 
-    .mini-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background-color: #34d399;
-      flex-shrink: 0;
+    .glass-tile-violet {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.20), rgba(236, 72, 153, 0.14));
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 8px 20px -6px rgba(139, 92, 246, 0.18);
+    }
+    html.dark .glass-tile-violet {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.30), rgba(236, 72, 153, 0.22));
+      border: 1px solid rgba(196, 181, 253, 0.28);
     }
 
-    .mini-dot.offline { background-color: #fda4af; }
-
-    .mini-period-btn {
-      background: rgba(255, 255, 255, 0.18);
-      border: none;
-      color: #ffffff;
-      font-size: 9px;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 6px;
-      cursor: pointer;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .glass-tile-amber {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.24), rgba(245, 158, 11, 0.14));
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 8px 20px -6px rgba(217, 119, 6, 0.16);
+    }
+    html.dark .glass-tile-amber {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(217, 119, 6, 0.18));
+      border: 1px solid rgba(252, 211, 77, 0.25);
     }
 
-    .mini-max-btn {
-      width: 22px;
-      height: 22px;
-      border-radius: 7px;
-      border: none;
-      background: rgba(255, 255, 255, 0.18);
-      color: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-      padding: 0;
+    .cta-luminous {
+      background: linear-gradient(135deg, #1D4ED8 0%, #0369A1 100%);
+      color: #FFFFFF;
+      box-shadow: 0 10px 26px -6px rgba(29, 78, 216, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
-
-    .mini-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 6px;
+    html.dark .cta-luminous {
+      background: linear-gradient(135deg, #5B21B6 0%, #0E7490 100%);
+      color: #FFFFFF;
+      box-shadow: 0 10px 28px -6px rgba(14, 116, 144, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
-
-    .mini-tile {
-      border-radius: 11px;
-      background: rgba(255, 255, 255, 0.16);
-      padding: 7px 6px;
-      text-align: center;
-    }
-
-    .mini-tile-lbl {
-      font-size: 9px;
-      font-weight: 600;
-      opacity: 0.88;
-      line-height: 1.1;
-    }
-
-    .mini-tile-num {
-      font-size: 20px;
-      font-weight: 800;
-      line-height: 1.15;
-      margin-top: 3px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .mini-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 9px;
-      font-weight: 600;
-      opacity: 0.88;
-      padding: 0 2px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .mini-rt-btn {
-      width: 100%;
-      border: none;
-      border-radius: 10px;
-      padding: 6px 5px;
-      font-size: 9.5px;
-      font-weight: 700;
-      cursor: pointer;
-      background-color: #ffffff;
-      color: #5335d1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-    }
-
-    .mini-rt-btn.active {
-      background-color: #f45d7a;
-      color: #ffffff;
-    }
-
-    @media (max-width: 820px) {
-      .header-inner { grid-template-columns: 1fr auto; gap: 8px; }
-      .nav-links { grid-column: 1 / -1; order: 3; border-top: 1px solid var(--border); padding-top: 8px; }
-      .live-clock-date { display: none; }
-      .hero-grid, .charts-grid, .audio-grid { grid-template-columns: 1fr; }
-      .stores-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cta-luminous.is-active {
+      background: linear-gradient(135deg, #E11D48 0%, #F43F5E 100%);
+      box-shadow: 0 10px 26px -6px rgba(225, 29, 72, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
   </style>
 </head>
-<body>
-  <header class="header">
-    <div class="header-inner">
-      <h1 id="brandHomeBtn" class="brand-title"><span class="brand-dot"></span>Pusat Monitor Etsy</h1>
-      <nav class="nav-links" aria-label="Navigasi utama">
-        <button type="button" class="nav-btn active" data-view="monitor">Monitor</button>
-        <button type="button" class="nav-btn" data-view="grafik">Grafik</button>
-        <button type="button" class="nav-btn" data-view="setup">Setup</button>
+<body class="min-h-[1024px] glass-canvas-light text-light-on-surface dark:text-dark-on-surface font-body antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- TOP HEADER -->
+  <header class="app-header sticky top-0 z-30 glass-panel border-x-0 border-t-0">
+    <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+      <!-- Brand -->
+      <button id="brandHomeBtn" type="button" class="inline-flex items-center gap-gutter-sm text-left rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+        <span class="w-9 h-9 rounded-full cta-luminous inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">storefront</span>
+        </span>
+        <span class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface leading-tight">Pusat Monitor Etsy</span>
+          <span data-design-text-token="label-sm" class="hidden sm:inline font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">4 Toko Real-Time</span>
+        </span>
+      </button>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-gutter-xs rounded-full glass-panel p-1" aria-label="Navigasi utama">
+        <button type="button" class="nav-btn active inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-gutter-xs font-label text-label-lg transition-all" data-view="monitor">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">monitoring</span>
+          <span data-design-text-token="label-lg">Monitor</span>
+        </button>
+        <button type="button" class="nav-btn inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-gutter-xs font-label text-label-lg transition-all" data-view="grafik">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">pie_chart</span>
+          <span data-design-text-token="label-lg">Grafik</span>
+        </button>
+        <button type="button" class="nav-btn inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-gutter-xs font-label text-label-lg transition-all" data-view="setup">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+          <span data-design-text-token="label-lg">Setup</span>
+        </button>
       </nav>
-      <div class="header-right">
-        <div id="onlineStatusBadge" class="status-badge"><span class="status-dot"></span><span id="onlineStatusLabel">Online</span></div>
-        <div class="live-clock-wrap">
-          <span id="liveClockTime" class="live-clock-time">--:--:--</span>
-          <span id="liveClockDate" class="live-clock-date">-</span>
+
+      <!-- Right Status & Utilities -->
+      <div class="flex items-center gap-gutter-sm">
+        <div id="onlineStatusBadge" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container/80 dark:bg-dark-primary-container/80 text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm">
+          <span id="onlineStatusDot" class="w-2 h-2 rounded-full bg-success"></span>
+          <span id="onlineStatusLabel" data-design-text-token="label-sm">Online</span>
         </div>
-        <button id="minimizeBtn" type="button" class="btn theme-icon-btn" title="Tampilan Mini 4x5 cm" aria-label="Tampilan Mini 4x5 cm"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"></polyline><polyline points="20 10 14 10 14 4"></polyline><line x1="14" x2="21" y1="10" y2="3"></line><line x1="3" x2="10" y1="21" y2="14"></line></svg></button>
-        <button id="themeToggleBtn" type="button" class="btn theme-icon-btn" title="Ubah Mode Gelap / Terang" aria-label="Ubah Tema"></button>
+
+        <div class="hidden sm:flex flex-col items-end leading-tight tabular-nums">
+          <span id="liveClockTime" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface">--:--:--</span>
+          <span id="liveClockDate" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">-</span>
+        </div>
+
+        <button id="minimizeBtn" type="button" class="inline-flex items-center justify-center w-9 h-9 rounded-full glass-panel text-light-on-surface dark:text-dark-on-surface hover:scale-105 transition-transform" title="Tampilan Mini 4x5 cm" aria-label="Tampilan Mini 4x5 cm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">picture_in_picture_alt</span>
+        </button>
+
+        <button id="themeToggleBtn" type="button" class="inline-flex items-center justify-center w-9 h-9 rounded-full glass-panel text-light-on-surface dark:text-dark-on-surface hover:scale-105 transition-transform" title="Ubah Mode Gelap / Terang" aria-label="Ubah Tema">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <div id="errorBanner" class="error-banner"></div>
+  <!-- MAIN CONTENT -->
+  <main class="app-main max-w-6xl mx-auto px-gutter-md md:px-gutter-lg pt-gutter-lg pb-28 md:pb-gutter-xl">
+    <!-- Error Banner -->
+    <div id="errorBanner" class="hidden mb-gutter-lg rounded-2xl bg-light-error-container/90 dark:bg-dark-error-container/90 border border-light-error/30 text-light-on-error-container dark:text-dark-on-error-container px-gutter-md py-gutter-sm font-body text-body-sm" role="alert"></div>
 
     <!-- VIEW 1: MONITOR -->
-    <section id="view-monitor" class="view-section active">
-      <div class="hero-grid">
-        <div class="hero-card">
-          <div class="hero-top-row">
-            <div class="hero-left">
-              <div id="heroTimeFilterGroup" class="hero-period-bar">
-                <button type="button" class="hero-period-btn active" data-time="today">Hari Ini</button>
-                <button type="button" class="hero-period-btn" data-time="yesterday">Kemarin</button>
-                <button type="button" class="hero-period-btn" data-time="7d">7 Hari</button>
-                <button type="button" class="hero-period-btn" data-time="30d">30 Hari</button>
-                <button type="button" class="hero-period-btn" data-time="all">Semua</button>
-                <button type="button" class="hero-period-btn" data-time="custom">Custom</button>
-              </div>
-              <div id="heroCustomDateRow" class="hero-custom-dates">
-                <span>Dari</span>
-                <input id="heroCustomStart" type="date" class="hero-date-input" />
-                <span>s/d</span>
-                <input id="heroCustomEnd" type="date" class="hero-date-input" />
-              </div>
-              <div id="heroFilterSummary" class="hero-sub">Ringkasan 4 Toko Etsy - Semua Toko / Hari Ini</div>
-              <div id="heroTotalCount" class="hero-total">0</div>
-            </div>
-            <div class="hero-revenue-box">
-              <div class="hero-revenue-head">
-                <span id="heroRevenueLabel" class="hero-revenue-label">Total Order - Hari Ini</span>
-                <button id="toggleRevenueBtn" type="button" class="eye-toggle-btn" title="Lihat / Sembunyikan nominal Rp" aria-label="Lihat atau sembunyikan total Rp"></button>
-              </div>
-              <div id="heroRevenueVal" class="hero-revenue-val">Rp 0</div>
-              <div id="heroRevenueSub" class="hero-revenue-sub">0 order</div>
-            </div>
-          </div>
-          <div class="hero-mini-stats">
-            <div><div class="mini-label">Order</div><div id="statOrder" class="mini-val">0</div></div>
-            <div><div class="mini-label">Pesan</div><div id="statPesan" class="mini-val">0</div></div>
-            <div><div class="mini-label">We Edit</div><div id="statWeEdit" class="mini-val">0</div></div>
-          </div>
-          <button id="activateBtn" type="button" class="btn-activate">AKTIFKAN MONITOR REAL-TIME &amp; SUARA</button>
-          <div class="hero-foot">
-            <span id="lastSyncText">Pembaruan terakhir: -</span>
-            <button id="jumpSetupBtn" type="button" class="link-inline">Atur URL, Filter &amp; Suara di Setup</button>
-          </div>
-        </div>
+    <section id="view-monitor" class="view-section active space-y-gutter-lg">
+      <!-- Top Grid: Hero KPI (7 cols) + Ratio Summary (5 cols) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
 
-        <div class="card" style="margin-bottom:0; display:flex; flex-direction:column; justify-content:space-between;">
-          <div class="summary-gradient">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <span style="font-size:12px; opacity:0.9;">Rasio Pembelian vs Pesan</span>
-              <button id="jumpGrafikBtn" type="button" class="link-inline">Lihat Grafik</button>
+        <!-- Hero Card -->
+        <article class="lg:col-span-7 rounded-2xl glass-panel p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-md">
+            <!-- Time Filter Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div id="heroTimeFilterGroup" class="inline-flex flex-wrap items-center gap-gutter-xs rounded-full glass-panel p-1">
+                <button type="button" class="hero-period-btn active rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm transition-all" data-time="today">Hari Ini</button>
+                <button type="button" class="hero-period-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm transition-all" data-time="yesterday">Kemarin</button>
+                <button type="button" class="hero-period-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm transition-all" data-time="7d">7 Hari</button>
+                <button type="button" class="hero-period-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm transition-all" data-time="30d">30 Hari</button>
+                <button type="button" class="hero-period-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm transition-all" data-time="all">Semua</button>
+                <button type="button" class="hero-period-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm transition-all" data-time="custom">Custom</button>
+              </div>
             </div>
-            <div id="heroOrderPctTitle" style="font-size:26px; font-weight:700; margin-top:4px;">0% Order</div>
-            <div class="ratio-track"><div id="heroRatioFill" class="ratio-fill"></div></div>
-            <div style="display:flex; justify-content:space-between; font-size:11px; opacity:0.95;">
+
+            <!-- Custom Date Row -->
+            <div id="heroCustomDateRow" class="hero-custom-dates flex-wrap items-center gap-gutter-sm rounded-xl glass-panel px-gutter-md py-gutter-sm font-body text-body-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Dari</span>
+              <input id="heroCustomStart" type="date" class="rounded-md bg-white/70 dark:bg-slate-900/50 border border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">s/d</span>
+              <input id="heroCustomEnd" type="date" class="rounded-md bg-white/70 dark:bg-slate-900/50 border border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">
+            </div>
+
+            <!-- Total Reports & Revenue Box -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-start">
+              <div class="sm:col-span-6 flex flex-col gap-gutter-xs">
+                <span id="heroFilterSummary" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Ringkasan 4 Toko Etsy - Semua Toko / Hari Ini</span>
+                <div id="heroTotalCount" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">0</div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Total aktivitas masuk</span>
+              </div>
+
+              <div class="sm:col-span-6 rounded-2xl glass-tile-cyan p-gutter-md flex flex-col justify-between gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span id="heroRevenueLabel" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Total Order - Hari Ini</span>
+                  <button id="toggleRevenueBtn" type="button" class="inline-flex items-center justify-center w-7 h-7 rounded-full glass-panel text-light-on-surface dark:text-dark-on-surface" title="Lihat / Sembunyikan nominal Rp" aria-label="Lihat atau sembunyikan total Rp">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">visibility</span>
+                  </button>
+                </div>
+                <div id="heroRevenueVal" data-design-text-token="headline-md" class="font-mono text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">Rp 0</div>
+                <div id="heroRevenueSub" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">0 order</div>
+              </div>
+            </div>
+
+            <!-- 3 Luminous Pill/Card Tiles (inspired by reference stacked cards) -->
+            <div class="grid grid-cols-3 gap-gutter-sm">
+              <div class="rounded-xl glass-tile-cyan p-gutter-sm md:p-gutter-md flex items-center justify-between gap-2">
+                <div>
+                  <div data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Order</div>
+                  <div id="statOrder" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">0</div>
+                </div>
+                <span class="hidden sm:inline-flex w-8 h-8 rounded-full glass-panel items-center justify-center text-light-primary dark:text-dark-primary">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">shopping_bag</span>
+                </span>
+              </div>
+              <div class="rounded-xl glass-tile-violet p-gutter-sm md:p-gutter-md flex items-center justify-between gap-2">
+                <div>
+                  <div data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Pesan</div>
+                  <div id="statPesan" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">0</div>
+                </div>
+                <span class="hidden sm:inline-flex w-8 h-8 rounded-full glass-panel items-center justify-center text-danger">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">chat_bubble</span>
+                </span>
+              </div>
+              <div class="rounded-xl glass-tile-amber p-gutter-sm md:p-gutter-md flex items-center justify-between gap-2">
+                <div>
+                  <div data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">We Edit</div>
+                  <div id="statWeEdit" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">0</div>
+                </div>
+                <span class="hidden sm:inline-flex w-8 h-8 rounded-full glass-panel items-center justify-center text-warning">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit_note</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Primary CTA & Sync Footer -->
+          <div class="flex flex-col gap-gutter-sm">
+            <button id="activateBtn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs md:gap-gutter-sm rounded-full cta-luminous px-gutter-sm md:px-gutter-lg py-gutter-md hover:-translate-y-0.5 active:translate-y-0 transition-transform">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">notifications_active</span>
+              <span id="activateBtnLabel" data-design-text-token="label-sm" class="font-label text-label-sm">AKTIFKAN MONITOR REAL-TIME &amp; SUARA</span>
+            </button>
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <span id="lastSyncText" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Pembaruan terakhir: -</span>
+              <button id="jumpSetupBtn" type="button" class="font-label text-label-sm text-light-primary dark:text-dark-primary hover:underline">Atur URL, Filter &amp; Suara di Setup</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Ratio Summary Card -->
+        <article class="lg:col-span-5 rounded-2xl glass-panel p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+          <div class="rounded-2xl glass-tile-violet p-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Rasio Pembelian vs Pesan</span>
+              <button id="jumpGrafikBtn" type="button" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-primary dark:text-dark-primary hover:underline">
+                <span>Lihat Grafik</span>
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+            <div id="heroOrderPctTitle" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface mt-gutter-sm tabular-nums">0% Order</div>
+            <div class="h-2.5 w-full rounded-full bg-white/40 dark:bg-white/15 overflow-hidden my-gutter-sm">
+              <div id="heroRatioFill" class="h-full rounded-full cta-luminous transition-all" style="width: 0%;"></div>
+            </div>
+            <div class="flex items-center justify-between font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
               <span id="heroOrderPctLabel">Pembelian: 0%</span>
               <span id="heroPesanPctLabel">Pesan: 0%</span>
             </div>
           </div>
-          <div>
-            <div class="bar-row">
-              <div class="bar-head"><span>Pembelian (ORDER)</span><span id="miniBarOrderTxt">0 (0%)</span></div>
-              <div class="bar-track"><div id="miniBarOrder" class="bar-fill-order"></div></div>
+
+          <div class="space-y-gutter-md">
+            <div class="rounded-xl glass-panel p-gutter-md space-y-gutter-xs">
+              <div class="flex items-center justify-between font-label text-label-sm">
+                <span class="text-light-on-surface dark:text-dark-on-surface">Pembelian (ORDER)</span>
+                <span id="miniBarOrderTxt" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">0 (0%)</span>
+              </div>
+              <div class="h-2.5 w-full rounded-full bg-white/40 dark:bg-white/10 overflow-hidden">
+                <div id="miniBarOrder" class="h-full rounded-full bg-light-primary dark:bg-dark-primary transition-all" style="width: 0%;"></div>
+              </div>
             </div>
-            <div class="bar-row" style="margin-bottom:0;">
-              <div class="bar-head"><span>Pesan Masuk (PESAN)</span><span id="miniBarPesanTxt">0 (0%)</span></div>
-              <div class="bar-track"><div id="miniBarPesan" class="bar-fill-pesan"></div></div>
+
+            <div class="rounded-xl glass-panel p-gutter-md space-y-gutter-xs">
+              <div class="flex items-center justify-between font-label text-label-sm">
+                <span class="text-light-on-surface dark:text-dark-on-surface">Pesan Masuk (PESAN)</span>
+                <span id="miniBarPesanTxt" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">0 (0%)</span>
+              </div>
+              <div class="h-2.5 w-full rounded-full bg-white/40 dark:bg-white/10 overflow-hidden">
+                <div id="miniBarPesan" class="h-full rounded-full bg-danger transition-all" style="width: 0%;"></div>
+              </div>
             </div>
           </div>
-        </div>
+        </article>
       </div>
 
-      <div class="card">
-        <div class="feed-header">
-          <h2 class="feed-title">Laporan Masuk Terbaru</h2>
-          <span id="visibleCountText" style="font-size:12px; color:var(--text-muted);">0 laporan</span>
+      <!-- Recent Reports Feed Card -->
+      <article class="rounded-2xl glass-panel p-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant/50 dark:border-dark-outline-variant/50">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">receipt_long</span>
+            <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Laporan Masuk Terbaru</h2>
+          </div>
+          <span id="visibleCountText" data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full glass-panel text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">0 laporan</span>
         </div>
-        <div id="reportList">
-          <div class="empty-box">Belum ada data. Buka menu Setup untuk memasukkan URL Web App Google Sheets Anda.</div>
+
+        <div id="reportList" class="divide-y divide-light-outline-variant/40 dark:divide-dark-outline-variant/40">
+          <div class="py-gutter-xl text-center text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Belum ada data. Buka menu Setup untuk memasukkan URL Web App Google Sheets Anda.
+          </div>
         </div>
-      </div>
+      </article>
     </section>
 
     <!-- VIEW 2: GRAFIK -->
-    <section id="view-grafik" class="view-section">
-      <div class="charts-grid">
-        <div class="card" style="margin-bottom:0; text-align:center;">
-          <h2 class="feed-title" style="text-align:left;">Diagram Persentase Order vs Pesan</h2>
-          <div class="donut-wrap">
-            <svg viewBox="0 0 184 184" width="196" height="196" style="transform: rotate(-90deg);">
-              <circle cx="92" cy="92" r="72" fill="none" stroke="var(--border)" stroke-width="18"></circle>
-              <circle id="donutPesan" cx="92" cy="92" r="72" fill="none" stroke="#f45d7a" stroke-width="18" stroke-linecap="round" stroke-dasharray="0 452.4"></circle>
-              <circle id="donutOrder" cx="92" cy="92" r="72" fill="none" stroke="#6342f5" stroke-width="18" stroke-linecap="round" stroke-dasharray="0 452.4"></circle>
+    <section id="view-grafik" class="view-section space-y-gutter-lg">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+        <!-- Donut Chart Card -->
+        <article class="lg:col-span-5 rounded-2xl glass-panel p-gutter-lg flex flex-col items-center justify-between">
+          <div class="w-full flex items-center justify-between">
+            <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Diagram Persentase Order vs Pesan</h2>
+          </div>
+          <div class="relative w-52 h-52 my-gutter-md flex items-center justify-center">
+            <svg viewBox="0 0 184 184" width="208" height="208" style="transform: rotate(-90deg);">
+              <circle cx="92" cy="92" r="72" fill="none" stroke="rgba(148, 163, 184, 0.25)" stroke-width="18"></circle>
+              <circle id="donutPesan" cx="92" cy="92" r="72" fill="none" stroke="#E11D48" stroke-width="18" stroke-linecap="round" stroke-dasharray="0 452.4"></circle>
+              <circle id="donutOrder" cx="92" cy="92" r="72" fill="none" stroke="#2563EB" stroke-width="18" stroke-linecap="round" stroke-dasharray="0 452.4"></circle>
             </svg>
-            <div class="donut-center">
-              <div style="font-size:11px; color:var(--text-muted);">Total</div>
-              <div id="donutTotalVal" style="font-size:28px; font-weight:700;">0</div>
-              <div id="donutPctSub" style="font-size:11px; color:var(--text-muted);">0% Order</div>
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Total</span>
+              <span id="donutTotalVal" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">0</span>
+              <span id="donutPctSub" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">0% Order</span>
             </div>
           </div>
-        </div>
+          <div class="w-full flex items-center justify-center gap-gutter-lg pt-gutter-sm border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40">
+            <div class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
+              <span class="w-2.5 h-2.5 rounded-full bg-light-primary dark:bg-dark-primary"></span>
+              <span>Order</span>
+            </div>
+            <div class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
+              <span class="w-2.5 h-2.5 rounded-full bg-danger"></span>
+              <span>Pesan</span>
+            </div>
+          </div>
+        </article>
 
-        <div class="card" style="margin-bottom:0;">
-          <h2 class="feed-title" style="margin-bottom:16px;">Persentase Pembelian &amp; Pesan Masuk</h2>
-          <div class="bar-row">
-            <div class="bar-head"><span>Pembelian (ORDER)</span><span id="chartOrderTxt">0 (0%)</span></div>
-            <div class="bar-track" style="height:18px;"><div id="chartOrderBar" class="bar-fill-order"></div></div>
+        <!-- Detailed Bars Card -->
+        <article class="lg:col-span-7 rounded-2xl glass-panel p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+          <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Persentase Pembelian &amp; Pesan Masuk</h2>
+
+          <div class="space-y-gutter-lg">
+            <div class="space-y-gutter-xs">
+              <div class="flex items-center justify-between font-label text-label-lg">
+                <span class="text-light-on-surface dark:text-dark-on-surface">Pembelian (ORDER)</span>
+                <span id="chartOrderTxt" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">0 (0%)</span>
+              </div>
+              <div class="h-4 w-full rounded-full bg-white/40 dark:bg-white/10 overflow-hidden">
+                <div id="chartOrderBar" class="h-full rounded-full cta-luminous transition-all" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <div class="space-y-gutter-xs">
+              <div class="flex items-center justify-between font-label text-label-lg">
+                <span class="text-light-on-surface dark:text-dark-on-surface">Pesan Pembeli (PESAN)</span>
+                <span id="chartPesanTxt" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">0 (0%)</span>
+              </div>
+              <div class="h-4 w-full rounded-full bg-white/40 dark:bg-white/10 overflow-hidden">
+                <div id="chartPesanBar" class="h-full rounded-full bg-danger transition-all" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <div class="space-y-gutter-xs">
+              <div class="flex items-center justify-between font-label text-label-lg">
+                <span class="text-light-on-surface dark:text-dark-on-surface">Pesanan WE EDIT (dari Total Order)</span>
+                <span id="chartWeEditTxt" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">0 (0%)</span>
+              </div>
+              <div class="h-4 w-full rounded-full bg-white/40 dark:bg-white/10 overflow-hidden">
+                <div id="chartWeEditBar" class="h-full rounded-full bg-warning transition-all" style="width: 0%;"></div>
+              </div>
+            </div>
           </div>
-          <div class="bar-row">
-            <div class="bar-head"><span>Pesan Pembeli (PESAN)</span><span id="chartPesanTxt">0 (0%)</span></div>
-            <div class="bar-track" style="height:18px;"><div id="chartPesanBar" class="bar-fill-pesan"></div></div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-head"><span>Pesanan WE EDIT (dari Total Order)</span><span id="chartWeEditTxt">0 (0%)</span></div>
-            <div class="bar-track" style="height:18px;"><div id="chartWeEditBar" class="bar-fill-pesan" style="background:linear-gradient(90deg,#f59e0b,#f45d7a);"></div></div>
-          </div>
-        </div>
+        </article>
       </div>
 
-      <div id="storeRingsGrid" class="stores-grid"></div>
+      <!-- 4 Store Rings Grid -->
+      <div id="storeRingsGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md"></div>
     </section>
 
     <!-- VIEW 3: SETUP -->
-    <section id="view-setup" class="view-section">
-      <div class="card">
-        <h2 class="feed-title">URL Web App Server Pusat (Google Sheets)</h2>
-        <div class="url-row">
-          <input id="webAppUrlInput" type="url" class="input-text" placeholder="Tempel URL Web App (https://script.google.com/macros/s/.../exec)" />
-          <button id="saveUrlBtn" type="button" class="btn btn-gradient">Simpan URL</button>
-          <button id="manualRefreshBtn" type="button" class="btn">Muat Data</button>
+    <section id="view-setup" class="view-section space-y-gutter-lg">
+      <!-- URL Web App Card -->
+      <article class="rounded-2xl glass-panel p-gutter-lg space-y-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">link</span>
+          <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">URL Web App Server Pusat (Google Sheets)</h2>
         </div>
-        <div id="statusText" style="margin-top:8px; font-size:12px; color:var(--text-muted);">URL disimpan otomatis di localStorage browser.</div>
-      </div>
 
-      <div class="card">
-        <h2 class="feed-title">Filter Periode Waktu &amp; Toko Etsy</h2>
-        <div style="font-size:12px; color:var(--text-muted); margin-top:10px;">Periode Waktu:</div>
-        <div id="timeFilterGroup" class="filter-group">
-          <button type="button" class="tab-btn active" data-time="today">Hari Ini</button>
-          <button type="button" class="tab-btn" data-time="yesterday">Kemarin</button>
-          <button type="button" class="tab-btn" data-time="7d">7 Hari Terakhir</button>
-          <button type="button" class="tab-btn" data-time="30d">30 Hari Terakhir</button>
-          <button type="button" class="tab-btn" data-time="all">Semua Data</button>
-          <button type="button" class="tab-btn" data-time="custom">Custom Tanggal</button>
-        </div>
-        <div id="setupCustomDateRow" class="setup-custom-dates">
-          <label>Dari: <input id="setupCustomStart" type="date" class="input-text" style="width:auto; padding:6px 10px;" /></label>
-          <label>Sampai: <input id="setupCustomEnd" type="date" class="input-text" style="width:auto; padding:6px 10px;" /></label>
-        </div>
-        <div style="font-size:12px; color:var(--text-muted);">Toko Etsy:</div>
-        <div id="storeFilterGroup" class="filter-group">
-          <button type="button" class="tab-btn active" data-store="SEMUA">Semua Toko</button>
-          <button type="button" class="tab-btn" data-store="LICUART">LICUART</button>
-          <button type="button" class="tab-btn" data-store="RIFATH">RIFATH</button>
-          <button type="button" class="tab-btn" data-store="MINTVITE">MINTVITE</button>
-          <button type="button" class="tab-btn" data-store="PAPERFOXPNG">PAPERFOXPNG</button>
-        </div>
-        <div style="font-size:12px; color:var(--text-muted); margin-top:6px;">Kurs USD ke Rupiah (opsional jika order dalam $):</div>
-        <div style="max-width:240px; margin-top:6px;">
-          <input id="usdRateInput" type="number" min="1000" step="100" class="input-text" value="16000" />
-        </div>
-      </div>
-
-      <div class="card">
-        <h2 class="feed-title" style="margin-bottom:12px;">Pengaturan Nada Dering Kustom (IndexedDB)</h2>
-        <div class="audio-grid">
-          <div class="audio-box">
-            <div style="font-size:13px; font-weight:700;">Nada Dering ORDER</div>
-            <div id="orderAudioName" style="font-size:12px; color:var(--text-muted); margin:6px 0 10px;">Suara bawaan (Sintetis Web Audio)</div>
-            <div style="display:flex; flex-wrap:wrap; gap:8px;">
-              <label class="btn btn-gradient" for="orderAudioInput">Pilih Audio</label>
-              <input id="orderAudioInput" class="file-input" type="file" accept="audio/*" />
-              <button id="testOrderAudioBtn" type="button" class="btn">Tes Suara</button>
-              <button id="resetOrderAudioBtn" type="button" class="btn">Reset</button>
-            </div>
-          </div>
-          <div class="audio-box">
-            <div style="font-size:13px; font-weight:700;">Nada Dering PESAN</div>
-            <div id="pesanAudioName" style="font-size:12px; color:var(--text-muted); margin:6px 0 10px;">Suara bawaan (Sintetis Web Audio)</div>
-            <div style="display:flex; flex-wrap:wrap; gap:8px;">
-              <label class="btn btn-coral" for="pesanAudioInput">Pilih Audio</label>
-              <input id="pesanAudioInput" class="file-input" type="file" accept="audio/*" />
-              <button id="testPesanAudioBtn" type="button" class="btn">Tes Suara</button>
-              <button id="resetPesanAudioBtn" type="button" class="btn">Reset</button>
-            </div>
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm">
+          <input id="webAppUrlInput" type="url" class="flex-1 rounded-full bg-white/75 dark:bg-slate-900/50 border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary/20" placeholder="Tempel URL Web App (https://script.google.com/macros/s/.../exec)">
+          <div class="flex items-center gap-gutter-sm">
+            <button id="saveUrlBtn" type="button" class="flex-1 sm:flex-initial inline-flex items-center justify-center rounded-full cta-luminous px-gutter-lg py-gutter-sm font-label text-label-lg hover:opacity-95 transition-opacity">Simpan URL</button>
+            <button id="manualRefreshBtn" type="button" class="flex-1 sm:flex-initial inline-flex items-center justify-center rounded-full glass-panel text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-sm font-label text-label-lg hover:scale-105 transition-transform">Muat Data</button>
           </div>
         </div>
-      </div>
+        <div id="statusText" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">URL disimpan otomatis di localStorage browser.</div>
+      </article>
+
+      <!-- Filters & Currency Card -->
+      <article class="rounded-2xl glass-panel p-gutter-lg space-y-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">filter_alt</span>
+          <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Filter Periode Waktu &amp; Toko Etsy</h2>
+        </div>
+
+        <div class="space-y-gutter-sm">
+          <div data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Periode Waktu</div>
+          <div id="timeFilterGroup" class="flex flex-wrap gap-gutter-sm">
+            <button type="button" class="tab-btn active rounded-full px-gutter-md py-gutter-xs font-label text-label-sm border transition-all" data-time="today">Hari Ini</button>
+            <button type="button" class="tab-btn rounded-full px-gutter-md py-gutter-xs font-label text-label-sm border transition-all" data-time="yesterday">Kemarin</button>
+            <button type="button" class="tab-btn rounded-full px-gutter-md py-gutter-xs font-label text-label-sm border transition-all" data-time="7d">7 Hari Terakhir</button>
+            <button type="button" class="tab-btn rounded-full px-gutter-md py-gutter-xs font-label text-label-sm border transition-all" data-time="30d">30 Hari Terakhir</button>
+            <button type="button" class="tab-btn rounded-full px-gutter-md py-gutter-xs font-label text-label-sm border transition-all" data-time="all">Semua Data</button>
+            <button type="button" class="tab-btn rounded-full px-gutter-md py-gutter-xs font-label text-label-sm border transition-all" data-time="custom">Custom Tanggal</button>
+          </div>
+          <div id="setupCustomDateRow" class="setup-custom-dates flex-wrap items-center gap-gutter-md rounded-xl glass-panel p-gutter-md font-body text-body-sm">
+            <label class="inline-flex items-center gap-gutter-sm">Dari: <input id="setupCustomStart" type="date" class="rounded-md bg-white/70 dark:bg-slate-900/50 border border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-sm"></label>
+            <label class="inline-flex items-center gap-gutter-sm">Sampai: <input id="setupCustomEnd" type="date" class="rounded-md bg-white/70 dark:bg-slate-900/50 border border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-sm"></label>
+          </div>
+        </div>
+
+        <div class="space-y-gutter-sm">
+          <div data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Toko Etsy</div>
+          <div id="storeFilterGroup" class="flex flex-wrap gap-gutter-sm">
+            <button type="button" class="tab-btn active rounded-full px-gutter-md py-gutter-xs font-label text-label-sm border transition-all" data-store="SEMUA">Semua Toko</button>
+            <button type="button" class="tab-btn rounded-full px-gutter-md py-gutter-xs font-label text-label-sm border transition-all" data-store="LICUART">LICUART</button>
+            <button type="button" class="tab-btn rounded-full px-gutter-md py-gutter-xs font-label text-label-sm border transition-all" data-store="RIFATH">RIFATH</button>
+            <button type="button" class="tab-btn rounded-full px-gutter-md py-gutter-xs font-label text-label-sm border transition-all" data-store="MINTVITE">MINTVITE</button>
+            <button type="button" class="tab-btn rounded-full px-gutter-md py-gutter-xs font-label text-label-sm border transition-all" data-store="PAPERFOXPNG">PAPERFOXPNG</button>
+          </div>
+        </div>
+
+        <div class="max-w-xs space-y-gutter-xs">
+          <label for="usdRateInput" data-design-text-token="label-lg" class="block font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Kurs USD ke Rupiah</label>
+          <input id="usdRateInput" type="number" min="1000" step="100" class="w-full rounded-full bg-white/75 dark:bg-slate-900/50 border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface" value="16000">
+          <span data-design-text-token="body-sm" class="block font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Opsional jika nominal order dalam $.</span>
+        </div>
+      </article>
+
+      <!-- Custom Ringtones Card -->
+      <article class="rounded-2xl glass-panel p-gutter-lg space-y-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">music_note</span>
+          <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Pengaturan Nada Dering Kustom (IndexedDB)</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <div class="rounded-2xl glass-tile-cyan p-gutter-md flex flex-col justify-between gap-gutter-md">
+            <div>
+              <div data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Nada Dering ORDER</div>
+              <div id="orderAudioName" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-xs">Suara bawaan (Sintetis Web Audio)</div>
+            </div>
+            <div class="flex flex-wrap gap-gutter-sm">
+              <label class="inline-flex items-center justify-center rounded-full cta-luminous px-gutter-md py-gutter-xs font-label text-label-sm cursor-pointer" for="orderAudioInput">Pilih Audio</label>
+              <input id="orderAudioInput" class="hidden" type="file" accept="audio/*">
+              <button id="testOrderAudioBtn" type="button" class="rounded-full glass-panel px-gutter-md py-gutter-xs font-label text-label-sm">Tes Suara</button>
+              <button id="resetOrderAudioBtn" type="button" class="rounded-full glass-panel px-gutter-md py-gutter-xs font-label text-label-sm">Reset</button>
+            </div>
+          </div>
+
+          <div class="rounded-2xl glass-tile-violet p-gutter-md flex flex-col justify-between gap-gutter-md">
+            <div>
+              <div data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Nada Dering PESAN</div>
+              <div id="pesanAudioName" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-xs">Suara bawaan (Sintetis Web Audio)</div>
+            </div>
+            <div class="flex flex-wrap gap-gutter-sm">
+              <label class="inline-flex items-center justify-center rounded-full bg-danger text-on-danger px-gutter-md py-gutter-xs font-label text-label-sm cursor-pointer" for="pesanAudioInput">Pilih Audio</label>
+              <input id="pesanAudioInput" class="hidden" type="file" accept="audio/*">
+              <button id="testPesanAudioBtn" type="button" class="rounded-full glass-panel px-gutter-md py-gutter-xs font-label text-label-sm">Tes Suara</button>
+              <button id="resetPesanAudioBtn" type="button" class="rounded-full glass-panel px-gutter-md py-gutter-xs font-label text-label-sm">Reset</button>
+            </div>
+          </div>
+        </div>
+      </article>
     </section>
   </main>
 
-  <div id="miniModeShell" class="mini-shell" aria-label="Mode Mini 4x5 cm">
-    <div class="mini-card">
-      <div class="mini-top">
-        <div class="mini-top-left">
-          <span id="miniStatusDot" class="mini-dot" title="Online"></span>
-          <button id="miniPeriodBtn" type="button" class="mini-period-btn" title="Klik untuk ganti periode">Hari Ini</button>
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <nav class="mobile-bottom-nav md:hidden fixed bottom-0 inset-x-0 z-40 glass-panel border-x-0 border-b-0 px-gutter-md py-gutter-sm" aria-label="Navigasi mobile">
+    <div class="grid grid-cols-3 gap-gutter-xs max-w-md mx-auto">
+      <button type="button" class="nav-btn active flex flex-col items-center justify-center gap-0.5 py-gutter-xs rounded-full font-label text-label-sm transition-all" data-view="monitor">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">monitoring</span>
+        <span>Monitor</span>
+      </button>
+      <button type="button" class="nav-btn flex flex-col items-center justify-center gap-0.5 py-gutter-xs rounded-full font-label text-label-sm transition-all" data-view="grafik">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">pie_chart</span>
+        <span>Grafik</span>
+      </button>
+      <button type="button" class="nav-btn flex flex-col items-center justify-center gap-0.5 py-gutter-xs rounded-full font-label text-label-sm transition-all" data-view="setup">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+        <span>Setup</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MINI MODE 4x5 CM -->
+  <div id="miniModeShell" class="mini-shell min-h-[1024px] items-center justify-center p-gutter-md" aria-label="Mode Mini 4x5 cm" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="mini-card-4x5 rounded-2xl p-2.5 cta-luminous flex flex-col justify-between overflow-hidden">
+      <div class="flex items-center justify-between gap-1">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <span id="miniStatusDot" class="w-2 h-2 rounded-full bg-success shrink-0" title="Online"></span>
+          <button id="miniPeriodBtn" type="button" class="bg-white/20 text-white font-label text-label-sm px-1.5 py-0.5 rounded-full truncate" title="Klik untuk ganti periode">Hari Ini</button>
         </div>
-        <button id="maximizeBtn" type="button" class="mini-max-btn" title="Maksimalkan ke tampilan semula" aria-label="Maksimalkan">
-          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" x2="14" y1="3" y2="10"></line><line x1="3" x2="10" y1="21" y2="14"></line></svg>
+        <button id="maximizeBtn" type="button" class="w-6 h-6 rounded-full bg-white/20 text-white inline-flex items-center justify-center shrink-0" title="Maksimalkan ke tampilan semula" aria-label="Maksimalkan">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">open_in_full</span>
         </button>
       </div>
-      <div class="mini-grid">
-        <div class="mini-tile">
-          <div class="mini-tile-lbl">Order</div>
-          <div id="miniOrderCount" class="mini-tile-num">0</div>
+      <div class="grid grid-cols-2 gap-1.5">
+        <div class="rounded-xl bg-white/15 p-1.5 text-center">
+          <div class="font-label text-label-sm opacity-90">Order</div>
+          <div id="miniOrderCount" class="font-headline text-headline-md tabular-nums">0</div>
         </div>
-        <div class="mini-tile">
-          <div class="mini-tile-lbl">Pesan</div>
-          <div id="miniPesanCount" class="mini-tile-num">0</div>
+        <div class="rounded-xl bg-white/15 p-1.5 text-center">
+          <div class="font-label text-label-sm opacity-90">Pesan</div>
+          <div id="miniPesanCount" class="font-headline text-headline-md tabular-nums">0</div>
         </div>
       </div>
-      <div class="mini-meta">
+      <div class="flex items-center justify-between font-mono text-mono-sm opacity-90 tabular-nums px-0.5">
         <span>Semua Toko</span>
         <span id="miniClockText">--:--</span>
       </div>
-      <button id="miniActivateBtn" type="button" class="mini-rt-btn">Aktifkan Real-Time</button>
+      <button id="miniActivateBtn" type="button" class="w-full rounded-full py-1.5 px-2 font-label text-label-sm bg-white text-light-primary text-center">Aktifkan Real-Time</button>
     </div>
   </div>
 
-  <div id="emailModal" class="modal-overlay" role="dialog" aria-modal="true">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3 id="modalTitle" style="margin:0; font-size:15px;">Detail Lengkap Email WE EDIT</h3>
-        <button id="closeModalBtn" type="button" class="btn">Tutup</button>
+  <!-- EMAIL DETAIL MODAL -->
+  <div id="emailModal" class="modal-overlay fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm p-gutter-md items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="w-full max-w-2xl max-h-[901px] rounded-2xl glass-panel flex flex-col overflow-hidden" data-stitch-vh="max-h-[901px]===max-h-[88vh]">
+      <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex items-center justify-between gap-gutter-md">
+        <h3 id="modalTitle" data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Detail Lengkap Email WE EDIT</h3>
+        <button id="closeModalBtn" type="button" class="rounded-full glass-panel text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-xs font-label text-label-sm">Tutup</button>
       </div>
-      <div id="modalMeta" class="modal-meta"></div>
-      <div id="modalBody" class="modal-body"></div>
-      <div class="modal-footer">
-        <button id="copyEmailBtn" type="button" class="btn btn-gradient">Salin Teks Email</button>
-        <button id="closeModalFooterBtn" type="button" class="btn">Tutup</button>
+      <div id="modalMeta" class="px-gutter-lg py-gutter-sm bg-white/40 dark:bg-white/5 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40"></div>
+      <div id="modalBody" class="p-gutter-lg overflow-y-auto whitespace-pre-wrap break-words font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface flex-1"></div>
+      <div class="px-gutter-lg py-gutter-md border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-end gap-gutter-sm">
+        <button id="copyEmailBtn" type="button" class="rounded-full cta-luminous px-gutter-md py-gutter-sm font-label text-label-lg">Salin Teks Email</button>
+        <button id="closeModalFooterBtn" type="button" class="rounded-full glass-panel text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-sm font-label text-label-lg">Tutup</button>
       </div>
     </div>
   </div>
@@ -1034,6 +653,21 @@
   <script>
     (function () {
       "use strict";
+
+      function safeGet(key, fallback) {
+        try {
+          var v = window.localStorage.getItem(key);
+          return v !== null ? v : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function safeSet(key, val) {
+        try {
+          window.localStorage.setItem(key, val);
+        } catch (e) {}
+      }
 
       var LS_THEME_KEY = "etsy_monitor_theme";
       var LS_URL_KEY = "etsy_monitor_webapp_url";
@@ -1043,11 +677,12 @@
       var DB_STORE = "ringtones";
       var POLL_INTERVAL_MS = 10000;
       var STORE_LIST = ["LICUART", "RIFATH", "MINTVITE", "PAPERFOXPNG"];
-      var STORE_COLORS = { LICUART: "#6d4aff", RIFATH: "#14b8a6", MINTVITE: "#ec4899", PAPERFOXPNG: "#f59e0b" };
-      var EYE_OPEN_SVG = "<svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle></svg>";
-      var EYE_OFF_SVG = "<svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9.88 9.88a3 3 0 1 0 4.24 4.24\"></path><path d=\"M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68\"></path><path d=\"M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61\"></path><line x1=\"2\" x2=\"22\" y1=\"2\" y2=\"22\"></line></svg>";
-      var SUN_SVG = "<svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"4\"></circle><path d=\"M12 2v2\"></path><path d=\"M12 20v2\"></path><path d=\"m4.93 4.93 1.41 1.41\"></path><path d=\"m17.66 17.66 1.41 1.41\"></path><path d=\"M2 12h2\"></path><path d=\"M20 12h2\"></path><path d=\"m6.34 17.66-1.41 1.41\"></path><path d=\"m19.07 4.93-1.41 1.41\"></path></svg>";
-      var MOON_SVG = "<svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"></path></svg>";
+      var STORE_COLORS = { LICUART: "#2563EB", RIFATH: "#06B6D4", MINTVITE: "#EC4899", PAPERFOXPNG: "#F59E0B" };
+
+      var EYE_OPEN_ICON = '<span class="material-symbols-outlined text-body-md" aria-hidden="true">visibility</span>';
+      var EYE_OFF_ICON = '<span class="material-symbols-outlined text-body-md" aria-hidden="true">visibility_off</span>';
+      var SUN_ICON = '<span class="material-symbols-outlined text-title-md" aria-hidden="true">light_mode</span>';
+      var MOON_ICON = '<span class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>';
 
       function toLocalDateInput(d) {
         var y = d.getFullYear();
@@ -1059,7 +694,6 @@
       }
 
       var todayStr = toLocalDateInput(new Date());
-
       var MINI_PERIOD_ORDER = ["today", "yesterday", "7d", "30d", "all"];
       var MINI_PERIOD_LABELS = { today: "Hari Ini", yesterday: "Kemarin", "7d": "7 Hari", "30d": "30 Hari", all: "Semua" };
 
@@ -1071,8 +705,8 @@
         customStart: todayStr,
         customEnd: todayStr,
         storeFilter: "SEMUA",
-        showRevenue: localStorage.getItem(LS_SHOW_REV_KEY) !== "false",
-        usdRate: Number(localStorage.getItem(LS_USD_RATE_KEY)) || 16000,
+        showRevenue: safeGet(LS_SHOW_REV_KEY, "true") !== "false",
+        usdRate: Number(safeGet(LS_USD_RATE_KEY, "16000")) || 16000,
         isMonitoring: false,
         timerId: null,
         knownIds: {},
@@ -1083,6 +717,7 @@
 
       var elBrandHome = document.getElementById("brandHomeBtn");
       var elOnlineBadge = document.getElementById("onlineStatusBadge");
+      var elOnlineDot = document.getElementById("onlineStatusDot");
       var elOnlineLabel = document.getElementById("onlineStatusLabel");
       var elLiveClockTime = document.getElementById("liveClockTime");
       var elLiveClockDate = document.getElementById("liveClockDate");
@@ -1101,6 +736,7 @@
       var elSaveUrlBtn = document.getElementById("saveUrlBtn");
       var elManualRefreshBtn = document.getElementById("manualRefreshBtn");
       var elActivateBtn = document.getElementById("activateBtn");
+      var elActivateBtnLabel = document.getElementById("activateBtnLabel");
       var elStatusText = document.getElementById("statusText");
       var elLastSyncText = document.getElementById("lastSyncText");
       var elErrorBanner = document.getElementById("errorBanner");
@@ -1159,6 +795,34 @@
       var elCloseModalFooterBtn = document.getElementById("closeModalFooterBtn");
       var elCopyEmailBtn = document.getElementById("copyEmailBtn");
 
+      function styleActiveNavButtons() {
+        var navBtns = document.querySelectorAll(".nav-btn");
+        for (var i = 0; i < navBtns.length; i++) {
+          var isAct = navBtns[i].classList.contains("active");
+          if (isAct) {
+            navBtns[i].classList.add("cta-luminous");
+            navBtns[i].classList.remove("text-light-on-surface-variant", "dark:text-dark-on-surface-variant");
+          } else {
+            navBtns[i].classList.remove("cta-luminous");
+            navBtns[i].classList.add("text-light-on-surface-variant", "dark:text-dark-on-surface-variant");
+          }
+        }
+      }
+
+      function styleFilterButtons(selector) {
+        var btns = document.querySelectorAll(selector);
+        for (var i = 0; i < btns.length; i++) {
+          var isAct = btns[i].classList.contains("active");
+          if (isAct) {
+            btns[i].classList.add("cta-luminous", "border-transparent");
+            btns[i].classList.remove("text-light-on-surface-variant", "dark:text-dark-on-surface-variant", "border-light-outline-variant", "dark:border-dark-outline-variant");
+          } else {
+            btns[i].classList.remove("cta-luminous", "border-transparent");
+            btns[i].classList.add("text-light-on-surface-variant", "dark:text-dark-on-surface-variant", "border-light-outline-variant", "dark:border-dark-outline-variant");
+          }
+        }
+      }
+
       function switchView(viewName) {
         var navBtns = document.querySelectorAll(".nav-btn");
         for (var i = 0; i < navBtns.length; i++) {
@@ -1168,6 +832,7 @@
             navBtns[i].classList.remove("active");
           }
         }
+        styleActiveNavButtons();
         var sections = document.querySelectorAll(".view-section");
         for (var j = 0; j < sections.length; j++) {
           if (sections[j].id === "view-" + viewName) {
@@ -1207,14 +872,22 @@
       function updateOnlineStatus() {
         var online = typeof navigator !== "undefined" ? navigator.onLine : true;
         if (online) {
-          elOnlineBadge.classList.remove("offline");
+          elOnlineBadge.classList.remove("bg-light-error-container", "text-light-on-error-container", "dark:bg-dark-error-container", "dark:text-dark-on-error-container");
+          elOnlineBadge.classList.add("bg-light-primary-container/80", "text-light-on-primary-container", "dark:bg-dark-primary-container/80", "dark:text-dark-on-primary-container");
+          elOnlineDot.classList.remove("bg-danger");
+          elOnlineDot.classList.add("bg-success");
           elOnlineLabel.textContent = "Online";
-          elMiniStatusDot.classList.remove("offline");
+          elMiniStatusDot.classList.remove("bg-danger");
+          elMiniStatusDot.classList.add("bg-success");
           elMiniStatusDot.title = "Online";
         } else {
-          elOnlineBadge.classList.add("offline");
+          elOnlineBadge.classList.remove("bg-light-primary-container/80", "text-light-on-primary-container", "dark:bg-dark-primary-container/80", "dark:text-dark-on-primary-container");
+          elOnlineBadge.classList.add("bg-light-error-container", "text-light-on-error-container", "dark:bg-dark-error-container", "dark:text-dark-on-error-container");
+          elOnlineDot.classList.remove("bg-success");
+          elOnlineDot.classList.add("bg-danger");
           elOnlineLabel.textContent = "Offline";
-          elMiniStatusDot.classList.add("offline");
+          elMiniStatusDot.classList.remove("bg-success");
+          elMiniStatusDot.classList.add("bg-danger");
           elMiniStatusDot.title = "Offline";
         }
       }
@@ -1224,28 +897,30 @@
 
       function applyTheme(theme) {
         if (theme === "dark") {
+          document.documentElement.classList.add("dark");
           document.documentElement.setAttribute("data-theme", "dark");
-          elThemeToggle.innerHTML = SUN_SVG;
+          elThemeToggle.innerHTML = SUN_ICON;
           elThemeToggle.title = "Mode Terang";
         } else {
+          document.documentElement.classList.remove("dark");
           document.documentElement.removeAttribute("data-theme");
-          elThemeToggle.innerHTML = MOON_SVG;
+          elThemeToggle.innerHTML = MOON_ICON;
           elThemeToggle.title = "Mode Gelap";
         }
-        localStorage.setItem(LS_THEME_KEY, theme);
+        safeSet(LS_THEME_KEY, theme);
       }
 
       elThemeToggle.addEventListener("click", function () {
-        var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        var isDark = document.documentElement.classList.contains("dark");
         applyTheme(isDark ? "light" : "dark");
       });
 
       function showError(msg) {
         if (!msg) {
-          elErrorBanner.style.display = "none";
+          elErrorBanner.classList.add("hidden");
           elErrorBanner.textContent = "";
         } else {
-          elErrorBanner.style.display = "block";
+          elErrorBanner.classList.remove("hidden");
           elErrorBanner.textContent = msg;
         }
       }
@@ -1271,15 +946,19 @@
       }
 
       function openAudioDb(cb) {
-        var req = indexedDB.open(DB_NAME, 1);
-        req.onupgradeneeded = function (evt) {
-          var db = evt.target.result;
-          if (!db.objectStoreNames.contains(DB_STORE)) {
-            db.createObjectStore(DB_STORE, { keyPath: "key" });
-          }
-        };
-        req.onsuccess = function () { cb(null, req.result); };
-        req.onerror = function () { cb(req.error, null); };
+        try {
+          var req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = function (evt) {
+            var db = evt.target.result;
+            if (!db.objectStoreNames.contains(DB_STORE)) {
+              db.createObjectStore(DB_STORE, { keyPath: "key" });
+            }
+          };
+          req.onsuccess = function () { cb(null, req.result); };
+          req.onerror = function () { cb(req.error, null); };
+        } catch (e) {
+          cb(e, null);
+        }
       }
 
       function saveCustomAudio(key, file, cb) {
@@ -1422,9 +1101,7 @@
         if (!m) return false;
         var now = new Date();
         var startToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-        if (state.timeFilter === "today") {
-          return m >= startToday;
-        }
+        if (state.timeFilter === "today") return m >= startToday;
         if (state.timeFilter === "yesterday") {
           var startYesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1).getTime();
           return m >= startYesterday && m < startToday;
@@ -1475,10 +1152,10 @@
         elMiniPesanCount.textContent = String(mPesan);
         elMiniPeriodBtn.textContent = MINI_PERIOD_LABELS[state.miniTimeFilter] || "Hari Ini";
         if (state.isMonitoring) {
-          elMiniActivateBtn.classList.add("active");
-          elMiniActivateBtn.textContent = "Aktif \u00b7 Stop";
+          elMiniActivateBtn.className = "w-full rounded-full py-1.5 px-2 font-label text-label-sm bg-danger text-on-danger text-center";
+          elMiniActivateBtn.textContent = "Aktif · Stop";
         } else {
-          elMiniActivateBtn.classList.remove("active");
+          elMiniActivateBtn.className = "w-full rounded-full py-1.5 px-2 font-label text-label-sm bg-white text-light-primary text-center";
           elMiniActivateBtn.textContent = "Aktifkan Real-Time";
         }
       }
@@ -1568,9 +1245,7 @@
         var reAnyUsd1 = /(?:us\$|\busd|\$)\s*([0-9][0-9.,]*)/i;
         var reAnyUsd2 = /\b([0-9][0-9.,]*)\s*usd\b/i;
 
-        if (typeof item.nominal === "number" && isFinite(item.nominal) && item.nominal > 0) {
-          return Math.round(item.nominal);
-        }
+        if (typeof item.nominal === "number" && isFinite(item.nominal) && item.nominal > 0) return Math.round(item.nominal);
         if (typeof item.nominal === "string" && item.nominal.trim().length > 0) {
           var nomStr = item.nominal.trim();
           var nIdr = matchCurrencyValue(nomStr, reAnyIdr1) || matchCurrencyValue(nomStr, reAnyIdr2);
@@ -1655,9 +1330,9 @@
         elHeroSummary.textContent = "Ringkasan 4 Toko Etsy - " + storeLabel + " / " + timeLabel;
         elHeroTotal.textContent = String(totalAll);
         elHeroRevenueLabel.textContent = "Total Order - " + timeShort;
-        elHeroRevenueVal.textContent = state.showRevenue ? formatRupiah(totalOrderRp) : "Rp \u2022\u2022\u2022\u2022\u2022\u2022\u2022";
+        elHeroRevenueVal.textContent = state.showRevenue ? formatRupiah(totalOrderRp) : "Rp •••••••";
         elHeroRevenueSub.textContent = totalOrder + " order (" + timeShort + ")";
-        elToggleRevenueBtn.innerHTML = state.showRevenue ? EYE_OPEN_SVG : EYE_OFF_SVG;
+        elToggleRevenueBtn.innerHTML = state.showRevenue ? EYE_OPEN_ICON : EYE_OFF_ICON;
         elToggleRevenueBtn.title = state.showRevenue ? "Sembunyikan nominal Rp" : "Lihat nominal Rp";
         elStatOrder.textContent = String(totalOrder);
         elStatPesan.textContent = String(totalPesan);
@@ -1694,18 +1369,18 @@
           var sPct = totalAll > 0 ? Math.round((st.total / totalAll) * 100) : 0;
           var sc = 2 * Math.PI * 30;
           var sDash = (sPct / 100) * sc;
-          var box = document.createElement("div");
-          box.className = "store-ring-card";
+          var box = document.createElement("article");
+          box.className = "rounded-2xl glass-panel p-gutter-md text-center hover:-translate-y-0.5 transition-transform";
           box.innerHTML =
-            "<div style=\"position:relative;width:82px;height:82px;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;\">" +
-            "<svg viewBox=\"0 0 76 76\" width=\"82\" height=\"82\" style=\"transform:rotate(-90deg);\">" +
-            "<circle cx=\"38\" cy=\"38\" r=\"30\" fill=\"none\" stroke=\"var(--border)\" stroke-width=\"7\"></circle>" +
-            "<circle cx=\"38\" cy=\"38\" r=\"30\" fill=\"none\" stroke=\"" + STORE_COLORS[sName] + "\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-dasharray=\"" + sDash + " " + sc + "\"></circle>" +
-            "</svg>" +
-            "<span style=\"position:absolute;font-size:14px;font-weight:700;\">" + sPct + "%</span>" +
-            "</div>" +
-            "<div style=\"font-size:13px;font-weight:700;\">" + sName + "</div>" +
-            "<div style=\"font-size:11px;color:var(--text-muted);margin-top:4px;\">" + st.order + " Order / " + st.pesan + " Pesan</div>";
+            '<div class="relative w-20 h-20 mx-auto mb-gutter-sm flex items-center justify-center">' +
+            '<svg viewBox="0 0 76 76" width="80" height="80" style="transform:rotate(-90deg);">' +
+            '<circle cx="38" cy="38" r="30" fill="none" stroke="rgba(148, 163, 184, 0.25)" stroke-width="7"></circle>' +
+            '<circle cx="38" cy="38" r="30" fill="none" stroke="' + STORE_COLORS[sName] + '" stroke-width="7" stroke-linecap="round" stroke-dasharray="' + sDash + " " + sc + '"></circle>' +
+            '</svg>' +
+            '<span class="absolute font-headline text-label-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">' + sPct + "%</span>" +
+            '</div>' +
+            '<div class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">' + sName + '</div>' +
+            '<div class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-xs tabular-nums">' + st.order + " Order / " + st.pesan + " Pesan</div>";
           elStoreRingsGrid.appendChild(box);
         }
 
@@ -1714,7 +1389,7 @@
 
         if (filtered.length === 0) {
           var emp = document.createElement("div");
-          emp.className = "empty-box";
+          emp.className = "py-gutter-xl text-center font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant";
           emp.textContent = state.reports.length === 0 ? "Belum ada data. Buka menu Setup untuk memasukkan URL Web App Google Sheets Anda." : "Tidak ada laporan yang cocok dengan filter di menu Setup.";
           elReportList.appendChild(emp);
           return;
@@ -1726,50 +1401,55 @@
             var isOrder = jenisUp === "ORDER";
             var hasFull = isOrder && rep.isi_lengkap && String(rep.isi_lengkap).trim().length > 0;
             var orderRp = isOrder ? extractOrderRp(rep) : 0;
-            var rpBadge = orderRp > 0 ? (" &middot; <span class=\"meta-rp\">" + (state.showRevenue ? formatRupiah(orderRp) : "Rp \u2022\u2022\u2022\u2022") + "</span>") : "";
 
             var row = document.createElement("article");
-            row.className = "report-row";
+            row.className = "py-gutter-md flex flex-col sm:flex-row sm:items-start justify-between gap-gutter-md hover:bg-white/35 dark:hover:bg-white/5 px-gutter-sm -mx-gutter-sm rounded-xl transition-colors";
 
             var main = document.createElement("div");
-            main.className = "report-main";
+            main.className = "flex-1 min-w-0 space-y-gutter-xs";
 
             var meta = document.createElement("div");
-            meta.className = "report-meta";
-            meta.innerHTML = "<span>" + (rep.toko || "-") + "</span> &middot; <span class=\"" + (isOrder ? "meta-order" : "meta-pesan") + "\">" + (jenisUp || "-") + "</span>" + rpBadge + (hasFull ? " &middot; <span class=\"meta-weedit\">WE EDIT</span>" : "");
+            meta.className = "flex flex-wrap items-center gap-gutter-xs font-label text-label-sm";
+            var rpHtml = orderRp > 0 ? ('<span class="px-2 py-0.5 rounded-full glass-panel text-success font-mono text-mono-sm tabular-nums">' + (state.showRevenue ? formatRupiah(orderRp) : "Rp ••••") + "</span>") : "";
+            var weEditHtml = hasFull ? '<span class="px-2 py-0.5 rounded-full bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-on-tertiary-container dark:text-dark-on-tertiary-container">WE EDIT</span>' : "";
+            var typeBadgeClass = isOrder ? "bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container" : "bg-light-error-container text-light-on-error-container dark:bg-dark-error-container dark:text-dark-on-error-container";
+            meta.innerHTML =
+              '<span class="font-headline text-light-on-surface dark:text-dark-on-surface">' + (rep.toko || "-") + "</span>" +
+              '<span class="px-2 py-0.5 rounded-full ' + typeBadgeClass + '">' + (jenisUp || "-") + "</span>" +
+              rpHtml + weEditHtml;
             main.appendChild(meta);
 
             var subj = document.createElement("h3");
-            subj.className = "report-subject";
+            subj.className = "font-headline text-title-md text-light-on-surface dark:text-dark-on-surface break-words";
             subj.textContent = rep.subject || "(Tanpa Subject)";
             main.appendChild(subj);
 
             var summ = document.createElement(hasFull ? "div" : "p");
             if (hasFull) {
-              summ.className = "report-weedit-box";
+              summ.className = "rounded-xl glass-tile-amber px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface dark:text-dark-on-surface whitespace-pre-line break-words";
               summ.textContent = String(rep.isi_lengkap || rep.ringkasan || "-").trim();
             } else {
-              summ.className = isOrder ? "report-order-title" : "report-summary";
+              summ.className = isOrder ? "font-body text-body-md text-light-on-surface dark:text-dark-on-surface break-words" : "font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant break-words";
               summ.textContent = rep.ringkasan || "-";
             }
             main.appendChild(summ);
 
             var idEl = document.createElement("div");
-            idEl.className = "report-id";
+            idEl.className = "font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant";
             idEl.textContent = "ID: " + (rep.id_unik || "-");
             main.appendChild(idEl);
 
             var right = document.createElement("div");
-            right.className = "report-right";
+            right.className = "flex sm:flex-col items-center sm:items-end justify-between gap-gutter-sm shrink-0";
             var tm = document.createElement("span");
-            tm.className = "report-time";
+            tm.className = "font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums";
             tm.textContent = formatWaktu(rep.timestamp);
             right.appendChild(tm);
 
             if (hasFull) {
               var btn = document.createElement("button");
               btn.type = "button";
-              btn.className = "btn btn-coral";
+              btn.className = "rounded-full bg-warning text-on-warning px-gutter-md py-gutter-xs font-label text-label-sm hover:opacity-95 transition-opacity";
               btn.textContent = "Lihat Semua Isi Email";
               btn.addEventListener("click", function () { openEmailModal(rep); });
               right.appendChild(btn);
@@ -1792,7 +1472,7 @@
           showError("Link yang ditempel adalah URL Google Sheets (docs.google.com), bukan URL Web App. Ambil URL dari Apps Script -> Terapkan (Deploy) yang berawalan https://script.google.com/macros/s/... dan berakhiran /exec.");
           return;
         }
-        localStorage.setItem(LS_URL_KEY, url);
+        safeSet(LS_URL_KEY, url);
         showError("");
         var sep = url.indexOf("?") === -1 ? "?" : "&";
         fetch(url + sep + "_t=" + Date.now(), { method: "GET", redirect: "follow" })
@@ -1846,8 +1526,8 @@
         }
         unlockAudio();
         state.isMonitoring = true;
-        elActivateBtn.textContent = "HENTIKAN MONITOR (AKTIF - TIAP 10 DETIK)";
-        elActivateBtn.classList.add("active");
+        elActivateBtnLabel.textContent = "HENTIKAN MONITOR (AKTIF - TIAP 10 DETIK)";
+        elActivateBtn.classList.add("is-active");
         renderMiniCard();
         fetchReports(true);
         if (state.timerId) clearInterval(state.timerId);
@@ -1857,8 +1537,8 @@
       function stopMonitoring() {
         state.isMonitoring = false;
         if (state.timerId) { clearInterval(state.timerId); state.timerId = null; }
-        elActivateBtn.textContent = "AKTIFKAN MONITOR REAL-TIME & SUARA";
-        elActivateBtn.classList.remove("active");
+        elActivateBtnLabel.textContent = "AKTIFKAN MONITOR REAL-TIME & SUARA";
+        elActivateBtn.classList.remove("is-active");
         renderMiniCard();
       }
 
@@ -1870,13 +1550,8 @@
         if (state.isMonitoring) stopMonitoring(); else startMonitoring();
       });
 
-      elMinimizeBtn.addEventListener("click", function () {
-        setMinimizedMode(true);
-      });
-
-      elMaximizeBtn.addEventListener("click", function () {
-        setMinimizedMode(false);
-      });
+      elMinimizeBtn.addEventListener("click", function () { setMinimizedMode(true); });
+      elMaximizeBtn.addEventListener("click", function () { setMinimizedMode(false); });
 
       elMiniPeriodBtn.addEventListener("click", function () {
         var idx = MINI_PERIOD_ORDER.indexOf(state.miniTimeFilter);
@@ -1886,7 +1561,7 @@
       });
 
       elSaveUrlBtn.addEventListener("click", function () {
-        localStorage.setItem(LS_URL_KEY, elUrlInput.value.trim());
+        safeSet(LS_URL_KEY, elUrlInput.value.trim());
         showError("");
         elStatusText.textContent = "URL Web App tersimpan di browser.";
       });
@@ -1916,6 +1591,7 @@
             allTimeBtns[i].classList.remove("active");
           }
         }
+        styleFilterButtons("button[data-time]");
         syncCustomDateVisibility();
         renderAll();
       }
@@ -1954,12 +1630,13 @@
         var btns = elStoreFilterGroup.querySelectorAll("button[data-store]");
         for (var i = 0; i < btns.length; i++) btns[i].classList.remove("active");
         btn.classList.add("active");
+        styleFilterButtons("button[data-store]");
         renderAll();
       });
 
       elToggleRevenueBtn.addEventListener("click", function () {
         state.showRevenue = !state.showRevenue;
-        localStorage.setItem(LS_SHOW_REV_KEY, state.showRevenue ? "true" : "false");
+        safeSet(LS_SHOW_REV_KEY, state.showRevenue ? "true" : "false");
         renderAll();
       });
 
@@ -1967,20 +1644,23 @@
         var val = Number(elUsdRateInput.value);
         state.usdRate = isFinite(val) && val > 0 ? Math.round(val) : 16000;
         elUsdRateInput.value = String(state.usdRate);
-        localStorage.setItem(LS_USD_RATE_KEY, String(state.usdRate));
+        safeSet(LS_USD_RATE_KEY, String(state.usdRate));
         renderAll();
       });
 
-      applyTheme(localStorage.getItem(LS_THEME_KEY) || "light");
+      applyTheme(safeGet(LS_THEME_KEY, "light"));
+      styleActiveNavButtons();
+      styleFilterButtons("button[data-store]");
       updateOnlineStatus();
       updateLiveClock();
       setInterval(updateLiveClock, 1000);
-      elUrlInput.value = localStorage.getItem(LS_URL_KEY) || "";
+      elUrlInput.value = safeGet(LS_URL_KEY, "");
       elUsdRateInput.value = String(state.usdRate);
       syncCustomDates(state.customStart, state.customEnd);
       applyTimeFilterValue("today");
       refreshAudioLabels();
     })();
   </script>
-</body>
-</html>
+
+
+</body></html>
