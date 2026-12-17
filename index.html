@@ -2,6 +2,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pusat Monitor 4 Toko Etsy Real-Time — Glass Reference</title>
+  <meta name="theme-color" content="#1D4ED8">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Etsy Monitor">
+  <link id="pwaAppIcon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 512 512&#39;%3E%3Cdefs%3E%3ClinearGradient id=&#39;g&#39; x1=&#39;0&#39; y1=&#39;0&#39; x2=&#39;1&#39; y2=&#39;1&#39;%3E%3Cstop offset=&#39;0%25&#39; stop-color=&#39;%231D4ED8&#39;/%3E%3Cstop offset=&#39;100%25&#39; stop-color=&#39;%230369A1&#39;/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=&#39;512&#39; height=&#39;512&#39; rx=&#39;112&#39; fill=&#39;url(%23g)&#39;/%3E%3Cpath d=&#39;M160 176h192v36H204v62h124v36H204v66h148v36H160V176z&#39; fill=&#39;%23ffffff&#39;/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 512 512&#39;%3E%3Cdefs%3E%3ClinearGradient id=&#39;g&#39; x1=&#39;0&#39; y1=&#39;0&#39; x2=&#39;1&#39; y2=&#39;1&#39;%3E%3Cstop offset=&#39;0%25&#39; stop-color=&#39;%231D4ED8&#39;/%3E%3Cstop offset=&#39;100%25&#39; stop-color=&#39;%230369A1&#39;/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=&#39;512&#39; height=&#39;512&#39; rx=&#39;112&#39; fill=&#39;url(%23g)&#39;/%3E%3Cpath d=&#39;M160 176h192v36H204v62h124v36H204v66h148v36H160V176z&#39; fill=&#39;%23ffffff&#39;/%3E%3C/svg%3E">
+  <link id="pwaManifestLink" rel="manifest" href>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">
     tailwind.config = {
@@ -238,10 +246,15 @@
           <span id="onlineStatusLabel" data-design-text-token="label-sm">Online</span>
         </div>
 
-        <div class="hidden sm:flex flex-col items-end leading-tight tabular-nums">
+        <button id="wetonHeaderBtn" type="button" class="hidden sm:flex flex-col items-end leading-tight tabular-nums rounded-xl px-2 py-1 hover:bg-white/45 dark:hover:bg-white/10 transition-colors text-right" title="Klik untuk buka Menu Weton Jawa" aria-label="Menu Weton Jawa">
           <span id="liveClockTime" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface">--:--:--</span>
           <span id="liveClockDate" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">-</span>
-        </div>
+        </button>
+
+        <button id="installAppBtn" type="button" class="inline-flex items-center justify-center gap-1.5 h-9 px-2.5 lg:px-gutter-sm rounded-full glass-panel text-light-on-surface dark:text-dark-on-surface hover:scale-105 transition-transform" title="Install Aplikasi di PC &amp; HP" aria-label="Install Aplikasi">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">install_desktop</span>
+          <span data-design-text-token="label-sm" class="hidden lg:inline font-label text-label-sm whitespace-nowrap">Install App</span>
+        </button>
 
         <button id="minimizeBtn" type="button" class="inline-flex items-center justify-center w-9 h-9 rounded-full glass-panel text-light-on-surface dark:text-dark-on-surface hover:scale-105 transition-transform" title="Tampilan Mini 4x5 cm" aria-label="Tampilan Mini 4x5 cm">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">picture_in_picture_alt</span>
@@ -277,6 +290,10 @@
                 <button type="button" class="hero-period-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm transition-all" data-time="all">Semua</button>
                 <button type="button" class="hero-period-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm transition-all" data-time="custom">Custom</button>
               </div>
+              <button id="heroWetonBtn" type="button" class="sm:hidden inline-flex items-center gap-1.5 rounded-full glass-panel px-gutter-sm py-gutter-xs font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" title="Buka Menu Weton Jawa">
+                <span class="material-symbols-outlined text-body-md text-light-primary dark:text-dark-primary" aria-hidden="true">calendar_month</span>
+                <span id="heroWetonLabel" data-design-text-token="label-sm">Kamis Pon</span>
+              </button>
             </div>
 
             <!-- Custom Date Row -->
@@ -583,6 +600,29 @@
           </div>
         </div>
       </article>
+
+      <!-- Install App (PC & Mobile) Card -->
+      <article id="setupInstallCard" class="rounded-2xl glass-panel p-gutter-lg space-y-gutter-md">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="space-y-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">install_desktop</span>
+              <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Install Aplikasi (PC &amp; HP)</h2>
+            </div>
+            <p id="installStatusText" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Pasang Pusat Monitor Etsy sebagai aplikasi mandiri di desktop (Windows/Mac) maupun HP (Android/iPhone) untuk akses cepat tanpa bar browser.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+            <button id="setupInstallBtn" type="button" class="inline-flex items-center gap-gutter-xs rounded-full cta-luminous px-gutter-md py-gutter-sm font-label text-label-lg hover:opacity-95 transition-opacity">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+              <span>Install Sekarang</span>
+            </button>
+            <button id="openInstallGuideBtn" type="button" class="inline-flex items-center gap-gutter-xs rounded-full glass-panel text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-sm font-label text-label-lg hover:scale-[1.02] transition-transform">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">help</span>
+              <span>Panduan PC &amp; HP</span>
+            </button>
+          </div>
+        </div>
+      </article>
     </section>
   </main>
 
@@ -646,6 +686,122 @@
       <div class="px-gutter-lg py-gutter-md border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-end gap-gutter-sm">
         <button id="copyEmailBtn" type="button" class="rounded-full cta-luminous px-gutter-md py-gutter-sm font-label text-label-lg">Salin Teks Email</button>
         <button id="closeModalFooterBtn" type="button" class="rounded-full glass-panel text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-sm font-label text-label-lg">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INSTALL APP MODAL (PC & HP) -->
+  <div id="installModal" class="modal-overlay fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm p-gutter-md items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+    <div class="w-full max-w-2xl max-h-[901px] rounded-2xl glass-panel flex flex-col overflow-hidden" data-stitch-vh="max-h-[901px]===max-h-[88vh]">
+      <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">install_desktop</span>
+          <h3 id="installModalTitle" data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Install Aplikasi di PC &amp; HP</h3>
+        </div>
+        <button id="closeInstallModalBtn" type="button" class="rounded-full glass-panel text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-xs font-label text-label-sm">Tutup</button>
+      </div>
+
+      <div class="p-gutter-lg overflow-y-auto space-y-gutter-md flex-1">
+        <div id="installModalBanner" class="rounded-2xl glass-tile-cyan p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+          <p id="installModalStatus" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Jika tombol install otomatis belum muncul di browser Anda, ikuti langkah singkat sesuai perangkat di bawah ini.</p>
+          <button id="modalDirectInstallBtn" type="button" class="hidden shrink-0 inline-flex items-center gap-gutter-xs rounded-full cta-luminous px-gutter-md py-gutter-xs font-label text-label-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">download</span>
+            <span>Install Sekarang</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+          <div class="rounded-2xl glass-panel p-gutter-md space-y-gutter-xs">
+            <div class="flex items-center gap-gutter-xs text-light-primary dark:text-dark-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">computer</span>
+              <h4 data-design-text-token="label-lg" class="font-headline text-label-lg text-light-on-surface dark:text-dark-on-surface">PC (Chrome / Edge)</h4>
+            </div>
+            <ol class="list-decimal list-inside space-y-1 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <li>Buka halaman ini lewat Chrome atau Microsoft Edge (HTTPS / localhost).</li>
+              <li>Klik ikon <strong>Install</strong> di sisi kanan bilah alamat, atau buka menu titik tiga → <strong>Save and share</strong> → <strong>Install page as app</strong>.</li>
+              <li>Klik <strong>Install</strong> untuk membuat shortcut desktop &amp; jendela aplikasi mandiri.</li>
+            </ol>
+          </div>
+
+          <div class="rounded-2xl glass-panel p-gutter-md space-y-gutter-xs">
+            <div class="flex items-center gap-gutter-xs text-success">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">android</span>
+              <h4 data-design-text-token="label-lg" class="font-headline text-label-lg text-light-on-surface dark:text-dark-on-surface">HP Android (Chrome)</h4>
+            </div>
+            <ol class="list-decimal list-inside space-y-1 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <li>Buka di Google Chrome Android.</li>
+              <li>Ketuk ikon menu <strong>⋮</strong> di pojok kanan atas browser.</li>
+              <li>Pilih <strong>Tambahkan ke layar utama</strong> / <strong>Install app</strong>, lalu konfirmasi <strong>Install</strong>.</li>
+            </ol>
+          </div>
+
+          <div class="rounded-2xl glass-panel p-gutter-md space-y-gutter-xs">
+            <div class="flex items-center gap-gutter-xs text-warning">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">phone_iphone</span>
+              <h4 data-design-text-token="label-lg" class="font-headline text-label-lg text-light-on-surface dark:text-dark-on-surface">iPhone / iPad (Safari)</h4>
+            </div>
+            <ol class="list-decimal list-inside space-y-1 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <li>Buka halaman ini di browser <strong>Safari</strong>.</li>
+              <li>Ketuk tombol <strong>Bagikan (Share)</strong> di bagian bawah/atas layar.</li>
+              <li>Pilih <strong>Tambah ke Layar Utama</strong> (<em>Add to Home Screen</em>), lalu ketuk <strong>Tambah</strong>.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-gutter-lg py-gutter-md border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-end gap-gutter-sm">
+        <button id="closeInstallModalFooterBtn" type="button" class="rounded-full cta-luminous px-gutter-md py-gutter-sm font-label text-label-lg">Mengerti</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WETON JAWA MODAL -->
+  <div id="wetonModal" class="modal-overlay fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm p-gutter-md items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="wetonModalTitle">
+    <div class="w-full max-w-xl max-h-[901px] rounded-2xl glass-panel flex flex-col overflow-hidden" data-stitch-vh="max-h-[901px]===max-h-[88vh]">
+      <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">calendar_month</span>
+          <h3 id="wetonModalTitle" data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Menu Weton Jawa</h3>
+        </div>
+        <button id="closeWetonModalBtn" type="button" class="rounded-full glass-panel text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-xs font-label text-label-sm">Tutup</button>
+      </div>
+
+      <div class="p-gutter-lg overflow-y-auto space-y-gutter-md flex-1">
+        <div class="rounded-2xl glass-tile-amber p-gutter-md space-y-gutter-sm">
+          <div class="flex flex-wrap items-start justify-between gap-gutter-sm">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Hari &amp; Weton Hari Ini</span>
+              <div id="wetonTodayName" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Kamis Pon</div>
+              <div id="wetonTodayDate" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">17 Desember 2026</div>
+            </div>
+            <div class="rounded-xl glass-panel px-gutter-md py-gutter-xs text-right">
+              <div data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Neptu</div>
+              <div id="wetonTodayNeptu" data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface tabular-nums">15</div>
+            </div>
+          </div>
+
+          <div class="pt-gutter-xs">
+            <div data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mb-gutter-xs">Urutan Pasaran (Pon → Wage → Kliwon → Legi → Pahing)</div>
+            <div id="wetonCycleStrip" class="grid grid-cols-5 gap-gutter-xs"></div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl glass-panel p-gutter-md space-y-gutter-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+            <label for="wetonCheckDateInput" data-design-text-token="label-lg" class="font-headline text-label-lg text-light-on-surface dark:text-dark-on-surface">Cek Weton Tanggal Lain</label>
+            <input id="wetonCheckDateInput" type="date" class="rounded-md bg-white/70 dark:bg-slate-900/50 border border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">
+          </div>
+          <div id="wetonCheckResult" data-design-text-token="body-sm" class="rounded-xl glass-tile-cyan px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">-</div>
+        </div>
+
+        <div class="space-y-gutter-xs">
+          <h4 data-design-text-token="label-lg" class="font-headline text-label-lg text-light-on-surface dark:text-dark-on-surface">7 Hari ke Depan</h4>
+          <div id="wetonUpcomingList" class="divide-y divide-light-outline-variant/40 dark:divide-dark-outline-variant/40 rounded-2xl glass-panel px-gutter-md"></div>
+        </div>
+      </div>
+
+      <div class="px-gutter-lg py-gutter-md border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-end gap-gutter-sm">
+        <button id="closeWetonModalFooterBtn" type="button" class="rounded-full cta-luminous px-gutter-md py-gutter-sm font-label text-label-lg">Tutup</button>
       </div>
     </div>
   </div>
@@ -856,6 +1012,129 @@
       document.getElementById("jumpGrafikBtn").addEventListener("click", function () { switchView("grafik"); });
       elBrandHome.addEventListener("click", function () { switchView("monitor"); });
 
+      var PASARAN_ORDER = ["Pon", "Wage", "Kliwon", "Legi", "Pahing"];
+      var PASARAN_NEPTU = { Pon: 7, Wage: 4, Kliwon: 8, Legi: 5, Pahing: 9 };
+      var HARI_NAMES = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+      var HARI_NEPTU = [5, 4, 3, 7, 8, 6, 9];
+      var WETON_ANCHOR_UTC = Date.UTC(2026, 11, 17); // Acuan: Kamis Pon, 17 Desember 2026
+
+      var elHeroWetonBtn = document.getElementById("heroWetonBtn");
+      var elHeroWetonLabel = document.getElementById("heroWetonLabel");
+      var elWetonHeaderBtn = document.getElementById("wetonHeaderBtn");
+      var elWetonModal = document.getElementById("wetonModal");
+      var elCloseWetonModalBtn = document.getElementById("closeWetonModalBtn");
+      var elCloseWetonModalFooterBtn = document.getElementById("closeWetonModalFooterBtn");
+      var elWetonTodayName = document.getElementById("wetonTodayName");
+      var elWetonTodayDate = document.getElementById("wetonTodayDate");
+      var elWetonTodayNeptu = document.getElementById("wetonTodayNeptu");
+      var elWetonCycleStrip = document.getElementById("wetonCycleStrip");
+      var elWetonCheckDateInput = document.getElementById("wetonCheckDateInput");
+      var elWetonCheckResult = document.getElementById("wetonCheckResult");
+      var elWetonUpcomingList = document.getElementById("wetonUpcomingList");
+
+      function getWetonInfo(dateObj) {
+        var utc = Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+        var diffDays = Math.round((utc - WETON_ANCHOR_UTC) / 86400000);
+        var pasaranIdx = ((diffDays % 5) + 5) % 5;
+        var dayIdx = dateObj.getDay();
+        var hari = HARI_NAMES[dayIdx];
+        var pasaran = PASARAN_ORDER[pasaranIdx];
+        var neptuHari = HARI_NEPTU[dayIdx];
+        var neptuPasaran = PASARAN_NEPTU[pasaran];
+        return {
+          hari: hari,
+          pasaran: pasaran,
+          pasaranIdx: pasaranIdx,
+          weton: hari + " " + pasaran,
+          neptuHari: neptuHari,
+          neptuPasaran: neptuPasaran,
+          neptuTotal: neptuHari + neptuPasaran
+        };
+      }
+
+      function renderWetonCheckResult(dateStr) {
+        if (!elWetonCheckResult || !dateStr) return;
+        var parts = dateStr.split("-");
+        if (parts.length !== 3) return;
+        var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        if (isNaN(d.getTime())) return;
+        var info = getWetonInfo(d);
+        var fullDate = d.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+        elWetonCheckResult.textContent = fullDate + " jatuh pada " + info.weton + " (Neptu " + info.neptuTotal + ": " + info.hari + " " + info.neptuHari + " + " + info.pasaran + " " + info.neptuPasaran + ").";
+      }
+
+      function renderWetonModal() {
+        var now = new Date();
+        var todayInfo = getWetonInfo(now);
+        if (elWetonTodayName) elWetonTodayName.textContent = todayInfo.weton;
+        if (elWetonTodayDate) elWetonTodayDate.textContent = now.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+        if (elWetonTodayNeptu) elWetonTodayNeptu.textContent = String(todayInfo.neptuTotal) + " (" + todayInfo.neptuHari + "+" + todayInfo.neptuPasaran + ")";
+
+        if (elWetonCycleStrip) {
+          elWetonCycleStrip.innerHTML = "";
+          for (var i = 0; i < PASARAN_ORDER.length; i++) {
+            var pName = PASARAN_ORDER[i];
+            var isCurrent = i === todayInfo.pasaranIdx;
+            var chip = document.createElement("div");
+            chip.className = isCurrent
+              ? "rounded-xl cta-luminous px-2 py-2 text-center font-label text-label-sm shadow-sm"
+              : "rounded-xl glass-panel px-2 py-2 text-center font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant";
+            chip.innerHTML = "<div>" + pName + "</div><div class=\"font-mono text-mono-sm opacity-80\">" + PASARAN_NEPTU[pName] + "</div>";
+            elWetonCycleStrip.appendChild(chip);
+          }
+        }
+
+        if (elWetonCheckDateInput) {
+          if (!elWetonCheckDateInput.value) elWetonCheckDateInput.value = toLocalDateInput(now);
+          renderWetonCheckResult(elWetonCheckDateInput.value);
+        }
+
+        if (elWetonUpcomingList) {
+          elWetonUpcomingList.innerHTML = "";
+          for (var dOff = 0; dOff < 7; dOff++) {
+            var dNext = new Date(now.getFullYear(), now.getMonth(), now.getDate() + dOff);
+            var wNext = getWetonInfo(dNext);
+            var row = document.createElement("div");
+            row.className = "py-gutter-sm flex items-center justify-between gap-gutter-sm";
+            var dateLabel = dNext.toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
+            var dayTag = dOff === 0 ? "Hari Ini" : (dOff === 1 ? "Besok" : dateLabel);
+            row.innerHTML =
+              "<div class=\"flex items-center gap-gutter-sm\">" +
+                "<span class=\"font-headline text-label-lg text-light-on-surface dark:text-dark-on-surface\">" + wNext.weton + "</span>" +
+                (dOff === 0 ? "<span class=\"px-2 py-0.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm\">Hari Ini</span>" : "") +
+              "</div>" +
+              "<div class=\"font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums\">" +
+                (dOff === 0 ? dateLabel : dayTag) + " · Neptu " + wNext.neptuTotal +
+              "</div>";
+            elWetonUpcomingList.appendChild(row);
+          }
+        }
+      }
+
+      function openWetonModal() {
+        renderWetonModal();
+        if (elWetonModal) elWetonModal.classList.add("open");
+      }
+
+      function closeWetonModal() {
+        if (elWetonModal) elWetonModal.classList.remove("open");
+      }
+
+      if (elWetonHeaderBtn) elWetonHeaderBtn.addEventListener("click", openWetonModal);
+      if (elHeroWetonBtn) elHeroWetonBtn.addEventListener("click", openWetonModal);
+      if (elCloseWetonModalBtn) elCloseWetonModalBtn.addEventListener("click", closeWetonModal);
+      if (elCloseWetonModalFooterBtn) elCloseWetonModalFooterBtn.addEventListener("click", closeWetonModal);
+      if (elWetonModal) {
+        elWetonModal.addEventListener("click", function (evt) {
+          if (evt.target === elWetonModal) closeWetonModal();
+        });
+      }
+      if (elWetonCheckDateInput) {
+        elWetonCheckDateInput.addEventListener("change", function () {
+          renderWetonCheckResult(elWetonCheckDateInput.value);
+        });
+      }
+
       function updateLiveClock() {
         var now = new Date();
         var hh = String(now.getHours());
@@ -864,8 +1143,11 @@
         if (hh.length < 2) hh = "0" + hh;
         if (mm.length < 2) mm = "0" + mm;
         if (ss.length < 2) ss = "0" + ss;
+        var w = getWetonInfo(now);
+        var dateOnly = now.toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
         elLiveClockTime.textContent = hh + ":" + mm + ":" + ss;
-        elLiveClockDate.textContent = now.toLocaleDateString("id-ID", { weekday: "short", day: "2-digit", month: "short", year: "numeric" });
+        elLiveClockDate.textContent = w.weton + ", " + dateOnly;
+        if (elHeroWetonLabel) elHeroWetonLabel.textContent = w.weton;
         elMiniClockText.textContent = hh + ":" + mm;
       }
 
@@ -1647,6 +1929,119 @@
         safeSet(LS_USD_RATE_KEY, String(state.usdRate));
         renderAll();
       });
+
+      // --- PWA / INSTALL APP (PC & HP) ---
+      var elInstallAppBtn = document.getElementById("installAppBtn");
+      var elSetupInstallBtn = document.getElementById("setupInstallBtn");
+      var elOpenInstallGuideBtn = document.getElementById("openInstallGuideBtn");
+      var elInstallStatusText = document.getElementById("installStatusText");
+      var elInstallModal = document.getElementById("installModal");
+      var elCloseInstallModalBtn = document.getElementById("closeInstallModalBtn");
+      var elCloseInstallModalFooterBtn = document.getElementById("closeInstallModalFooterBtn");
+      var elInstallModalStatus = document.getElementById("installModalStatus");
+      var elModalDirectInstallBtn = document.getElementById("modalDirectInstallBtn");
+      var elPwaManifestLink = document.getElementById("pwaManifestLink");
+      var deferredInstallPrompt = null;
+
+      function initPwaManifest() {
+        try {
+          if (!elPwaManifestLink || typeof Blob === "undefined" || typeof URL === "undefined" || !URL.createObjectURL) return;
+          var iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231D4ED8'/%3E%3Cstop offset='100%25' stop-color='%230369A1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Cpath d='M160 176h192v36H204v62h124v36H204v66h148v36H160V176z' fill='%23ffffff'/%3E%3C/svg%3E";
+          var manifestObj = {
+            name: "Pusat Monitor 4 Toko Etsy Real-Time",
+            short_name: "Etsy Monitor",
+            description: "Monitor order, pesan, dan omzet 4 toko Etsy secara real-time di PC dan HP.",
+            start_url: window.location.href,
+            display: "standalone",
+            background_color: "#EEF4FB",
+            theme_color: "#1D4ED8",
+            icons: [
+              { src: iconSvg, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+            ]
+          };
+          var blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+          elPwaManifestLink.setAttribute("href", URL.createObjectURL(blob));
+        } catch (e) {}
+      }
+
+      function isStandaloneMode() {
+        try {
+          return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function updateInstallUiState(installedNow) {
+        var standalone = installedNow || isStandaloneMode();
+        if (standalone) {
+          if (elInstallStatusText) elInstallStatusText.textContent = "Aplikasi sudah terpasang dan berjalan dalam mode aplikasi mandiri.";
+          if (elInstallModalStatus) elInstallModalStatus.textContent = "Aplikasi sudah terpasang di perangkat ini dan berjalan dalam mode standalone.";
+          if (elModalDirectInstallBtn) elModalDirectInstallBtn.classList.add("hidden");
+          return;
+        }
+        if (deferredInstallPrompt) {
+          if (elInstallStatusText) elInstallStatusText.textContent = "Browser mendukung instalasi langsung. Klik \"Install Sekarang\" untuk memasang di PC atau HP Anda.";
+          if (elInstallModalStatus) elInstallModalStatus.textContent = "Perangkat Anda siap untuk instalasi langsung. Klik tombol Install Sekarang di samping.";
+          if (elModalDirectInstallBtn) elModalDirectInstallBtn.classList.remove("hidden");
+        } else {
+          if (elModalDirectInstallBtn) elModalDirectInstallBtn.classList.add("hidden");
+        }
+      }
+
+      function openInstallModal() {
+        updateInstallUiState(false);
+        if (elInstallModal) elInstallModal.classList.add("open");
+      }
+
+      function closeInstallModal() {
+        if (elInstallModal) elInstallModal.classList.remove("open");
+      }
+
+      function triggerInstallFlow() {
+        if (deferredInstallPrompt) {
+          try {
+            deferredInstallPrompt.prompt();
+            if (deferredInstallPrompt.userChoice && typeof deferredInstallPrompt.userChoice.then === "function") {
+              deferredInstallPrompt.userChoice.then(function (choice) {
+                if (choice && choice.outcome === "accepted") {
+                  deferredInstallPrompt = null;
+                  updateInstallUiState(true);
+                }
+              });
+            }
+            return;
+          } catch (e) {}
+        }
+        openInstallModal();
+      }
+
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        updateInstallUiState(false);
+      });
+
+      window.addEventListener("appinstalled", function () {
+        deferredInstallPrompt = null;
+        updateInstallUiState(true);
+        closeInstallModal();
+      });
+
+      if (elInstallAppBtn) elInstallAppBtn.addEventListener("click", triggerInstallFlow);
+      if (elSetupInstallBtn) elSetupInstallBtn.addEventListener("click", triggerInstallFlow);
+      if (elOpenInstallGuideBtn) elOpenInstallGuideBtn.addEventListener("click", openInstallModal);
+      if (elModalDirectInstallBtn) elModalDirectInstallBtn.addEventListener("click", triggerInstallFlow);
+      if (elCloseInstallModalBtn) elCloseInstallModalBtn.addEventListener("click", closeInstallModal);
+      if (elCloseInstallModalFooterBtn) elCloseInstallModalFooterBtn.addEventListener("click", closeInstallModal);
+      if (elInstallModal) {
+        elInstallModal.addEventListener("click", function (evt) {
+          if (evt.target === elInstallModal) closeInstallModal();
+        });
+      }
+
+      initPwaManifest();
+      updateInstallUiState(false);
 
       applyTheme(safeGet(LS_THEME_KEY, "light"));
       styleActiveNavButtons();
