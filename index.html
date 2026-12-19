@@ -205,6 +205,165 @@
       background: linear-gradient(135deg, #E11D48 0%, #F43F5E 100%);
       box-shadow: 0 10px 26px -6px rgba(225, 29, 72, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
+
+    /* --- NEUMORPHISM UI STYLE --- */
+    html[data-ui-style="neumorphism"] body.glass-canvas-light {
+      background: #E6ECF5;
+      background-image: none;
+    }
+    html.dark[data-ui-style="neumorphism"] body.glass-canvas-light {
+      background: #1A202C;
+      background-image: none;
+    }
+    html[data-ui-style="neumorphism"] .glass-panel {
+      background: #E6ECF5;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 8px 8px 18px #C5CEDB, -8px -8px 18px #FFFFFF;
+    }
+    html.dark[data-ui-style="neumorphism"] .glass-panel {
+      background: #1A202C;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      box-shadow: 8px 8px 18px #11161E, -8px -8px 18px #242C3D;
+    }
+    html[data-ui-style="neumorphism"] .glass-tile-cyan {
+      background: #DFECF8;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      box-shadow: inset 3px 3px 7px #C2D2E4, inset -3px -3px 7px #FFFFFF;
+    }
+    html.dark[data-ui-style="neumorphism"] .glass-tile-cyan {
+      background: #1C2638;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      box-shadow: inset 3px 3px 8px #111824, inset -3px -3px 8px #27354D;
+    }
+    html[data-ui-style="neumorphism"] .glass-tile-violet {
+      background: #EAE5F7;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      box-shadow: inset 3px 3px 7px #CDC5E2, inset -3px -3px 7px #FFFFFF;
+    }
+    html.dark[data-ui-style="neumorphism"] .glass-tile-violet {
+      background: #231E36;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      box-shadow: inset 3px 3px 8px #151222, inset -3px -3px 8px #312B4A;
+    }
+    html[data-ui-style="neumorphism"] .glass-tile-amber {
+      background: #F4ECE0;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      box-shadow: inset 3px 3px 7px #DBD0BE, inset -3px -3px 7px #FFFFFF;
+    }
+    html.dark[data-ui-style="neumorphism"] .glass-tile-amber {
+      background: #2A241B;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      box-shadow: inset 3px 3px 8px #1B1711, inset -3px -3px 8px #393125;
+    }
+    html[data-ui-style="neumorphism"] .cta-luminous {
+      box-shadow: 6px 6px 14px #BFC9D8, -5px -5px 12px #FFFFFF, inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    html.dark[data-ui-style="neumorphism"] .cta-luminous {
+      box-shadow: 6px 6px 14px #0F131B, -4px -4px 12px #262F40, inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    /* --- CLAYMORPHISM UI STYLE --- */
+    html[data-ui-style="claymorphism"] body.glass-canvas-light {
+      background:
+        radial-gradient(circle at 14% 12%, rgba(147, 197, 253, 0.45), transparent 40%),
+        radial-gradient(circle at 86% 20%, rgba(216, 180, 254, 0.42), transparent 42%),
+        linear-gradient(155deg, #EEF4FF 0%, #F5EEFF 52%, #E6FAFC 100%);
+      background-attachment: fixed;
+    }
+    html.dark[data-ui-style="claymorphism"] body.glass-canvas-light {
+      background:
+        radial-gradient(circle at 18% 12%, rgba(99, 102, 241, 0.28), transparent 40%),
+        radial-gradient(circle at 85% 22%, rgba(168, 85, 247, 0.28), transparent 42%),
+        linear-gradient(155deg, #171528 0%, #201B38 55%, #162238 100%);
+      background-attachment: fixed;
+    }
+    html[data-ui-style="claymorphism"] .glass-panel {
+      background: #FFFFFF;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      border-radius: 26px;
+      box-shadow:
+        0 18px 34px -10px rgba(37, 99, 235, 0.16),
+        inset 0 -7px 14px rgba(148, 163, 184, 0.22),
+        inset 0 6px 12px rgba(255, 255, 255, 0.95);
+    }
+    html.dark[data-ui-style="claymorphism"] .glass-panel {
+      background: #26223F;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border: 2px solid rgba(255, 255, 255, 0.10);
+      border-radius: 26px;
+      box-shadow:
+        0 18px 34px -10px rgba(0, 0, 0, 0.5),
+        inset 0 -7px 14px rgba(10, 8, 22, 0.55),
+        inset 0 5px 10px rgba(255, 255, 255, 0.12);
+    }
+    html[data-ui-style="claymorphism"] .glass-tile-cyan {
+      background: #DFF4FF;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      border-radius: 22px;
+      box-shadow: 0 10px 22px -8px rgba(14, 165, 233, 0.25), inset 0 -6px 10px rgba(125, 211, 252, 0.45), inset 0 5px 8px rgba(255, 255, 255, 0.9);
+    }
+    html.dark[data-ui-style="claymorphism"] .glass-tile-cyan {
+      background: #1E324D;
+      border: 2px solid rgba(125, 211, 252, 0.22);
+      border-radius: 22px;
+      box-shadow: 0 10px 22px -8px rgba(0, 0, 0, 0.4), inset 0 -6px 10px rgba(10, 18, 34, 0.55), inset 0 4px 8px rgba(186, 230, 253, 0.15);
+    }
+    html[data-ui-style="claymorphism"] .glass-tile-violet {
+      background: #F3E8FF;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      border-radius: 22px;
+      box-shadow: 0 10px 22px -8px rgba(139, 92, 246, 0.22), inset 0 -6px 10px rgba(196, 181, 253, 0.45), inset 0 5px 8px rgba(255, 255, 255, 0.9);
+    }
+    html.dark[data-ui-style="claymorphism"] .glass-tile-violet {
+      background: #30224A;
+      border: 2px solid rgba(196, 181, 253, 0.22);
+      border-radius: 22px;
+      box-shadow: 0 10px 22px -8px rgba(0, 0, 0, 0.4), inset 0 -6px 10px rgba(16, 10, 30, 0.55), inset 0 4px 8px rgba(221, 214, 254, 0.15);
+    }
+    html[data-ui-style="claymorphism"] .glass-tile-amber {
+      background: #FEF3C7;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      border-radius: 22px;
+      box-shadow: 0 10px 22px -8px rgba(217, 119, 6, 0.20), inset 0 -6px 10px rgba(252, 211, 77, 0.45), inset 0 5px 8px rgba(255, 255, 255, 0.9);
+    }
+    html.dark[data-ui-style="claymorphism"] .glass-tile-amber {
+      background: #3A2C1A;
+      border: 2px solid rgba(252, 211, 77, 0.22);
+      border-radius: 22px;
+      box-shadow: 0 10px 22px -8px rgba(0, 0, 0, 0.4), inset 0 -6px 10px rgba(24, 16, 6, 0.55), inset 0 4px 8px rgba(253, 230, 138, 0.15);
+    }
+    html[data-ui-style="claymorphism"] .cta-luminous {
+      box-shadow:
+        0 14px 26px -8px rgba(29, 78, 216, 0.42),
+        inset 0 -6px 10px rgba(15, 23, 42, 0.28),
+        inset 0 5px 8px rgba(255, 255, 255, 0.38);
+    }
+
+    /* --- SQUISHY & BOUNCY BUTTON ANIMATIONS --- */
+    @keyframes squishyBounce {
+      0%   { transform: scale(1, 1); }
+      28%  { transform: scale(0.91, 0.88) translateY(2px); }
+      62%  { transform: scale(1.05, 1.04) translateY(-1px); }
+      82%  { transform: scale(0.98, 0.99); }
+      100% { transform: scale(1, 1); }
+    }
+    button, label[for], .nav-btn, .tab-btn, .hero-period-btn, .cta-luminous {
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, background-color 0.2s ease, opacity 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button:active, label[for]:active, .nav-btn:active, .tab-btn:active, .hero-period-btn:active, .cta-luminous:active {
+      transform: scale(0.92, 0.89) translateY(2px) !important;
+    }
+    .is-bouncing {
+      animation: squishyBounce 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
   </style>
 </head>
 <body class="min-h-[1024px] glass-canvas-light text-light-on-surface dark:text-dark-on-surface font-body antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
@@ -240,7 +399,7 @@
       </nav>
 
       <!-- Right Status & Utilities -->
-      <div class="flex items-center gap-gutter-sm">
+      <div class="flex items-center gap-1.5 sm:gap-gutter-sm">
         <div id="onlineStatusBadge" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container/80 dark:bg-dark-primary-container/80 text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm">
           <span id="onlineStatusDot" class="w-2 h-2 rounded-full bg-success"></span>
           <span id="onlineStatusLabel" data-design-text-token="label-sm">Online</span>
@@ -258,6 +417,10 @@
 
         <button id="minimizeBtn" type="button" class="inline-flex items-center justify-center w-9 h-9 rounded-full glass-panel text-light-on-surface dark:text-dark-on-surface hover:scale-105 transition-transform" title="Tampilan Mini 4x5 cm" aria-label="Tampilan Mini 4x5 cm">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">picture_in_picture_alt</span>
+        </button>
+
+        <button id="uiStyleCycleBtn" type="button" class="inline-flex items-center justify-center w-9 h-9 rounded-full glass-panel text-light-on-surface dark:text-dark-on-surface hover:scale-105 transition-transform" title="Ganti Style UI: Glassmorphism / Neumorphism / Claymorphism" aria-label="Ganti Style Tampilan UI">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">palette</span>
         </button>
 
         <button id="themeToggleBtn" type="button" class="inline-flex items-center justify-center w-9 h-9 rounded-full glass-panel text-light-on-surface dark:text-dark-on-surface hover:scale-105 transition-transform" title="Ubah Mode Gelap / Terang" aria-label="Ubah Tema">
@@ -562,6 +725,43 @@
           <label for="usdRateInput" data-design-text-token="label-lg" class="block font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Kurs USD ke Rupiah</label>
           <input id="usdRateInput" type="number" min="1000" step="100" class="w-full rounded-full bg-white/75 dark:bg-slate-900/50 border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface" value="16000">
           <span data-design-text-token="body-sm" class="block font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Opsional jika nominal order dalam $.</span>
+        </div>
+      </article>
+
+      <!-- UI Style Selector Card -->
+      <article id="setupUiStyleCard" class="rounded-2xl glass-panel p-gutter-lg space-y-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">palette</span>
+            <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Style Tampilan UI</h2>
+          </div>
+          <span id="uiStyleActiveBadge" data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm">Glassmorphism</span>
+        </div>
+
+        <div id="uiStyleOptionGroup" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+          <button type="button" data-ui-style-option="glass" class="ui-style-option text-left rounded-2xl glass-tile-cyan p-gutter-md space-y-gutter-xs border-2 border-light-primary dark:border-dark-primary">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Glassmorphism</span>
+              <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">blur_on</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Kaca buram transparan dengan kilau cahaya lembut.</p>
+          </button>
+
+          <button type="button" data-ui-style-option="neumorphism" class="ui-style-option text-left rounded-2xl glass-panel p-gutter-md space-y-gutter-xs border-2 border-transparent">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Neumorphism</span>
+              <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">layers</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Permukaan halus menyatu dengan bayangan timbul.</p>
+          </button>
+
+          <button type="button" data-ui-style-option="claymorphism" class="ui-style-option text-left rounded-2xl glass-tile-violet p-gutter-md space-y-gutter-xs border-2 border-transparent">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Claymorphism</span>
+              <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">bubble_chart</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Kartu empuk 3D ala tanah liat pastel yang memantul.</p>
+          </button>
         </div>
       </article>
 
@@ -2073,6 +2273,68 @@
       initPwaManifest();
       updateInstallUiState(false);
 
+      // --- UI STYLE SWITCHER (GLASSMORPHISM / NEUMORPHISM / CLAYMORPHISM) & SQUISHY BOUNCE ---
+      var LS_UI_STYLE_KEY = "etsy_monitor_ui_style";
+      var UI_STYLE_ORDER = ["glass", "neumorphism", "claymorphism"];
+      var UI_STYLE_LABELS = {
+        glass: "Glassmorphism",
+        neumorphism: "Neumorphism",
+        claymorphism: "Claymorphism"
+      };
+      var elUiStyleCycleBtn = document.getElementById("uiStyleCycleBtn");
+      var elUiStyleOptionGroup = document.getElementById("uiStyleOptionGroup");
+      var elUiStyleActiveBadge = document.getElementById("uiStyleActiveBadge");
+
+      function applyUiStyle(styleName) {
+        var valid = UI_STYLE_ORDER.indexOf(styleName) !== -1 ? styleName : "glass";
+        document.documentElement.setAttribute("data-ui-style", valid);
+        safeSet(LS_UI_STYLE_KEY, valid);
+        if (elUiStyleActiveBadge) elUiStyleActiveBadge.textContent = UI_STYLE_LABELS[valid] || "Glassmorphism";
+        if (elUiStyleCycleBtn) elUiStyleCycleBtn.title = "Style UI: " + (UI_STYLE_LABELS[valid] || "Glassmorphism") + " (Klik untuk ganti)";
+        if (elUiStyleOptionGroup) {
+          var opts = elUiStyleOptionGroup.querySelectorAll("button[data-ui-style-option]");
+          for (var i = 0; i < opts.length; i++) {
+            var optVal = opts[i].getAttribute("data-ui-style-option");
+            if (optVal === valid) {
+              opts[i].classList.remove("border-transparent");
+              opts[i].classList.add("border-light-primary", "dark:border-dark-primary");
+            } else {
+              opts[i].classList.remove("border-light-primary", "dark:border-dark-primary");
+              opts[i].classList.add("border-transparent");
+            }
+          }
+        }
+      }
+
+      if (elUiStyleCycleBtn) {
+        elUiStyleCycleBtn.addEventListener("click", function () {
+          var cur = document.documentElement.getAttribute("data-ui-style") || "glass";
+          var idx = UI_STYLE_ORDER.indexOf(cur);
+          var next = UI_STYLE_ORDER[(idx + 1) % UI_STYLE_ORDER.length];
+          applyUiStyle(next);
+        });
+      }
+
+      if (elUiStyleOptionGroup) {
+        elUiStyleOptionGroup.addEventListener("click", function (evt) {
+          var btn = evt.target.closest("button[data-ui-style-option]");
+          if (!btn) return;
+          applyUiStyle(btn.getAttribute("data-ui-style-option"));
+        });
+      }
+
+      document.addEventListener("click", function (evt) {
+        var targetBtn = evt.target.closest("button, label[for]");
+        if (!targetBtn || targetBtn.disabled) return;
+        targetBtn.classList.remove("is-bouncing");
+        void targetBtn.offsetWidth;
+        targetBtn.classList.add("is-bouncing");
+        setTimeout(function () {
+          targetBtn.classList.remove("is-bouncing");
+        }, 440);
+      });
+
+      applyUiStyle(safeGet(LS_UI_STYLE_KEY, "glass"));
       applyTheme(safeGet(LS_THEME_KEY, "light"));
       styleActiveNavButtons();
       styleFilterButtons("button[data-store]");
