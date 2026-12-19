@@ -765,6 +765,49 @@
         </div>
       </article>
 
+      <!-- Touch Sound Effects Card -->
+      <article id="setupTouchSoundCard" class="rounded-2xl glass-panel p-gutter-lg space-y-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">touch_app</span>
+            <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Efek Suara Sentuhan</h2>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span id="touchSoundActiveBadge" data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm">iPhone Tock</span>
+            <button id="touchSoundMuteBtn" type="button" class="inline-flex items-center gap-1 rounded-full glass-panel px-gutter-sm py-0.5 font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" title="Matikan / Aktifkan suara sentuhan">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">volume_up</span>
+              <span id="touchSoundMuteLabel" data-design-text-token="label-sm">Aktif</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="touchSoundOptionGroup" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+          <button type="button" data-touch-sound="iphone" class="touch-sound-option text-left rounded-2xl glass-tile-cyan p-gutter-md space-y-gutter-xs border-2 border-light-primary dark:border-dark-primary">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">iPhone Tock</span>
+              <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">phone_iphone</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Klik taktil khas iOS yang renyah &amp; ringan.</p>
+          </button>
+
+          <button type="button" data-touch-sound="bubble" class="touch-sound-option text-left rounded-2xl glass-tile-violet p-gutter-md space-y-gutter-xs border-2 border-transparent">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Pop Empuk</span>
+              <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">bubble_chart</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Efek gelembung lembut yang memantul.</p>
+          </button>
+
+          <button type="button" data-touch-sound="glass" class="touch-sound-option text-left rounded-2xl glass-tile-amber p-gutter-md space-y-gutter-xs border-2 border-transparent">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Crystal Ping</span>
+              <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">graphic_eq</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Denting kaca halus &amp; jernih di setiap ketukan.</p>
+          </button>
+        </div>
+      </article>
+
       <!-- Custom Ringtones Card -->
       <article class="rounded-2xl glass-panel p-gutter-lg space-y-gutter-md">
         <div class="flex items-center gap-gutter-sm">
@@ -2323,9 +2366,129 @@
         });
       }
 
+      // --- TOUCH SOUND EFFECTS (IPHONE TOCK / POP EMPUK / CRYSTAL PING) ---
+      var LS_TOUCH_SOUND_KEY = "etsy_monitor_touch_sound";
+      var LS_TOUCH_MUTE_KEY = "etsy_monitor_touch_muted";
+      var TOUCH_SOUND_ORDER = ["iphone", "bubble", "glass"];
+      var TOUCH_SOUND_LABELS = {
+        iphone: "iPhone Tock",
+        bubble: "Pop Empuk",
+        glass: "Crystal Ping"
+      };
+      var elTouchSoundOptionGroup = document.getElementById("touchSoundOptionGroup");
+      var elTouchSoundActiveBadge = document.getElementById("touchSoundActiveBadge");
+      var elTouchSoundMuteBtn = document.getElementById("touchSoundMuteBtn");
+      var elTouchSoundMuteLabel = document.getElementById("touchSoundMuteLabel");
+      var currentTouchSound = safeGet(LS_TOUCH_SOUND_KEY, "iphone");
+      if (TOUCH_SOUND_ORDER.indexOf(currentTouchSound) === -1) currentTouchSound = "iphone";
+      var isTouchSoundMuted = safeGet(LS_TOUCH_MUTE_KEY, "false") === "true";
+
+      function playTouchSfx(mode) {
+        if (isTouchSoundMuted) return;
+        var ctx = getAudioContext();
+        if (!ctx) return;
+        try {
+          if (ctx.state === "suspended") ctx.resume();
+          var now = ctx.currentTime;
+          if (mode === "bubble") {
+            // Pop Empuk: upward bouncy sine sweep
+            var oscB = ctx.createOscillator();
+            var gainB = ctx.createGain();
+            oscB.type = "sine";
+            oscB.frequency.setValueAtTime(290, now);
+            oscB.frequency.exponentialRampToValueAtTime(660, now + 0.045);
+            gainB.gain.setValueAtTime(0.001, now);
+            gainB.gain.linearRampToValueAtTime(0.16, now + 0.006);
+            gainB.gain.exponentialRampToValueAtTime(0.0001, now + 0.065);
+            oscB.connect(gainB);
+            gainB.connect(ctx.destination);
+            oscB.start(now);
+            oscB.stop(now + 0.07);
+          } else if (mode === "glass") {
+            // Crystal Ping: airy high harmonic chime
+            var oscG1 = ctx.createOscillator();
+            var oscG2 = ctx.createOscillator();
+            var gainG = ctx.createGain();
+            oscG1.type = "sine";
+            oscG2.type = "sine";
+            oscG1.frequency.setValueAtTime(1760, now);
+            oscG2.frequency.setValueAtTime(2637, now);
+            gainG.gain.setValueAtTime(0.001, now);
+            gainG.gain.linearRampToValueAtTime(0.09, now + 0.004);
+            gainG.gain.exponentialRampToValueAtTime(0.0001, now + 0.085);
+            oscG1.connect(gainG);
+            oscG2.connect(gainG);
+            gainG.connect(ctx.destination);
+            oscG1.start(now);
+            oscG2.start(now);
+            oscG1.stop(now + 0.09);
+            oscG2.stop(now + 0.09);
+          } else {
+            // iPhone Tock: crisp short iOS-style percussive tap
+            var oscI = ctx.createOscillator();
+            var gainI = ctx.createGain();
+            oscI.type = "triangle";
+            oscI.frequency.setValueAtTime(1180, now);
+            oscI.frequency.exponentialRampToValueAtTime(340, now + 0.022);
+            gainI.gain.setValueAtTime(0.001, now);
+            gainI.gain.linearRampToValueAtTime(0.18, now + 0.002);
+            gainI.gain.exponentialRampToValueAtTime(0.0001, now + 0.03);
+            oscI.connect(gainI);
+            gainI.connect(ctx.destination);
+            oscI.start(now);
+            oscI.stop(now + 0.035);
+          }
+        } catch (e) {}
+      }
+
+      function applyTouchSound(mode, mutedFlag) {
+        currentTouchSound = TOUCH_SOUND_ORDER.indexOf(mode) !== -1 ? mode : "iphone";
+        if (typeof mutedFlag === "boolean") isTouchSoundMuted = mutedFlag;
+        safeSet(LS_TOUCH_SOUND_KEY, currentTouchSound);
+        safeSet(LS_TOUCH_MUTE_KEY, isTouchSoundMuted ? "true" : "false");
+        if (elTouchSoundActiveBadge) {
+          elTouchSoundActiveBadge.textContent = isTouchSoundMuted ? "Mati" : (TOUCH_SOUND_LABELS[currentTouchSound] || "iPhone Tock");
+        }
+        if (elTouchSoundMuteBtn) {
+          var iconEl = elTouchSoundMuteBtn.querySelector(".material-symbols-outlined");
+          if (iconEl) iconEl.textContent = isTouchSoundMuted ? "volume_off" : "volume_up";
+        }
+        if (elTouchSoundMuteLabel) {
+          elTouchSoundMuteLabel.textContent = isTouchSoundMuted ? "Mati" : "Aktif";
+        }
+        if (elTouchSoundOptionGroup) {
+          var sOpts = elTouchSoundOptionGroup.querySelectorAll("button[data-touch-sound]");
+          for (var j = 0; j < sOpts.length; j++) {
+            var sVal = sOpts[j].getAttribute("data-touch-sound");
+            if (sVal === currentTouchSound) {
+              sOpts[j].classList.remove("border-transparent");
+              sOpts[j].classList.add("border-light-primary", "dark:border-dark-primary");
+            } else {
+              sOpts[j].classList.remove("border-light-primary", "dark:border-dark-primary");
+              sOpts[j].classList.add("border-transparent");
+            }
+          }
+        }
+      }
+
+      if (elTouchSoundOptionGroup) {
+        elTouchSoundOptionGroup.addEventListener("click", function (evt) {
+          var btn = evt.target.closest("button[data-touch-sound]");
+          if (!btn) return;
+          applyTouchSound(btn.getAttribute("data-touch-sound"), false);
+        });
+      }
+
+      if (elTouchSoundMuteBtn) {
+        elTouchSoundMuteBtn.addEventListener("click", function () {
+          applyTouchSound(currentTouchSound, !isTouchSoundMuted);
+        });
+      }
+
       document.addEventListener("click", function (evt) {
         var targetBtn = evt.target.closest("button, label[for]");
         if (!targetBtn || targetBtn.disabled) return;
+        playTouchSfx(currentTouchSound);
         targetBtn.classList.remove("is-bouncing");
         void targetBtn.offsetWidth;
         targetBtn.classList.add("is-bouncing");
@@ -2334,6 +2497,7 @@
         }, 440);
       });
 
+      applyTouchSound(currentTouchSound, isTouchSoundMuted);
       applyUiStyle(safeGet(LS_UI_STYLE_KEY, "glass"));
       applyTheme(safeGet(LS_THEME_KEY, "light"));
       styleActiveNavButtons();
